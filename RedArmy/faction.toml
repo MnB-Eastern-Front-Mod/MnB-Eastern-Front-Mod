@@ -68,6 +68,7 @@ playerSkillText_12 = "Frunzentsy: You can reroll the 3 command abilities offered
 
 lootText_ration = "Tushonka, +5 to max health"
 lootText_molotov = "An incendiary bottle. Right click to use once looted."
+lootText_contactFrag = "PWM, an impact-fuse shaped charge AT grenade."
 # The promote buttons. The rank names are in [ranks] below; the smaller combat skill gains
 # these texts describe are patched in qm.toml.
 rankText_1 = "Promote to Yefreitor: +5 combat skill"
@@ -523,13 +524,13 @@ spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
 rifle_skill_1 = "icons/rifle_skill_1.png"
 light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
-engy_skill_1 = { file = "icons/engy_skill_1.png", offset = [4, -3], draw_size = [55, 56] }
+engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
+engy_pack = "misc/engy_pack.png"
 
-#PWM impact AT grenade replacing the contact frag
+# PWM replacement for the contact grenade.
 pack_contactFrag = "misc/pack_pwm.png"
 loot_contactFrag = "misc/pwm.png"
 contactFragPart = "misc/pwm.png"
-
 
 # ============================== CLASSES ==============================
 # The game has 12 class slots. We can rename and rebalance them, not add new ones.
@@ -651,7 +652,7 @@ stun_range = 125
 
 [[explosions]]
 id = "rpg40"
-based_on = "atGrenade"
+based_on = "at_grenade"
 at_radius = 100
 at_damage = 250
 blast_radius = 100
