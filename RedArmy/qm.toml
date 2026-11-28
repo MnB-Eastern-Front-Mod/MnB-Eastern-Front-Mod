@@ -180,6 +180,8 @@ target = "includes/urb_engine.lua"
 pattern = 'player\.deployedTroops\[idz\]\.weapon\.tag ~= "stenMKVI" or stenStealth'
 position = "at"
 payload = '(player.deployedTroops[idz].weapon.tag ~= "stenMKVI" and not player.deployedTroops[idz].weapon.suppressed) or stenStealth'
+times = 1
+
 
 # ============================== PWM GRENADE ==============================
 
@@ -246,4 +248,3 @@ payload = '''
     y = thrower.y + dy * maxDistance / distance
   end
 '''
-times = 1
