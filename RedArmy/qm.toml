@@ -356,3 +356,68 @@ payload = '''
 if(player.deployedTroops[idz].bipod == 0 and not player.deployedTroops[idz].weapon.primaryAT) then
   player.deployedTroops[idz].state = "fire"
 '''
+
+
+# ============================== AT RIFLE COVER PENETRATION ==============================
+
+[[pattern]]
+id = "eastern_front:at_cover_bonus"
+name = "AT rifles: calculate cover penetration"
+group = "AT Rifles"
+target = "includes/urb_engine.lua"
+pattern = 'function savedByCover(dude, shooter)'
+position = "after"
+match_indent = true
+times = 1
+payload = '''
+  local atCoverBonus = 0
+
+  if shooter.weapon then
+    local weaponTag = shooter.weapon.tag
+
+    if weaponTag == "boysRifle" or weaponTag == "pz39" or weaponTag == "boysAT" then
+      atCoverBonus = 20
+    elseif weaponTag == "ptrd" or weaponTag == "ptrs" then
+      atCoverBonus = 35
+    end
+  end
+'''
+
+[[pattern]]
+id = "eastern_front:at_cover_circle"
+name = "AT rifles: penetration against circular cover"
+group = "AT Rifles"
+target = "includes/urb_engine.lua"
+pattern = 'if(randNbr(100) < (player.groundType[u].cover - (shooter.penetration+ammoBonus)) and shooter.spec ~= "sniper") then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if(randNbr(100) < (player.groundType[u].cover - (shooter.penetration + ammoBonus + atCoverBonus)) and shooter.spec ~= "sniper") then
+'''
+
+[[pattern]]
+id = "eastern_front:at_cover_directional"
+name = "AT rifles: penetration against directional cover"
+group = "AT Rifles"
+target = "includes/urb_engine.lua"
+pattern = 'if(randNbr(100) < (player.groundType[u].cover - shooter.penetration) and shooter.spec ~= "sniper") then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if(randNbr(100) < (player.groundType[u].cover - shooter.penetration - atCoverBonus) and shooter.spec ~= "sniper") then
+'''
+
+[[pattern]]
+id = "eastern_front:at_cover_rectangular"
+name = "AT rifles: penetration against directionless rectangular cover"
+group = "AT Rifles"
+target = "includes/urb_engine.lua"
+pattern = 'if(randNbr(100) < player.groundType[u].cover - shooter.penetration) then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if(randNbr(100) < player.groundType[u].cover - shooter.penetration - atCoverBonus) then
+'''
