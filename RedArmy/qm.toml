@@ -248,3 +248,111 @@ payload = '''
     y = thrower.y + dy * maxDistance / distance
   end
 '''
+
+# ============================== ATR VEHICLE DAMAGE ==============================
+[[pattern]]
+id = "eastern_front:ptr_vehicle_damage"
+name = "PTRD and PTRS: vehicle-specific damage"
+group = "AT Rifles"
+target = "includes/urb_engine.lua"
+pattern = 'function vehicleHitBySmallArms(shooter, vehicle, secondary)'
+position = "after"
+match_indent = true
+times = 1
+payload = '''
+  if shooter and shooter.weapon and vehicle and vehicle.tag then
+    local weaponTag = shooter.weapon.tag
+    local isPtr = weaponTag == "ptrd" or weaponTag == "ptrs"
+
+    if isPtr and vehicle.health and vehicle.health > 0 then
+      local damageRanges = {
+        kubel = {30, 44},
+        bike = {30, 44},
+        sdkfz2 = {29, 42},
+        sdkfz = {20, 50},
+        sdkfz222 = {15, 40},
+        puma = {8, 18}
+      }
+      local damageRange = damageRanges[vehicle.tag]
+
+      if damageRange then
+        local damage = damageRange[1]
+          + randNbr(damageRange[2] - damageRange[1] + 1) - 1
+        vehicle.health = vehicle.health - damage
+        vehicle.latched = (vehicle.latched or 0) + 1
+
+        local impactSound = atRifleHit:clone()
+        impactSound:setVolume(stepScale(vehicle))
+        impactSound:play()
+
+        local impact = {}
+        addParticle(impact, "armorHit", vehicle.x, vehicle.y, shooter.rotation)
+        table.insert(player.topParticles, impact)
+
+        if vehicle.health <= 0 then
+          local impactPosition = {x = vehicle.x, y = vehicle.y}
+          _G[vehicle.tag .. "Explo"](vehicle, impactPosition)
+        end
+        return
+      end
+    end
+  end
+'''
+
+# ============================== PRIMARY AT PRONE FIRING ==============================
+[[pattern]]
+id = "eastern_front:primary_at_prone_initial_aim"
+name = "Primary AT rifles: prone aim against infantry and vehicles"
+group = "Primary AT rifles"
+target = "includes/ai.lua"
+pattern = 'if(dude.bipod == 1 or dude.primarySwap ~= "") then'
+position = "at"
+match_indent = true
+times = 2
+payload = '''
+if(dude.bipod == 1 or dude.primarySwap ~= "" or dude.weapon.primaryAT) then
+'''
+
+[[pattern]]
+id = "eastern_front:primary_at_prone_followup"
+name = "Primary AT rifles: remain prone for follow-up shots"
+group = "Primary AT rifles"
+target = "includes/ai.lua"
+pattern = 'if(player.deployedTroops[i].bipod == 1 or player.deployedTroops[i].primarySwap ~= "") then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if(player.deployedTroops[i].bipod == 1 or player.deployedTroops[i].primarySwap ~= "" or player.deployedTroops[i].weapon.primaryAT) then
+'''
+
+[[pattern]]
+id = "eastern_front:primary_at_prone_cycling"
+name = "Primary AT rifles: prone position during bolt cycling"
+group = "Primary AT rifles"
+target = "includes/ai.lua"
+pattern = 'if(soldier.bipod == 1 or soldier.primarySwap ~= "") then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if(soldier.bipod == 1 or soldier.primarySwap ~= "" or soldier.weapon.primaryAT) then
+'''
+
+[[pattern]]
+id = "eastern_front:primary_at_prone_fire"
+name = "Primary AT rifles: prone firing against infantry and vehicles"
+group = "Primary AT rifles"
+target = ["includes/urb_engine.lua", "includes/ai.lua"]
+pattern = '''
+if(player.deployedTroops[idz].bipod == 0) then
+player.deployedTroops[idz].state = "fire"
+'''
+position = "at"
+apply_as = "edits"
+match_indent = true
+times = 1
+payload = '''
+if(player.deployedTroops[idz].bipod == 0 and not player.deployedTroops[idz].weapon.primaryAT) then
+  player.deployedTroops[idz].state = "fire"
+'''
