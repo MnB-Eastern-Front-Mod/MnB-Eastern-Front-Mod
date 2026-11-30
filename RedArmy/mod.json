@@ -3,11 +3,43 @@
   "id": "eastern_front",
   "name": "Eastern Front",
   "version": "0.1.0",
-  "authors": ["Eastern Front Mod Team"],
+  "authors": [
+    "Eastern Front Mod Team"
+  ],
   "description": "The Red Army replaces the Allies: 117th Guards Rifle Regiment, from the Dnieper to Berlin. Work in progress.",
   "category": "Content",
-  "tags": ["Faction", "Eastern Front", "Red Army"],
+  "tags": [
+    "Faction",
+    "Eastern Front",
+    "Red Army"
+  ],
   "load_priority": 50,
   "game_version": ">=0.5.3",
-  "qm_features": ["ordnance", "skills", "ranks", "faction_sprite_sizes", "sprite_transforms", "grenade_reskins", "faction_intro", "promotion_skill", "weapon_traits", "weapon_kinds", "ordnance_replaces", "ordnance_speed"]
+  "entry_patch": "qm.toml",
+  "update_keys": [],
+  "relationships": {
+    "requires": {},
+    "recommends": {},
+    "suggests": {},
+    "conflicts": {},
+    "load_after": [],
+    "load_before": [],
+    "provides": []
+  },
+  "qm_features": [
+    "short_patches",
+    "apply_as",
+    "ordnance",
+    "skills",
+    "ranks",
+    "faction_sprite_sizes",
+    "sprite_transforms",
+    "grenade_reskins",
+    "faction_intro",
+    "promotion_skill",
+    "weapon_traits",
+    "weapon_kinds",
+    "ordnance_replaces",
+    "ordnance_speed"
+  ]
 }

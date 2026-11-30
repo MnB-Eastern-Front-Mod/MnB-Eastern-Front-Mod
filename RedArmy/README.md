@@ -9,6 +9,8 @@ It is a template: the structure is complete, and much of the content is still pl
 |---|---|
 | `mod.json` | Who the mod is: id, name, version, and the QuarterMaster features it needs. |
 | `faction.toml` | The army: names, text, ranks, weapons, classes, grenades, skills, vehicles, image sizes. Most work happens here. |
+| `qm.toml` | Code patches for what `faction.toml` can't do yet: AT rifle damage against vehicles, prone firing and cover penetration. |
+| `hooks.lua` | Marks the primary AT rifles (those with `kind = "at_rifle"`) for the prone-firing patches in `qm.toml`. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |
 | `weapons/` | Weapon art: `top_<tag>.png` (in hand) and `side_<tag>.png` (in menus). Sounds go here too. |

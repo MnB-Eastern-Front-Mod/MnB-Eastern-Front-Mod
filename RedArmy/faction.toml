@@ -68,6 +68,7 @@ playerSkillText_12 = "Frunzentsy: You can reroll the 3 command abilities offered
 
 lootText_ration = "Tushonka, +5 to max health"
 lootText_molotov = "An incendiary bottle. Right click to use once looted."
+# The PWM's loot text is its reskin's description, under ORDNANCE.
 # The promote buttons. The rank names and the smaller combat skill gains these texts describe
 # are in [ranks] below.
 rankText_1 = "Promote to Yefreitor: +5 combat skill"
@@ -543,8 +544,9 @@ spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
 rifle_skill_1 = "icons/rifle_skill_1.png"
 light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
-engy_skill_1 = { file = "icons/engy_skill_1.png", offset = [4, -3], draw_size = [55, 56] }
-
+engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
+engy_pack = "misc/engy_pack.png"
+# The PWM's images (pack, loot, in the air) are its reskin, under ORDNANCE.
 
 # ============================== CLASSES ==============================
 # The game has 12 class slots. We can rename and rebalance them, not add new ones.
@@ -725,6 +727,7 @@ sprite = "misc/rg42.png"
 # the grenade both sides throw.
 [[ordnance]]
 reskin = "contact_frag"
+description = "PWM, an impact-fuse shaped charge AT grenade."     # the text over its loot
 sprite = "misc/pwm.png"
 pack_sprite = "misc/pack_pwm.png"
 loot_sprite = "misc/pwm.png"
@@ -823,3 +826,10 @@ name = "37mm 61-K"
 # [[vehicles]]
 # reskin = "landMattress"
 # name = "BM-13 Katyusha"
+
+
+# ============================== HOOKS ==============================
+# A Lua file for small things this file can't say yet. It marks the primary AT rifles
+# (weapon.primaryAT) for the prone-firing patches in qm.toml.
+[hooks]
+lua = "hooks.lua"
