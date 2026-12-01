@@ -15,7 +15,6 @@
   ],
   "load_priority": 50,
   "game_version": ">=0.5.3",
-  "entry_patch": "qm.toml",
   "update_keys": [],
   "relationships": {
     "requires": {},
@@ -27,8 +26,6 @@
     "provides": []
   },
   "qm_features": [
-    "short_patches",
-    "apply_as",
     "ordnance",
     "skills",
     "ranks",
@@ -40,6 +37,16 @@
     "weapon_traits",
     "weapon_kinds",
     "ordnance_replaces",
-    "ordnance_speed"
+    "ordnance_speed",
+    "weapon_prone",
+    "weapon_melee",
+    "vehicle_damage",
+    "buffs",
+    "ordnance_walls",
+    "strings",
+    "conditions",
+    "abilities",
+    "item_pools",
+    "vehicles"
   ]
 }
