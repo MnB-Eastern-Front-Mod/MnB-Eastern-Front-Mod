@@ -147,6 +147,9 @@ top_sprite = "weapons/top_mosin44.png"
 side_sprite = "weapons/side_mosin44.png"
 sound = "springfieldSound"
 mag_sprite = "genericMag"
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10,50]
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 400, damage = 80, recoil = 10, bulk = 7.5, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
 [[weapons]]
