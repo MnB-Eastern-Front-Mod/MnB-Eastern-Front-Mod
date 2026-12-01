@@ -32,6 +32,7 @@
     "ordnance",
     "skills",
     "ranks",
-    "faction_sprite_sizes"
+    "faction_sprite_sizes",
+    "weapon_melee"
   ]
 }
