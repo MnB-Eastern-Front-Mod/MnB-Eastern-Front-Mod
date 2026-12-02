@@ -84,7 +84,17 @@ elseif(player.deployedTroops[convertedId(specID)].rank == 3) then
   player.deployedTroops[convertedId(specID)].skill = player.deployedTroops[convertedId(specID)].skill + 5
 '''
 
-
+# ==== RANK ICON NORMALIZATION ====
+[[pattern]]
+id = "eastern_front:rankicon"
+name = "STOP the VERT OFFSET"
+group = "Promotions"
+target = "includes/urb_engine.lua"
+pattern = 'love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+player.screenx, 432+player.screeny, 0, 1, 1, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getWidth( )/2)-22.5, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getHeight( )/2)+6)'
+position = "at"
+match_indent = true
+times = 1
+payload = '''love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, 9, 11)'''
 # ============================== PRIMARY AT RIFLES ==============================
 # In the vanilla game an AT rifle is an extra item: it has 10 shots (atRifleShot), never
 # reloads, and the soldier goes back to his own gun when it is empty.
@@ -410,6 +420,7 @@ if(randNbr(100) < (player.groundType[u].cover - shooter.penetration - atCoverBon
 '''
 
 [[pattern]]
+
 id = "eastern_front:at_cover_rectangular"
 name = "AT rifles: penetration against directionless rectangular cover"
 group = "AT Rifles"
@@ -421,3 +432,6 @@ times = 1
 payload = '''
 if(randNbr(100) < player.groundType[u].cover - shooter.penetration - atCoverBonus) then
 '''
+
+
+
