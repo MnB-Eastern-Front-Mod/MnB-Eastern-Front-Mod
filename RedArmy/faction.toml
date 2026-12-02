@@ -305,7 +305,7 @@ name = "DP"
 description = "DP, Degtyarev light machine gun fed by a distinctive 47-round pan magazine. Good range and magazine capacity, but prone to feed issues and recoil spring overheating."
 top_sprite = "weapons/top_dp.png"
 side_sprite = "weapons/side_dp.png"
-sound = "zb26Sound"
+sound = "brenSound"
 mag_sprite = "dpMag"
 stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 22, rof = 12, rofTime = 0.11, jam = 9, rgCapable = 0 }
 
