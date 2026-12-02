@@ -131,7 +131,7 @@ name = "Mosin M38 Carbine"
 description = "Mosin M38 carbine, a shorter and lighter version of the M91/30."
 top_sprite = "weapons/top_mosin38.png"
 side_sprite = "weapons/side_mosin38.png"
-sound = "springfieldSound"
+sound = "sounds/sks.wav"
 mag_sprite = "genericMag"
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 400, damage = 80, recoil = 10, bulk = 7, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
@@ -145,8 +145,11 @@ melee_damage = [1, 50]            # added to hand-to-hand damage
 melee_skill = 10                  # PLACEHOLDER: added to the hand-to-hand attack roll
 top_sprite = "weapons/top_mosin44.png"
 side_sprite = "weapons/side_mosin44.png"
-sound = "springfieldSound"
+sound = "sounds/sks.wav"
 mag_sprite = "genericMag"
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10,50]
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 400, damage = 80, recoil = 10, bulk = 7.5, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
 [[weapons]]
@@ -156,7 +159,7 @@ name = "Berdan II"
 description = "Berdan II, an obsolete single-shot rifle now found among Partizans. Fires a powerful .42 black-powder cartridge, but requires reloading after every shot."
 top_sprite = "weapons/top_berdan.png"
 side_sprite = "weapons/side_berdan.png"
-sound = "g98Sound"
+sound = "sounds/musketShot.wav"
 mag_sprite = "genericMag"
 stats = { action = "bolt", ammo = 1, maxAmmo = 1, range = 300, damage = 150, recoil = 15, bulk = 12.6, rof = 10, rofTime = 99, jam = 10, rgCapable = 0 }
 
@@ -237,7 +240,7 @@ name = "PPS"
 description = "PPS, mass-produced lightweight submachine gun with 35-round magazine. Easy to handle and reliable, with a moderate firing rate."
 top_sprite = "weapons/top_pps.png"
 side_sprite = "weapons/side_pps.png"
-sound = "m3Sound"
+sound = "sounds/pps43.wav"
 mag_sprite = "ppsMag"
 stats = { action = "auto", class = "smg", ammo = 35, maxAmmo = 35, range = 250, damage = 70, recoil = 7, bulk = 6, rof = 10, rofTime = 0.10, jam = 5, rgCapable = 0 }
 
@@ -305,7 +308,7 @@ name = "DP"
 description = "DP, Degtyarev light machine gun fed by a distinctive 47-round pan magazine. Good range and magazine capacity, but prone to feed issues and recoil spring overheating."
 top_sprite = "weapons/top_dp.png"
 side_sprite = "weapons/side_dp.png"
-sound = "zb26Sound"
+sound = "brenSound"
 mag_sprite = "dpMag"
 stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 22, rof = 12, rofTime = 0.11, jam = 9, rgCapable = 0 }
 
