@@ -513,7 +513,11 @@ scopedEnfield = "scopedMosinPE"
 # t22 = "as44"
 
 [sprites]
+#app icon
+icone = "misc/modIcon.png"
+# bcs
 cond30 = "misc/cond30.png"
+# weapon magsprites
 dpMag = "misc/dpMag.png"
 ppsMag = "misc/ppsMag.png"
 dtMag = "misc/dtMag.png"

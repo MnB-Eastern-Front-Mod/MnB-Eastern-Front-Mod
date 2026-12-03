@@ -19,4 +19,21 @@ function H.on_weapon_created(weapon, tag)
   weapon.suppressed = SUPPRESSED[weapon.tag] or nil
 end
 
+-- The game's window icon is set before QuarterMaster replaces this sprite.
+function H.on_enable(faction)
+  local path = faction.root .. "/misc/modIcon.png"
+  local file, err = io.open(path, "rb")
+  if not file then
+    error("can't read window icon " .. path .. ": " .. tostring(err))
+  end
+  local bytes = file:read("*a")
+  file:close()
+  if not bytes then
+    error("can't read window icon data from " .. path)
+  end
+
+  local data = love.filesystem.newFileData(bytes, "modIcon.png")
+  love.window.setIcon(love.image.newImageData(data))
+end
+
 return H

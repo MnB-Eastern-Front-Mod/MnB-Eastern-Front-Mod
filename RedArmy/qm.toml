@@ -434,4 +434,49 @@ if(randNbr(100) < player.groundType[u].cover - shooter.penetration - atCoverBonu
 '''
 
 
+# ===== THE ICONS METHOD =====
+# please don't be malware please please please please please
+[[patches]]
+[patches.pattern]
+id = "rkka:icon"
+name = "rkka:icon"
+target = "main.lua"
+pattern = "function love.load()"
+position = "after"
+match_indent = true
+payload = '''
+if love.system.getOS() == "Windows" then
+    pcall(function()
+        local img = love.image.newImageData("files/modIcon.png")
+        love.window.setIcon(img)
+
+        local ffi = require("ffi")
+        ffi.cdef[[
+            typedef struct { int fIcon; unsigned long x, y; void* mask; void* color; } ICONINFO;
+            void* CreateBitmap(int w, int h, unsigned int p, unsigned int bpp, const void* bits);
+            void* CreateIconIndirect(ICONINFO* info);
+            int   DeleteObject(void* obj);
+            int   SetConsoleIcon(void* icon);
+        ]]
+
+        -- Convert RGBA pixels to Windows BGRA format
+        local w, h = img:getDimensions()
+        local src = ffi.cast("uint8_t*", img:getFFIPointer())
+        local bgra = ffi.new("uint8_t[?]", w * h * 4)
+        for i = 0, (w * h - 1) * 4, 4 do
+            bgra[i], bgra[i+1], bgra[i+2], bgra[i+3] = src[i+2], src[i+1], src[i], src[i+3]
+        end
+
+        -- Build the Windows icon and apply it to the console
+        local color = ffi.C.CreateBitmap(w, h, 1, 32, bgra)
+        local mask  = ffi.C.CreateBitmap(w, h, 1, 1, nil)
+        local icon  = ffi.C.CreateIconIndirect(ffi.new("ICONINFO", { 1, 0, 0, mask, color }))
+
+        ffi.C.DeleteObject(color)
+        ffi.C.DeleteObject(mask)
+        if icon ~= nil then ffi.C.SetConsoleIcon(icon) end
+    end)
+end
+
+'''
 
