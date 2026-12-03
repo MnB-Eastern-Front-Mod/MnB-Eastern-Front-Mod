@@ -1,22 +1,70 @@
--- hooks.lua: small bits of code for things faction.toml can't say.
--- A hooks file may also have on_enable(faction) and on_soldier_created(dude, unit, side);
--- see the wiki, Part 3, "Code: [hooks]".
+-- Lua for what faction.toml can't do yet. See the wiki, Part 3, "Code: [hooks]".
 local H = {}
 
--- Primary AT rifles: a soldier's main weapon, using its own ammo and reloading like any gun.
--- The code patches in qm.toml look for weapon.primaryAT. To make another weapon a primary
--- AT rifle, give it class = "atRifle" in faction.toml and add its tag here.
-local PRIMARY_AT = { ptrd = true, ptrs = true, boysAT = true }
+-- Standardisation (battle condition)
+-- At battle start the game asks nonStandard(gun) about each Allied soldier's gun, and swaps
+-- every "non-standard" one for a Garand (SVT-40 here) or, for gunners, a BAR (DP here).
+-- Its list of non-standard guns includes our PPSh-41, SVT-40 and MG42, so we wrap the function:
+--   - our PPSh-41 and SVT-40, and a gunner's MG42, are standard
+--   - any other German gun is swapped for the class's weapon in ISSUE
+--   - the Diversant (and the Golden Boy perk) stay immune, as in the game
 
--- Suppressed weapons: firing does not always break the stealth or camo buff (the Sten MkVI
--- rule). The code patch in qm.toml looks for weapon.suppressed. Add a weapon's tag here.
-local SUPPRESSED = { mosinBramit = true, ppdBramit = true, ppdBramitDrum = true }
+local SOVIET = { ppsh41 = true, svt40 = true }
 
--- Runs after every weapon is built. tag is the weapon's tag, e.g. "mosin".
-function H.on_weapon_created(weapon, tag)
-  -- A weapon table is reused when a soldier changes guns, so the flag is set or cleared every time.
-  weapon.primaryAT = PRIMARY_AT[weapon.tag] or nil
-  weapon.suppressed = SUPPRESSED[weapon.tag] or nil
+-- Weapon issued per class. Anyone not listed (AT Rifleman, recruits) gets DEFAULT_ISSUE.
+local ISSUE = {
+  rifle = "svt40", medic = "svt40", officer = "svt40", comms = "svt40", sniper = "svt40",
+  light = "pps", scout = "pps", engy = "pps", commando = "pps",
+  gunner = "dp",
+}
+local DEFAULT_ISSUE = "svt40"
+
+-- The deployed soldier carrying this gun, if any.
+local function holder(gun)
+  local troops = rawget(_G, "player") and player.deployedTroops
+  if type(troops) ~= "table" then return nil end
+  for _, dude in ipairs(troops) do
+    if dude.weapon == gun then return dude end
+  end
+  return nil
+end
+
+-- True while the Standardisation condition is being applied.
+local function standardising()
+  local p = rawget(_G, "player")
+  return p ~= nil and (tonumber(p.bcModStandard) or 0) > 0
+end
+
+local function immune(dude)
+  if dude.faction ~= "allied" or dude.spec == "intel" then return true end
+  local hasPerk = rawget(_G, "hasPerk")
+  return type(hasPerk) == "function" and hasPerk(dude, 8)   -- perk 8: Golden Boy
+end
+
+local function wrap_non_standard()
+  local orig = rawget(_G, "nonStandard")
+  if type(orig) ~= "function" then
+    print("[Eastern Front] nonStandard not found; Standardisation stays the game's")
+    return
+  end
+  _G.nonStandard = function(gun, ...)
+    if type(gun) ~= "table" or not standardising() then return orig(gun, ...) end
+    local dude = holder(gun)
+    if SOVIET[gun.tag] or (gun.tag == "mg42" and dude and dude.spec == "gunner") then return false end
+    if not orig(gun, ...) then return false end
+    if not dude or immune(dude) then return true end
+    -- Swap the gun here, then report it as standard so the game doesn't swap it again.
+    _G.weaponCreator(gun, ISSUE[dude.spec] or DEFAULT_ISSUE)
+    return false
+  end
+end
+
+-- Runs once per side the faction holds; only wrap once.
+function H.on_enable(faction)
+  if not H.wrapped then
+    H.wrapped = true
+    wrap_non_standard()
+  end
 end
 
 -- The game's window icon is set before QuarterMaster replaces this sprite.
