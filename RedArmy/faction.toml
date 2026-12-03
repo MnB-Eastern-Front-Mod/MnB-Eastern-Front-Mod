@@ -141,8 +141,6 @@ based_on = "springfield"
 name = "Mosin M44 Carbine"
 description = "Mosin M44 carbine, slightly heavier than Mosin M38 due to the integrated folding bayonet."
 # Folding bayonet:
-melee_damage = [1, 50]            # added to hand-to-hand damage
-melee_skill = 10                  # PLACEHOLDER: added to the hand-to-hand attack roll
 top_sprite = "weapons/top_mosin44.png"
 side_sprite = "weapons/side_mosin44.png"
 sound = "sounds/sks.wav"
@@ -449,7 +447,7 @@ name = "TOZ-B"
 description = "TOZ-B, double-barrel hunting shotgun, now primarily used by partisans. Close-range little marvel and capable of a quick second shot."
 top_sprite = "weapons/top_tozB.png"
 side_sprite = "weapons/side_tozB.png"
-sound = "shotGunSound"
+sound = "sounds/baikal.wav"
 mag_sprite = "shell"
 stats = { action = "semi", ammo = 2, maxAmmo = 2, range = 300, damage = 200, recoil = 20, bulk = 5, rof = 1, rofTime = 99, jam = 2, rgCapable = 0 }
 
@@ -460,7 +458,7 @@ name = "AS-44"
 description = "AS-44, prototype 7.62x39mm Sudayev assault rifle with a 30-round magazine. Good range and steady automatic fire, but heavy and slow to handle."
 top_sprite = "weapons/top_as44.png"
 side_sprite = "weapons/side_as44.png"
-sound = "stg44Sound"
+sound = "sounds/akSound.wav"
 mag_sprite = "stgMag"
 stats = { action = "auto", ammo = 30, maxAmmo = 30, range = 365, damage = 85, recoil = 6, bulk = 12, rof = 10, rofTime = 0.10, jam = 15, rgCapable = 0 }
 
@@ -471,7 +469,7 @@ name = "RD-44"
 description = "RD-44, prototype 7.62x39mm Degtyarev machine gun that will become the legendary RPD. Low bulk and exceptionally low recoil for a machine gun thanks to intermediate ammunition."
 top_sprite = "weapons/top_rd44.png"
 side_sprite = "weapons/side_rd44.png"
-sound = "stg44Sound"
+sound = "sounds/rpd.wav"
 mag_sprite = "ppshMag"
 stats = { action = "auto", class = "lmg", ammo = 100, maxAmmo = 100, range = 350, damage = 85, recoil = 6, bulk = 17, rof = 15, rofTime = 0.0923, jam = 8, rgCapable = 0 }
 
@@ -546,6 +544,11 @@ scopedEnfield = "scopedMosinPE"
 # t22 = "as44"
 
 [sprites]
+#app icon
+icone = "misc/modIcon.png"
+# bcs
+cond30 = "misc/cond30.png"
+# weapon magsprites
 dpMag = "misc/dpMag.png"
 ppsMag = "misc/ppsMag.png"
 dtMag = "misc/dtMag.png"
