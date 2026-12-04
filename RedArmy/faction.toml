@@ -140,14 +140,14 @@ tag = "mosin44"
 based_on = "springfield"
 name = "Mosin M44 Carbine"
 description = "Mosin M44 carbine, slightly heavier than Mosin M38 due to the integrated folding bayonet."
-# Folding bayonet:
 top_sprite = "weapons/top_mosin44.png"
 side_sprite = "weapons/side_mosin44.png"
 sound = "sounds/sks.wav"
 mag_sprite = "genericMag"
+# Folding bayonet: hand-to-hand bonuses, and a stab instead of the swing (hooks.lua, THRUST).
 melee_skill = 20
 melee_defense = 10
-melee_damage = [10,50]
+melee_damage = [10, 50]
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 400, damage = 80, recoil = 10, bulk = 7.5, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
 [[weapons]]
@@ -308,7 +308,7 @@ top_sprite = "weapons/top_dp.png"
 side_sprite = "weapons/side_dp.png"
 sound = "brenSound"
 mag_sprite = "dpMag"
-stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 22, rof = 12, rofTime = 0.11, jam = 9, rgCapable = 0 }
+stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 22, rof = 15, rofTime = 0.11, jam = 9, rgCapable = 0 }
 
 [[weapons]]
 tag = "dpm"
@@ -319,7 +319,7 @@ top_sprite = "weapons/top_dpm.png"
 side_sprite = "weapons/side_dpm.png"
 sound = "brenSound"
 mag_sprite = "dpMag"
-stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 20, rof = 10, rofTime = 0.109, jam = 6, rgCapable = 0 }
+stats = { action = "auto", class = "lmg", ammo = 47, maxAmmo = 47, range = 375, damage = 95, recoil = 10, bulk = 20, rof = 15, rofTime = 0.109, jam = 6, rgCapable = 0 }
 
 [[weapons]]
 tag = "dt"
@@ -330,7 +330,7 @@ top_sprite = "weapons/top_dt.png"
 side_sprite = "weapons/side_dt.png"
 sound = "brenSound"
 mag_sprite = "dtMag"
-stats = { action = "auto", class = "lmg", ammo = 63, maxAmmo = 63, range = 375, damage = 95, recoil = 11, bulk = 18, rof = 10, rofTime = 0.109, jam = 7, rgCapable = 0 }
+stats = { action = "auto", class = "lmg", ammo = 63, maxAmmo = 63, range = 375, damage = 95, recoil = 11, bulk = 18, rof = 20, rofTime = 0.109, jam = 7, rgCapable = 0 }
 
 # ---- Sniper rifles ----
 [[weapons]]
@@ -394,7 +394,7 @@ tag = "boysAT"
 kind = "at_rifle"
 based_on = "boysRifle"
 name = "Boys AT Rifle"
-description = "Boys .55 anti-tank rifle from lend-lease. Punches through cover at a very good range. Extremely heavy."
+description = "Boys .55 anti-tank rifle from lend-lease. Punches through cover at a very good range. Extremely heavy. -20% to cover save."
 # top_sprite = "weapons/top_boysAT.png"      # until the art is in, it uses the game's Boys art
 # side_sprite = "weapons/side_boysAT.png"
 sound = "atRifleSound"
@@ -415,7 +415,7 @@ tag = "ptrd"
 kind = "at_rifle"
 based_on = "boysRifle"
 name = "PTRD"
-description = "PTRD, single-shot 14.5mm anti-tank rifle. Excellent range and damage, but extremely cumbersome and requires reloading after every shot."
+description = "PTRD, single-shot 14.5mm anti-tank rifle. Very cumbersome, but can punch through light armour and cover. -35% to cover save. "
 top_sprite = "weapons/top_ptrd.png"
 side_sprite = "weapons/side_ptrd.png"
 sound = "atRifleSound"
@@ -431,7 +431,7 @@ tag = "ptrs"
 kind = "at_rifle"
 based_on = "boysRifle"
 name = "PTRS"
-description = "PTRS, semi-automatic 14.5mm anti-tank rifle with a five-round magazine. Powerful shots and rapid follow-up fire, but even heavier than the PTRD."
+description = "PTRS, semi-auto 14.5mm anti-tank rifle with a 5-round magazine. Devastating to light armour at the expense of even heavier weight. -35% to cover save"
 top_sprite = "weapons/top_ptrs.png"
 side_sprite = "weapons/side_ptrs.png"
 sound = "atRifleSound"
@@ -552,6 +552,11 @@ cond30 = "misc/cond30.png"
 dpMag = "misc/dpMag.png"
 ppsMag = "misc/ppsMag.png"
 dtMag = "misc/dtMag.png"
+# Bayonet thrust frames, one set per unit: allied, sarge, para, french.
+# allied_thrust1 = "units/thrust/allied_thrust1.png"   # wind-up
+# allied_thrust2 = "units/thrust/allied_thrust2.png"   # stab
+# allied_thrust3 = "units/thrust/allied_thrust3.png"   # stab, held
+# allied_thrust4 = "units/thrust/allied_thrust4.png"   # pull back
 # Images shaped unlike the game's give the size to draw them at.
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
@@ -563,6 +568,8 @@ light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
 engy_pack = "misc/engy_pack.png"
+# badge_none = { file = "misc/redstar20.png", size = [20,20] }
+spec_ = { file = "misc/redstar20.png", size = [40,40] }
 # The PWM's images are under ORDNANCE.
 
 # ============================== CLASSES ==============================

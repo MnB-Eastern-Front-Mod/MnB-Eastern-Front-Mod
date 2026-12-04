@@ -47,6 +47,7 @@
     "conditions",
     "abilities",
     "item_pools",
-    "vehicles"
+    "vehicles",
+    "short_patches"
   ]
 }
