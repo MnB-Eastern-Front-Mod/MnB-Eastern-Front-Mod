@@ -586,6 +586,9 @@ engy_pack = "misc/engy_pack.png"
 # badge_none = { file = "misc/redstar20.png", size = [20,20] }
 spec_ = { file = "icons/redstar20.png", size = [30,30] }
 # The PWM's images are under ORDNANCE.
+# Raft for the Dnieper landing
+lvcpSprite = "misc/barge.png"
+lvcpSprite_open = "misc/barge.png"
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
