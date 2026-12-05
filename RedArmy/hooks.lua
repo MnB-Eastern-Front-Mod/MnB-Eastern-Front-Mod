@@ -113,7 +113,7 @@ H.thrust = Thrust
 
 -- The game's window icon is set before QuarterMaster replaces this sprite.
 local function set_window_icon(faction)
-  local path = faction.root .. "/misc/modIcon.png"
+  local path = faction.root .. "/icons/modIcon.png"
   local file, err = io.open(path, "rb")
   if not file then
     error("can't read window icon " .. path .. ": " .. tostring(err))

@@ -39,6 +39,8 @@ rankText_1 = "Promote to Yefreitor: +5 combat skill"
 rankText_2 = "Promote to Mladshiy Serzhant: +5 combat skill"
 rankText_3 = "Promote to Serzhant: +5 combat skill"
 
+brief_1 = "Tonight, our regiment is crossing the Dnieper with the rest of the 39th Guards Rifle Division near Chapli, south of Dnipropetrovsk. With artillery support, the Razvedvzvod will cross before the main echelon, and establish a foothold on the western bank. The Germans have fortified the river line and covered the likely landing points, so we must cross quickly under the cover of darkness. \n \nHold the bridgehead long enough for the main body to cross. The success of the coming offensive depends on our speed and determination. Good luck!"
+
 
 # ============================== INTRO ==============================
 # The date and unit over the landing, and a line on the first screen.
@@ -545,7 +547,12 @@ scopedEnfield = "scopedMosinPE"
 
 [sprites]
 #app icon
-icone = "misc/modIcon.png"
+icone = "icons/modIcon.png"
+
+#otl.str. badge
+miniRangerTab = "icons/tinyShooterBadge.png"
+rangerTraining = "icons/SharpshooterTraining.png"
+
 # bcs
 cond30 = "misc/cond30.png"
 # weapon magsprites
@@ -577,7 +584,7 @@ sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
 engy_pack = "misc/engy_pack.png"
 # badge_none = { file = "misc/redstar20.png", size = [20,20] }
-spec_ = { file = "misc/redstar20.png", size = [40,40] }
+spec_ = { file = "icons/redstar20.png", size = [30,30] }
 # The PWM's images are under ORDNANCE.
 
 # ============================== CLASSES ==============================
