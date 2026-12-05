@@ -72,8 +72,9 @@ local THRUST = {
 }
 local BACK, REACH = 8, 16   -- pixels the weapon slides back (wind-up, recovery) and forward (stab)
 
--- The game's four attack frames: wind-up, stab, stab held, pull back.
-local STEP = { attack1 = 1, attack2 = 2, attack3 = 3, attack4 = 4 }
+-- The game's four attack steps (wind-up, stab, stab held, pull back) use two thrust frames:
+-- 1 drawn back, 2 stabbing. So the thrust plays 1, 2, 2, 1.
+local STEP = { attack1 = 1, attack2 = 2, attack3 = 2, attack4 = 1 }
 
 -- "top", "side" or nil (not thrusting). A "top" weapon without a top sprite uses "side".
 local function thrust_kind(soldier)
@@ -85,7 +86,7 @@ end
 
 local Thrust = {}
 
--- Soldier art: <unit>_thrust1 to 4 when [sprites] in faction.toml sets them, else the
+-- Soldier art: <unit>_thrust1 or 2 when [sprites] in faction.toml sets them, else the
 -- game's attack frame (nil here).
 function Thrust.frame(soldier)
   if not thrust_kind(soldier) then return nil end

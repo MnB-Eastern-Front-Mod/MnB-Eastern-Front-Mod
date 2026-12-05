@@ -552,11 +552,19 @@ cond30 = "misc/cond30.png"
 dpMag = "misc/dpMag.png"
 ppsMag = "misc/ppsMag.png"
 dtMag = "misc/dtMag.png"
-# Bayonet thrust frames, one set per unit: allied, sarge, para, french.
-# allied_thrust1 = "units/thrust/allied_thrust1.png"   # wind-up
-# allied_thrust2 = "units/thrust/allied_thrust2.png"   # stab
-# allied_thrust3 = "units/thrust/allied_thrust3.png"   # stab, held
-# allied_thrust4 = "units/thrust/allied_thrust4.png"   # pull back
+# Bayonet thrust frames: 100x100 PNGs in units/thrust/, two per unit, played 1, 2, 2, 1.
+# Remove the "# " once a unit's pair is drawn. A unit without them keeps the game's swing.
+# allied_thrust1 = "units/thrust/allied_thrust1.png"   # drawn back (wind-up and pull back)
+# allied_thrust2 = "units/thrust/allied_thrust2.png"   # stabbing
+# sarge_thrust1 = "units/thrust/sarge_thrust1.png"
+# sarge_thrust2 = "units/thrust/sarge_thrust2.png"
+# para_thrust1 = "units/thrust/para_thrust1.png"
+# para_thrust2 = "units/thrust/para_thrust2.png"
+# french_thrust1 = "units/thrust/french_thrust1.png"
+# french_thrust2 = "units/thrust/french_thrust2.png"
+# Grunts (the game's AI riflemen) share the sergeant's frames.
+# grunt_thrust1 = "units/thrust/sarge_thrust1.png"
+# grunt_thrust2 = "units/thrust/sarge_thrust2.png"
 # Images shaped unlike the game's give the size to draw them at.
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
