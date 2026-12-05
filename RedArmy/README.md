@@ -9,10 +9,12 @@ The structure is complete; much of the content is still placeholder.
 |---|---|
 | `mod.json` | The mod's id, name, version and the QuarterMaster features it uses. |
 | `faction.toml` | The army: names, text, ranks, weapons, classes, grenades, skills, battle conditions, commander abilities, vehicles. Most work happens here. |
-| `hooks.lua` | Lua for what `faction.toml` can't do yet. For now, only the Standardisation condition. |
+| `hooks.lua` | Lua for what `faction.toml` can't do yet: the Standardisation condition, the bayonet thrust (which weapons stab, and how far) and the window icon. |
+| `qm.toml` | Changes to the game's code: the rank icon's position and the bayonet thrust's draw patches. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |
-| `weapons/` | Weapon art: `top_<tag>.png` (in hand) and `side_<tag>.png` (in menus). Sounds go here too. |
+| `weapons/` | Weapon art: `top_<tag>.png` (in hand) and `side_<tag>.png` (in menus). |
+| `sounds/` | Weapon sounds. |
 | `voices/`, `voices_partisans/` | Voice lines, named like the game's (`contact1.wav` ...). |
 | `vehicles/<name>/` | Vehicle art: `body.png`, `turret.png`, `husk.png`, `debris1.png` ... |
 | `icons/`, `misc/` | Class badges and other images and sounds. |
@@ -25,7 +27,7 @@ sheet) and what is a PLACEHOLDER to replace. Lines starting with `# ` are switch
 the `# ` to switch one on. Anything left out stays vanilla.
 
 Real so far: ranks, campaign map names, 31 weapons with stats and text (28 with their own art),
-AT rifle behaviour, grenades, the 12 classes' names, start weapons and unlocks, battle
+AT rifle behaviour, the M44's bayonet (melee bonuses and the thrust), grenades, the 12 classes' names, start weapons and unlocks, battle
 conditions, commander ability renames, 7 vehicle names and the partisan weapon pool.
 
 Still placeholder: name lists, unit art, sounds and voices, vehicle art, class descriptions,

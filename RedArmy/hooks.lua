@@ -59,16 +59,60 @@ local function wrap_non_standard()
   end
 end
 
--- Runs once per side the faction holds; only wrap once.
-function H.on_enable(faction)
-  if not H.wrapped then
-    H.wrapped = true
-    wrap_non_standard()
-  end
+-- Bayonet thrust
+-- In the game every hand-to-hand attack is a rifle-butt swing. A soldier holding a weapon in
+-- THRUST stabs straight ahead instead. This is looks only: the damage comes from the weapon's
+-- melee keys in faction.toml. qm.toml has the draw patches that call efThrust below.
+
+-- Weapon tag = the sprite drawn during the thrust:
+--   "top"   the in-hand sprite (top_<tag>.png), as when aiming. The bayonet must show on it.
+--   "side"  the menu sprite (side_<tag>.png), turned to point ahead.
+local THRUST = {
+  mosin44 = "top",
+}
+local BACK, REACH = 8, 16   -- pixels the weapon slides back (wind-up, recovery) and forward (stab)
+
+-- The game's four attack steps (wind-up, stab, stab held, pull back) use two thrust frames:
+-- 1 drawn back, 2 stabbing. So the thrust plays 1, 2, 2, 1.
+local STEP = { attack1 = 1, attack2 = 2, attack3 = 2, attack4 = 1 }
+
+-- "top", "side" or nil (not thrusting). A "top" weapon without a top sprite uses "side".
+local function thrust_kind(soldier)
+  if not STEP[soldier.state] or type(soldier.weapon) ~= "table" then return nil end
+  local kind = THRUST[soldier.weapon.tag]
+  if kind == "top" and rawget(_G, "top_" .. soldier.weapon.tag) == nil then kind = "side" end
+  return kind
 end
 
+local Thrust = {}
+
+-- Soldier art: <unit>_thrust1 or 2 when [sprites] in faction.toml sets them, else the
+-- game's attack frame (nil here).
+function Thrust.frame(soldier)
+  if not thrust_kind(soldier) then return nil end
+  return rawget(_G, soldier.tag .. "_thrust" .. STEP[soldier.state])
+end
+
+-- The weapon image: the top sprite for a "top" thrust, else the game's side sprite (nil here).
+function Thrust.gun(soldier)
+  if thrust_kind(soldier) ~= "top" then return nil end
+  return rawget(_G, "top_" .. soldier.weapon.tag)
+end
+
+-- Takes the game's angle, x/y scale and x/y offsets for the weapon and returns the thrust's.
+-- Offsets: minus is forward.
+function Thrust.pose(soldier, angle, sx, sy, x, y)
+  local kind = thrust_kind(soldier)
+  if not kind then return angle, sx, sy, x, y end
+  local slide = -REACH
+  if soldier.state == "attack1" or soldier.state == "attack4" then slide = BACK end
+  if kind == "top" then return 0, 1, 1, 0, slide end
+  return math.rad(-90), 0.7, 0.8, -slide, 0
+end
+H.thrust = Thrust
+
 -- The game's window icon is set before QuarterMaster replaces this sprite.
-function H.on_enable(faction)
+local function set_window_icon(faction)
   local path = faction.root .. "/misc/modIcon.png"
   local file, err = io.open(path, "rb")
   if not file then
@@ -82,6 +126,16 @@ function H.on_enable(faction)
 
   local data = love.filesystem.newFileData(bytes, "modIcon.png")
   love.window.setIcon(love.image.newImageData(data))
+end
+
+-- Runs once per side the faction holds; the wrap is done only once.
+function H.on_enable(faction)
+  if not H.wrapped then
+    H.wrapped = true
+    wrap_non_standard()
+  end
+  _G.efThrust = Thrust
+  set_window_icon(faction)
 end
 
 return H
