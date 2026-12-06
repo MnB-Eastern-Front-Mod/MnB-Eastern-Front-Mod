@@ -4,6 +4,11 @@
 [manifest]
 version = "1.0.0"
 
+[publish]
+repository = "MnB-Eastern-Front-Mod/MnB-Eastern-Front-Mod"
+asset = "RedArmy.zip"
+summary = "One line shown in the mod list."
+
 
 # ============================== RANK ICON ==============================
 # Draws the rank icon a bit larger, without the game's vertical offset.
