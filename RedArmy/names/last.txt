@@ -1,8 +1,20 @@
 # PLACEHOLDER: a few sample surnames. Replace with the real list.
 # One name per line. Lines starting with # are ignored.
 Ivanov
+Ivanyuk
 Petrov
 Smirnov
 Kuznetsov
 Sokolov
 Popov
+Medvedev
+Denisovich
+Kovalevsky
+Timofeev
+Tatarenko
+Nikitin
+Vasiliev
+Keith
+Portyanko
+Plakhov
+

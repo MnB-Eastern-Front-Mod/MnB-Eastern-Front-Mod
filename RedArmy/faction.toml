@@ -548,9 +548,7 @@ scopedEnfield = "scopedMosinPE"
 [sprites]
 #app icon
 icone = "icons/modIcon.png"
-
-#otl.str. badge
-miniRangerTab = "icons/tinyShooterBadge.png"
+miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [1, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
 # bcs
@@ -583,8 +581,7 @@ light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
 engy_pack = "misc/engy_pack.png"
-# badge_none = { file = "misc/redstar20.png", size = [20,20] }
-spec_ = { file = "icons/redstar20.png", size = [30,30] }
+spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
 # The PWM's images are under ORDNANCE.
 # Raft for the Dnieper landing
 lvcpSprite = "misc/barge.png"
@@ -758,6 +755,9 @@ description = "Throws a large impact grenade packing 700g explosive"
 sprite = "misc/rpg40.png"
 explosion = "rpg40"
 range = 650
+speed = 300
+# idk what the orig speed is but this should be a bit slower hopefully.
+# any way to slow down the spin?
 cooldown = 150
 impact = true
 wall_pass = 50
