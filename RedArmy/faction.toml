@@ -122,7 +122,7 @@ name = "Mosin M91/30"
 description = "Mosin M91/30, the standard-issue rifle of the Red Army. Excellent range and damage, but heavy and slow to fire."
 top_sprite = "weapons/top_mosin.png"
 side_sprite = "weapons/side_mosin.png"
-sound = "springfieldSound"
+sound = "g98Sound"
 mag_sprite = "genericMag"
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 500, damage = 105, recoil = 15, bulk = 12, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
@@ -506,11 +506,19 @@ stats = { action = "auto", ammo = 20, maxAmmo = 20, range = 500, damage = 90, re
 # Weapon pools: allied, allied_sniper, grunt, para, resistance, smg, axis, axis_crew.
 # Item pools: loot (enemy drops), ammo_loot (special ammo), supply (crates).
 # REAL: the stats sheet's partisan weapons (the vanilla pool already has the MP 40).
-[pools.resistance]           # the partisans (vanilla French unit)
+[pools.resistance]           # weapons of the partisans (the vanilla French unit)
 add = ["berdan", "shotgun", "ppshObrez"]
-# remove = ["shotgun", "sten", "bren"]       # PLACEHOLDER: vanilla guns to take out of the pool
+remove = ["shotgun", "sten", "bren", "mas36", "chauchat"]       # PLACEHOLDER: vanilla guns to take out of the pool
 
-# REAL: no Bangalore torpedoes in supply crates (the few placed on maps stay).
+# PLACEHOLDER: nothing decided for the other pools.
+[pools.grunt]
+add = ["mosin", "mosin38", "dt"]
+remove = ["springfield", "shotgun"]
+
+[pools.para]
+add = ["dt"]
+remove = ["shotgun", "stenMKVI", "sten", "ppd"]
+
 [pools.supply]
 remove = ["loot_bangalore"]
 
@@ -538,7 +546,7 @@ tommy = "ppsh41"
 m1Carbine = "mosin38"
 m1CarbinePara = "mosin44"
 m1919 = "dpm"
-matchGarand = "svt38"
+matchGarand = "avt40"
 scopedGarand = "scopedSvt40"
 scopedSpringfield = "scopedMosinPU"
 scopedEnfield = "scopedMosinPE"
