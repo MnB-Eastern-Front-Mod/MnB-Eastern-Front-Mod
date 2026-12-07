@@ -1040,6 +1040,9 @@ name = "T-34"
 [[vehicles]]
 reskin = "stuart"
 name = "T-70"
+body = "vehicles/t70/hull.png"
+turret = "vehicles/t70/turret.png"
+call_signs = ["Malyutka", "Ot Kolkhoznika Pavlova", "Shustrik" ]
 
 [[vehicles]]
 reskin = "m10"
