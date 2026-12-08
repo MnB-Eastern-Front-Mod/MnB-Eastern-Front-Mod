@@ -100,3 +100,21 @@ pattern = '_G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
 position = "at"
 payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
 times = 7
+
+
+# ============================== ENEMY WAVES ==============================
+# Enemy units added to some Campaign sectors, on top of the game's own. Here and not in
+# faction.toml, as an Allied faction can't hold [[waves]].
+# REAL: the planning doc's notes on who held each sector. PLACEHOLDER: the counts.
+
+# Magnuszew Bridgehead (the game's Ardennes): the Hermann Goring Fallschirm-Panzer division,
+# "literally fighting FJs with tanks".
+[[waves]]
+where = { sectors = ["ardenne"] }
+units = [{ unit = "fj", count = [4, 8] }, { unit = "fj", count = 1, class = "gunner" }]
+vehicles = [{ tag = "panzer4", count = [0, 1] }]
+
+# Berlin: the SS, Charlemagne among them.
+[[waves]]
+where = { sectors = ["berlin"] }
+units = [{ unit = "ss", count = [6, 10] }, { unit = "ss", count = 1, class = "gunner" }]

@@ -75,6 +75,62 @@ lines = ["Red Army Mod loaded!"]
 "DDAY + " = "DAY "                # PLACEHOLDER: the day count over the battle ("DDAY + 12")
 
 
+# ============================== CAMPAIGN MAPS ==============================
+# Which of the game's 15 map builders makes each sector's battles, and where it snows.
+# PLACEHOLDER: a first pass at the doc's "rough approximations for each zone", from its Setting
+# and Vanilla Analogue columns. Sectors not listed keep the game's maps.
+# Builders: beach, swamp, hedgerow, town, ruined, mortain, rural_brest, new_brest, aachen,
+# forest, rhine, ardenne, roer, cologne, heart_of_germany.
+[campaign]
+snow = false                      # no snow, except the winter sectors below
+
+[[campaign.maps]]                 # Dnipropetrovsk: dense city
+where = { sectors = { aure_valley = "always" } }
+builder = "aachen"
+
+[[campaign.maps]]                 # Nikopol, Inhulets Bridgehead: marshes, mud, flooded land
+where = { sectors = { hedgerows = "always", vire = "always" } }
+builder = "swamp"
+
+[[campaign.maps]]                 # Inhulets River, Kovel - Western Bug: a narrow river crossing
+where = { sectors = { st_lo = "always", aachen = "always" } }
+builder = "roer"
+
+[[campaign.maps]]                 # Southern Bug Crossing: a major river crossing
+where = { sectors = { operation_luttich = "always" } }
+builder = "rhine"
+
+[[campaign.maps]]                 # Odessa, Berlin: big cities
+where = { sectors = { brest_fortress = "always", berlin = "always" } }
+builder = "cologne"
+
+[[campaign.maps]]                 # Dniester-Sherpen Bridgehead: flat, with forests
+where = { sectors = { siegfried_line = "always" } }
+builder = "forest"
+
+[[campaign.maps]]                 # Lublin: city fighting
+where = { sectors = { hurtgen_forest = "always" } }
+builder = "aachen"
+
+[[campaign.maps]]                 # Vistula-Oder, January 1945: wide maps, snow
+where = { sectors = ["roer"] }
+snow = true
+
+[[campaign.maps]]                 # Festung Kustrin: a fortress, like Brest. February 1945
+where = { sectors = { cologne_plain = "always" } }
+builder = "new_brest"
+snow = true
+
+[[campaign.maps]]                 # Oder Crossing: an assault over the ice
+where = { sectors = { munchen_gladbach = "always" } }
+builder = "rhine"
+snow = true
+
+[[campaign.maps]]                 # Seelow Heights: "use the cliff thing"
+where = { sectors = { elbe_river = "always" } }
+builder = "mortain"
+
+
 # ============================== RANKS ==============================
 # REAL: the doc's Guards ranks, lowest first.
 [ranks]
@@ -544,27 +600,27 @@ scopedEnfield = "scopedMosinPE"
 # t22 = "as44"
 
 [sprites]
-#app icon
-icone = "misc/modIcon.png"
+# The window icon (misc/modIcon.png) is set by hooks.lua: the game reads its icon only once,
+# as it starts.
 # bcs
 cond30 = "misc/cond30.png"
-# weapon magsprites
-dpMag = "misc/dpMag.png"
-ppsMag = "misc/ppsMag.png"
-dtMag = "misc/dtMag.png"
+# weapon magsprites: images the game doesn't have, so new = true
+dpMag = { file = "misc/dpMag.png", new = true }
+ppsMag = { file = "misc/ppsMag.png", new = true }
+dtMag = { file = "misc/dtMag.png", new = true }
 # Bayonet thrust frames: 100x100 PNGs in units/thrust/, two per unit, played 1, 2, 2, 1.
 # Remove the "# " once a unit's pair is drawn. A unit without them keeps the game's swing.
-# allied_thrust1 = "units/thrust/allied_thrust1.png"   # drawn back (wind-up and pull back)
-# allied_thrust2 = "units/thrust/allied_thrust2.png"   # stabbing
-# sarge_thrust1 = "units/thrust/sarge_thrust1.png"
-# sarge_thrust2 = "units/thrust/sarge_thrust2.png"
-# para_thrust1 = "units/thrust/para_thrust1.png"
-# para_thrust2 = "units/thrust/para_thrust2.png"
-# french_thrust1 = "units/thrust/french_thrust1.png"
-# french_thrust2 = "units/thrust/french_thrust2.png"
+# allied_thrust1 = { file = "units/thrust/allied_thrust1.png", new = true }   # drawn back (wind-up and pull back)
+# allied_thrust2 = { file = "units/thrust/allied_thrust2.png", new = true }   # stabbing
+# sarge_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
+# sarge_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
+# para_thrust1 = { file = "units/thrust/para_thrust1.png", new = true }
+# para_thrust2 = { file = "units/thrust/para_thrust2.png", new = true }
+# french_thrust1 = { file = "units/thrust/french_thrust1.png", new = true }
+# french_thrust2 = { file = "units/thrust/french_thrust2.png", new = true }
 # Grunts (the game's AI riflemen) share the sergeant's frames.
-# grunt_thrust1 = "units/thrust/sarge_thrust1.png"
-# grunt_thrust2 = "units/thrust/sarge_thrust2.png"
+# grunt_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
+# grunt_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
 # Images shaped unlike the game's give the size to draw them at.
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
@@ -588,7 +644,8 @@ spec_ = { file = "misc/redstar20.png", size = [40,40] }
 # Other keys (PLACEHOLDER examples under [classes.rifle]):
 #   description   text after the name
 #   bonus         replaces the vanilla class bonus
-#   skills        names and text for the 3 skills (what they do stays vanilla)
+#   buff          held by every soldier of the class (see BUFFS)
+#   skills        names and text for the 3 skills (what they do: SKILLS and ORDNANCE below)
 #   icon          the class badge
 
 [classes.rifle]              # vanilla Heavy Infantry
@@ -629,11 +686,19 @@ unlocks = ["mosin44", "svt38", "svt40"]
 name = "Radist"
 start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
+# REAL: the doc's three fire missions, in place of the strafe, the bomb and the barrage
+# (see ORDNANCE).
+skills = [
+  "82mm Mortars, a battalion mortar fire mission on your indicated location: fast and wide",
+  "76.2mm Divisional Gun, direct fire from the divisional guns on your indicated location",
+  "152mm Barrage, a heavy barrage on your indicated location, slow to arrive but tightly grouped",
+]
 
 [classes.officer]            # vanilla Officer
 name = "Officer"
 start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
+# REAL idea: the doc's passive Inspiration, morale for the soldiers near him (BUFFS).
 # The second skill keeps its vanilla text until "Focus Fire" is coded.
 skills = [
   "Ura! All members of your squad will be unpinned and immune to suppression for 5 sec",
@@ -647,6 +712,9 @@ start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
 # Replaces the vanilla bonus, so the vanilla mine detection x3 is repeated here.
 bonus = { max_health = 20, speed = -5, mine_detect_range = 3 }
+# REAL idea: the SN-42 steel breastplate. It stops bullets, one plate each, filled again as
+# each battle starts and when he picks up an item. PLACEHOLDER: 2 plates.
+buff = { plates = 2 }
 
 [classes.scout]              # vanilla Scout
 name = "Razvedchik"
@@ -797,7 +865,61 @@ kind = "airstrike"
 explosion = "at_grenade"          # PLACEHOLDER: each PTAB bomblet goes off as the game's AT grenade
 shots = 12                        # PLACEHOLDER: bomblets in one run
 spread = 200                      # PLACEHOLDER: how far apart they land
+vehicle_damage = { default = 2 }  # anti-tank bomblets: twice the damage to vehicles. PLACEHOLDER
 # plane = "misc/il2.png"          # PLACEHOLDER: the game's plane until there is art
+
+# The Radist's fire missions (classes.comms). REAL: the guns and cooldowns from the planning
+# doc. PLACEHOLDER: shells, delays and spreads, read from the doc's descriptions. The 152mm's
+# two or three ranging shots before the barrage aren't modelled.
+[[explosions]]
+id = "shell_152"
+based_on = "artillery"            # the game's artillery shell, then these
+blast_radius = 120
+frag_radius = 220
+crater = 15
+
+[[ordnance]]
+id = "mortar_82"
+kind = "artillery"                # called in where he clicks
+explosion = "mortar"              # the game's mortar round
+shots = 8
+spread = 250                      # "wide coverage"
+delay = 4                         # "fast response": seconds to the first round
+interval = 1
+cooldown = 180
+skill = { class = "comms", slot = 1 }      # vanilla: strafe
+
+[[ordnance]]
+id = "zis3_fire"
+kind = "artillery"
+explosion = "artillery"           # the game's artillery shell
+shots = 4
+spread = 100
+delay = 12                        # "10-15 seconds"
+interval = 2
+cooldown = 300
+skill = { class = "comms", slot = 2 }      # vanilla: bomb drop
+
+[[ordnance]]
+id = "barrage_152"
+kind = "artillery"
+explosion = "shell_152"
+shots = 7                         # "6-8 shells"
+spread = 120                      # "close grouping"
+delay = 45                        # the doc's 25 seconds of ranging, then 20 more
+interval = 0.75                   # "landing rapidly"
+cooldown = 600
+skill = { class = "comms", slot = 3 }      # vanilla: artillery
+
+# The commander's 120mm mortars (COMMANDER ABILITIES). PLACEHOLDER numbers.
+[[ordnance]]
+id = "mortar_120"
+kind = "artillery"
+explosion = "heavy_mortar"        # the game's heavy mortar round
+shots = 8
+spread = 200
+delay = 6
+interval = 1.5
 
 
 # ============================== SKILLS ==============================
@@ -807,6 +929,39 @@ spread = 200                      # PLACEHOLDER: how far apart they land
 class = "gunner"
 slot = 1                          # the bipod
 cooldown = 10                     # planning doc: "functionally like no cooldown"
+
+# The Strelok's B-32 is the game's armour-piercing rounds, moved from his first skill (now the
+# Limonka). Vanilla here: the rifle grenade.
+[[skills]]
+class = "rifle"
+slot = 2
+game = 1
+
+# REAL: the doc's Senior Rifleman's Rally, harder to pin within 200 of him. Vanilla here: the
+# light mortar. PLACEHOLDER: the numbers.
+[[skills]]
+class = "rifle"
+slot = 3
+buff = "senior_rally"
+buff_radius = 200
+cooldown = 120
+
+
+# ============================== BUFFS ==============================
+# Numbers a soldier holds for a while: from a skill, an ability, a perk, his class or his rank.
+
+[buffs.senior_rally]
+name = "Rallied"
+time = 30                         # PLACEHOLDER
+pin_resist = 30                   # PLACEHOLDER
+
+# REAL idea: the Officer's passive Inspiration. PLACEHOLDER numbers: soldiers of the squad within
+# 200 of an officer lose a quarter less morale.
+[buffs.inspiration]
+name = "Inspiration"
+morale_resist = 0.25
+aura = { radius = 200, targets = "squad", self = false }
+held_by = { classes = ["officer"] }
 
 # ============================== BATTLE CONDITIONS ==============================
 # Each Campaign battle draws 3 of these. An entry named after one of the game's 74 conditions
@@ -844,8 +999,9 @@ title = "SUBBOTNIK"
 text = "One of our comrades has returned from a 'volunteer' debris clearing detail. His patriotic zeal has been somewhat tempered, but he gained some work experience. One soldier has a -5% to max morale and +1 XP."
 
 [conditions.air_superiority]
-title = "FREE HUNTERS"            # the doc wants a 10% chance; the game's condition is 20%
-text = "The aces of the 176th Guards Fighter Regiment are out hunting the Luftwaffe. Axis air support has a 20% chance to be cancelled when called."
+title = "FREE HUNTERS"
+text = "The aces of the 176th Guards Fighter Regiment are out hunting the Luftwaffe. Axis air support has a 10% chance to be cancelled when called."
+bc_mods = { axis_no_air = -10 }   # REAL: the doc's 10%; the game's condition is 20%
 
 [conditions.tip_of_the_spear]
 title = "ADVANCED GUARD"
@@ -902,18 +1058,47 @@ ordnance = [{ id = "corps_artillery", count = 3, at = "enemy" }]   # the doc's 2
 [conditions.air_resupply]
 title = "AIR RESUPPLY"
 text = "The Fascists are supplying one of their cut-off units by air. We have an opportunity to capture and redistribute those supplies if they haven't got to them first. Supply crates come down near the enemy's lines."
-ordnance = [{ id = "enemy_supply_drop", count = 3, at = "enemy" }]   # PLACEHOLDER count
-# The doc's chance of another drop during the battle needs code.
+ordnance = [
+  { id = "enemy_supply_drop", count = 3, at = "enemy" },                    # PLACEHOLDER count
+  # REAL: more drops during the battle, flown in by the enemy's Ju 52. PLACEHOLDER timing:
+  # every 2 to 4 minutes, at most twice.
+  { id = "enemy_supply_drop", at = "enemy", every = [120, 240], times = 2, by = "axis" },
+]
 
-# REAL idea: vehicles stop on both sides, except the Kettenkrad (sdkfz2), horse carts and the
-# T-20 (weasel). PLACEHOLDER list: every vehicle that drives in; guns and emplacements still come.
+# REAL idea: rain and mud; vehicles stop on both sides, except the Kettenkrad (sdkfz2), horse
+# carts and the T-20 (weasel). PLACEHOLDER list: every vehicle that drives in; guns and
+# emplacements still come. Tanks called in by either side are refused too.
 [conditions.rasputitsa]
 title = "RASPUTITSA"
 text = "The seasonal rains have turned the roads into a muddy mess. The Germans aren't going anywhere fast, and neither are we. Only light tractors and horse carts get through to either side."
+like = "rainy_day"                # everything the game's Rainy Day does too
+buffs = { both = { move_bonus = -15 } }   # everyone slower in the mud. PLACEHOLDER: -15
+blocks = { both = ["armour"] }
 vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "none", m20 = "none", greyHound = "none", jeep = "none", deuce = "none", halfTrack = "none", ambulance = "none", landMattress = "none", clownCar = "none", panzer4 = "none", panther = "none", tiger = "none", stug = "none", flakPanzer = "none", wespe = "none", puma = "none", sdkfz = "none", sdkfz222 = "none", opel = "none", kubel = "none", benz = "none", bike = "none" }
 
-# Not done, they need code: the Replacements, Air Superiority (Contested Airspace) and H-Hour
-# reworks; Traitors, Sperrverband, Regimental Armourers, Ugly Ducklings, Come and See.
+# REAL: the doc's Come and See. PLACEHOLDER: what the burnt village is made of, and where.
+[conditions.come_and_see]
+title = "COME AND SEE"
+text = "Our forward scouts report German SS and police units operating in the area. No movement can be seen. Thick black smoke rises from the village ahead, but it doesn't come from chimneys. Allied morale -15, but hatred of the invaders makes our men 15% harder to pin."
+bc_mods = { allies_morale_buff = -15 }
+buffs = { allied = { pin_resist = 15 } }
+place = [
+  { object = "ruins", count = 2, at = "anywhere", spread = 250 },
+  { object = "rubble", count = 6, at = "anywhere", spread = 250 },
+]
+# Not done: the doc's flames (QuarterMaster has no fire to place). The village is rubble.
+
+# REAL idea: the doc's Traitors (ROA), "name subject to more working". PLACEHOLDER numbers.
+[conditions.traitors]
+title = "TRAITORS"
+text = "ROA units hold this sector. They are unreliable and their papers are poorly guarded: more of the enemy on the field, but actionable intel lies near their lines."
+bc_mods = { axis_troop_bonus = 10 }
+loot = [{ item = "loot_actionableIntel", count = 1, at = "enemy" }]
+
+# Not done, they need what QuarterMaster can't do yet: the Replacements, Air Superiority
+# (Contested Airspace) and H-Hour reworks; Sperrverband (a condition's own enemy units, and
+# German morale), Regimental Armourers (lootable German weapons), Ugly Ducklings (weaker
+# friendly tanks).
 
 
 # ============================== COMMANDER ABILITIES ==============================
@@ -921,10 +1106,19 @@ vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "n
 # game's 34 abilities renames it (its effect stays vanilla); any other name adds a new one.
 # Ability names: QuarterMaster modding wiki, "Commander abilities".
 
-# REAL: renames from the planning doc.
+# REAL: the doc's idea, the 82mm battalion mortar for the Radist (CLASSES) and the 120mm
+# regimental mortar for the commander, in place of the game's 81mm mortars.
 [abilities.mortars]
-name = "82mm Mortars"
-text = "Call in heavy mortar support. Relatively fast delivery and hard punching. 82mm mortars will deliver 8 rounds + 2 per rarity tiers."
+remove = true
+
+[abilities.mortars_120]
+name = "120mm Mortars"
+text = "Call in the regiment's heavy mortars on the spot you click. Relatively fast delivery and hard punching: 8 rounds, and 2 more per rarity tier."
+ordnance = "mortar_120"           # under ORDNANCE
+per_rarity = { shots = 2 }
+# icon = "icons/mortar_120.png"   # PLACEHOLDER: 46 by 46. Without one the card shows a blank icon.
+
+# REAL: renames from the planning doc.
 
 [abilities.westpointer]
 name = "Frunzentsy"
@@ -935,10 +1129,17 @@ text = "You can reroll the 3 command abilities offered during a promotion once p
 name = "Otlichny Strelok"
 text = "Gives an SVT-40 and +5 combat skill and max health points (+1 per rarity tier). The soldier will also be impervious to morale loss if he is in front of the squad."
 
-# Was French Resistance. They still arrive by car; the doc wants foot, horse cart or T-20.
+# REAL: the doc's Partisans, who "definitely shouldn't arrive by a car". They come on foot
+# from the start line, in place of the game's French Resistance car. PLACEHOLDER: 5 of them
+# (the game's car brought 4, +1 per rarity tier; the count can't grow with rarity).
 [abilities.french_resistance]
+remove = true
+
+[abilities.partisans]
 name = "Partisans"
-text = "Call in a car that will rush to your front line and deploy 4 +1 per rarity partisans. Due to their impetuous nature, they will not leave the car if there are no enemies in sight."
+text = "A band of 5 partisans comes up on foot from the start line to join the fight, led by their own."
+reinforce = { soldiers = [{ unit = "french", count = 5 }] }
+# icon = "icons/partisans.png"    # PLACEHOLDER: 46 by 46
 
 # Was Para Drop. Black Coats are Soviet marines; they still arrive by parachute.
 [abilities.para_drop]
@@ -958,21 +1159,22 @@ ordnance = "ptab_strike"
 per_rarity = { shots = 2 }
 # icon = "icons/il2.png"          # PLACEHOLDER: 46 by 46. Without one the card shows a blank icon.
 
-# Not done: Narkom's 100g (needs code); La-5FN Air Superiority, B-24 or Pe-8 raid, Yak-9K gun
-# run, 120mm mortar (undecided).
+# Not done: Narkom's 100g (QuarterMaster can't restore morale); La-5FN Air Superiority, B-24
+# or Pe-8 raid, Yak-9K gun run (undecided).
 
 
 # ============================== PERKS ==============================
 # Promoted soldiers draw perks; [perks] adds new ones and changes the game's 21.
-# PLACEHOLDER: the doc's ideas (Party Member, Komsomolets, SMERSH informer) change morale,
-# which perks can't do yet. To use one, switch it on and add "perks" to qm_features in mod.json.
-# [perks.party_member]
-# name = "Communist Party Member"
-# text = "This soldier is made of special material. Hard to pin down at the front."
-# icon = "icons/perk_party.png"   # 46 by 46
-# buff = { pin_resist = 25 }      # PLACEHOLDER: held while he has the perk
-# weight = 1                      # as often as a game perk
-# classes = ["rifle", "officer"]  # PLACEHOLDER: only these classes draw it
+# REAL: the doc's Communist Party Member. PLACEHOLDER numbers and classes.
+# Not done: Komsomolets (no effect decided) and SMERSH informer (nearby soldiers lose morale,
+# which a buff can't do).
+[perks.party_member]
+name = "Communist Party Member"
+text = "This soldier is made of special material. He loses little morale and is hard to pin down."
+# icon = "icons/perk_party.png"   # PLACEHOLDER: 46 by 46
+buff = { morale_resist = 0.5, pin_resist = 25 }   # held while he has the perk
+weight = 1                        # as often as a game perk
+classes = ["rifle", "officer"]    # only these classes draw it
 
 
 # ============================== VOICES ==============================
@@ -1035,6 +1237,8 @@ scale = { speed = 1.2, health = 0.8 }   # the doc's "quicker, weaker M20"; PLACE
 [[vehicles]]
 reskin = "weasel"
 name = "T-20 Komsomolets"
+# Not done: the doc's DT machine gun. The game's Weasel has no gunner, and QuarterMaster fires a
+# turret's gun only while the gunner is in.
 
 [[vehicles]]
 reskin = "m5"
@@ -1055,6 +1259,6 @@ name = "37mm 61-K"
 
 
 # ============================== CODE ==============================
-# Lua for what the keys above can't do yet (for now, Standardisation).
+# Lua for what the keys above can't do yet: Standardisation, the bayonet thrust, the window icon.
 [hooks]
 lua = "hooks.lua"

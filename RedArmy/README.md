@@ -8,9 +8,9 @@ The structure is complete; much of the content is still placeholder.
 | File or folder | What it is |
 |---|---|
 | `mod.json` | The mod's id, name, version and the QuarterMaster features it uses. |
-| `faction.toml` | The army: names, text, ranks, weapons, classes, grenades, skills, battle conditions, commander abilities, vehicles. Most work happens here. |
+| `faction.toml` | The army: names, text, campaign maps, ranks, weapons, classes, grenades, fire missions, skills, buffs, battle conditions, commander abilities, perks, vehicles. Most work happens here. |
 | `hooks.lua` | Lua for what `faction.toml` can't do yet: the Standardisation condition, the bayonet thrust (which weapons stab, and how far) and the window icon. |
-| `qm.toml` | Changes to the game's code: the rank icon's position and the bayonet thrust's draw patches. |
+| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix, the bayonet thrust's draw patches) and the enemy's extra units in some sectors. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |
 | `weapons/` | Weapon art: `top_<tag>.png` (in hand) and `side_<tag>.png` (in menus). |
@@ -27,15 +27,18 @@ sheet) and what is a PLACEHOLDER to replace. Lines starting with `# ` are switch
 the `# ` to switch one on. Anything left out stays vanilla.
 
 Real so far: ranks, campaign map names, 31 weapons with stats and text (28 with their own art),
-AT rifle behaviour, the M44's bayonet (melee bonuses and the thrust), grenades, the 12 classes' names, start weapons and unlocks, battle
-conditions, commander ability renames, 7 vehicle names and the partisan weapon pool.
+AT rifle behaviour, the M44's bayonet (melee bonuses and the thrust), grenades, the 12 classes'
+names, start weapons and unlocks, the Strelok's and Radist's skills, the Officer's and Assault
+Sapper's passives, the Party Member perk, battle conditions, commander abilities, 7 vehicle
+names and the partisan weapon pool.
 
 Still placeholder: name lists, unit art, sounds and voices, vehicle art, class descriptions,
-most bonuses and icons.
+most bonuses and icons, most numbers of the skills, buffs and fire missions, which map each
+campaign sector gets, and the enemy's extra units.
 
 ## Checking your work
 
-The mod needs QuarterMaster 2.3.0 or newer. Run this after every change (`qm.exe` comes with
+The mod needs QuarterMaster 2.4.0 or newer. Run this after every change (`qm.exe` comes with
 QuarterMaster):
 
 ```
