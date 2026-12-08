@@ -299,6 +299,32 @@ sound = "sten5Sound"
 mag_sprite = "ppshMag"
 stats = { action = "auto", class = "smg", ammo = 65, maxAmmo = 65, range = 200, damage = 65, recoil = 5, bulk = 10.5, rof = 15, rofTime = 0.075, jam = 14, rgCapable = 0 }
 
+[[weapons]]
+tag = "m1921ac"
+based_on = "tommy"
+name = "M1921AC"
+description = "M1921AC, Tommygun with Cutts compensator secretly procured by the NKVD before the war. Heavy, but packs a serious punch with .45ACP."
+top_sprite = "weapons/top_m1921ac.png"
+side_sprite = "weapons/side_m1921ac.png"
+sound = "tommySound"
+mag_sprite = "ppshMag"
+stats = { action = "auto", class = "smg", ammo = 50, maxAmmo = 50, range = 250, damage = 100, recoil = 9, bulk = 14, rof = 20, rofTime = 0.0857, jam = 9, rgCapable = 0 }
+
+[[weapons]]
+tag = "ppd40dsz"
+based_on = "ppsh41"
+name = "PPD-40 DSZ"
+description = "PPD-40 DSZ, rare wartime variant produced in Vladivostok with a muzzle brake and bayonet socket. Deadly in close quarters."
+top_sprite = "weapons/top_ppd40dsz.png"
+side_sprite = "weapons/side_ppd40dsz.png"
+sound = "ppshSound"
+#It has a bayonet!
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10, 50]
+mag_sprite = "ppshMag"
+stats = { action = "auto", class = "smg", ammo = 74, maxAmmo = 74, range = 265, damage = 70, recoil = 5, bulk = 10.5, rof = 20, rofTime = 0.075, jam = 9, rgCapable = 0 }
+
 # ---- Machine guns ----
 # The gunner's captured MG 42 is the vanilla "mg42", unchanged, so it needs no entry.
 [[weapons]]
@@ -516,7 +542,7 @@ add = ["mosin", "mosin38", "dt"]
 remove = ["springfield", "shotgun"]
 
 [pools.para]
-add = ["dt"]
+add = ["dt", "ppd40dsz"]
 remove = ["shotgun", "stenMKVI", "sten", "ppd"]
 
 [pools.supply]
