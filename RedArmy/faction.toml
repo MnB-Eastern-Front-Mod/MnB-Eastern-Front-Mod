@@ -520,6 +520,7 @@ add = ["dt"]
 remove = ["shotgun", "stenMKVI", "sten", "ppd"]
 
 [pools.supply]
+add = ["as44", "rd44", "rp46"]
 remove = ["loot_bangalore"]
 
 # PLACEHOLDER: nothing decided for the other pools. Every pool also takes
