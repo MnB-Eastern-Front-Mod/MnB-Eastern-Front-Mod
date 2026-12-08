@@ -84,6 +84,55 @@ if(efThrust) then
 end
 '''
 
+[[pattern]]
+id = "eastern_front:strelok2"
+name = "strelok2"
+target = "includes/urb_engine.lua"
+pattern = '''
+ -- print("rifle grenade armed")
+          mousePrompt = 3
+          mousePrompter = specID
+          mousePromptLock = 1
+          player.deployedTroops[convertedId(mousePrompter)].state = "aim"
+          player.deployedTroops[convertedId(mousePrompter)].aim = 1
+          local clone_sfx4 
+          clone_sfx4 = rifleGrenadeEquip:clone()
+          clone_sfx4:setVolume(stepScale(player.deployedTroops[convertedId(mousePrompter)]))
+          clone_sfx4:setPitch( ((80 + randNbr(40))/100)) 
+          clone_sfx4:play()
+'''
+position = "at"
+times = 1
+match_indent = true
+payload = '''
+          buffer(player.deployedTroops[convertedId(specID)], "AP rounds")
+          -- play a lil buff sound
+          local buff_sfx2
+          --load the proper sound for the gun
+          buff_sfx2 = buffSound:clone()
+          buff_sfx2:play() 
+          player.deployedTroops[convertedId(specID)].skill2Timer = 180
+          --
+          local clone_sfx4 
+          clone_sfx4 = _G["apTalk"..randNbr(6)]:clone()
+          clone_sfx4:setVolume(stepScale(player.deployedTroops[convertedId(specID)])/3)
+          clone_sfx4:setPitch( ((90 + randNbr(10))/100)) 
+          clone_sfx4:play()      
+'''
+
+[[pattern]]
+id = "eastern_front:gunner_3_rename"
+name = "gunner 3 rename"
+target = "includes/localisation.lua"
+pattern = '''
+gunner_skillText_3 = "Incendiary rounds, +20% damage, 10% to incinerate per hit, 10% to set fires on ground hits. Duration 60 sec"
+'''
+position = "after"
+match_indent = true
+payload = '''
+gunner_skillText_3 = "Tracer rounds, +20% damage, 10% to incinerate per hit, 10% to set fires on ground hits. Duration 60 sec"
+'''
+
 # Which weapon image is drawn in hand-to-hand.
 [[regex]]
 id = "eastern_front:thrust_gun"

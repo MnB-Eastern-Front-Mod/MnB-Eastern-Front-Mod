@@ -585,6 +585,7 @@ rank_2 = { file = "misc/rank_2.png", size = [18, 22] }
 rank_3 = { file = "misc/rank_3.png", size = [18, 22] }
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
 rifle_skill_1 = "icons/rifle_skill_1.png"
+rifle_skill_2 = "icons/rifle_skill_2.png" # leave as the og
 light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }

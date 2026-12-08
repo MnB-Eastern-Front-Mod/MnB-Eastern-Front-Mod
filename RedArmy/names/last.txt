@@ -8,7 +8,7 @@ Kuznetsov
 Sokolov
 Popov
 Medvedev
-Denisovich
+Bosenko
 Kovalevsky
 Timofeev
 Tatarenko
@@ -17,4 +17,5 @@ Vasiliev
 Keith
 Portyanko
 Plakhov
+Sazanov
 
