@@ -605,12 +605,16 @@ dtMag = "misc/dtMag.png"
 # Grunts (the game's AI riflemen) share the sergeant's frames.
 # grunt_thrust1 = "units/thrust/sarge_thrust1.png"
 # grunt_thrust2 = "units/thrust/sarge_thrust2.png"
+
 # Images shaped unlike the game's give the size to draw them at.
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
 rank_2 = { file = "misc/rank_2.png", size = [18, 22] }
 rank_3 = { file = "misc/rank_3.png", size = [18, 22] }
+
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
+spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
+
 rifle_skill_1 = "icons/rifle_skill_1.png"
 rifle_skill_2 = "icons/rifle_skill_2.png" # leave as the og
 light_skill_2 = "icons/light_skill_2.png"
@@ -618,12 +622,15 @@ sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
 gunner_skill_3 = "icons/gunner_skill_3.png"
 engy_pack = "misc/engy_pack.png"
-spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
 # The PWM's images are under ORDNANCE.
 # Raft for the Dnieper landing
 lvcpSprite = "misc/barge.png"
 lvcpSprite_open = "misc/barge.png"
+
 stuartBody = { offset = [-12, -4] }
+
+panzer4Body = {file = "vehicles/pz4/pz4hull.png", size = [300,300]}
+panzer4Turret = {file = "vehicles/pz4/pz4turret.png", size = [300,300]}
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -1094,6 +1101,13 @@ name = "ZiS-3"
 [[vehicles]]
 reskin = "bofor"
 name = "37mm 61-K"
+
+
+#[[axis.vehicles]]
+#reskin = "panzer4"
+#body = "vehicles/pz4/pz4hull.png"
+#turret = "vehicles/pz4/pz4turret.png"
+
 
 # PLACEHOLDER: guesses for the rest, not decided in the doc.
 # [[vehicles]]
