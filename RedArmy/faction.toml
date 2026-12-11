@@ -583,7 +583,7 @@ scopedEnfield = "scopedMosinPE"
 [sprites]
 #app icon
 icone = "icons/modIcon.png"
-miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [1, -4], draw_size = [12, 14] }
+miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
 # bcs
