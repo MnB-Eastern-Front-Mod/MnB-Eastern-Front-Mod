@@ -33,11 +33,15 @@ french = { last = ["Kovalenko", "Shevchenko"] }      # names for the partisans (
 [text]
 lootText_ration = "Tushonka, +5 to max health"
 lootText_molotov = "An incendiary bottle. Right click to use once looted."
+# The Pulemetchik's third skill: tracers instead of incendiaries (the same effect).
+gunner_skillText_3 = "Tracer rounds, +20% damage, 10% to incinerate per hit, 10% to set fires on ground hits. Duration 60 sec"
 # The PWM's loot text is under ORDNANCE.
 # Promote buttons (rank names and skill gains are in [ranks]):
 rankText_1 = "Promote to Yefreitor: +5 combat skill"
 rankText_2 = "Promote to Mladshiy Serzhant: +5 combat skill"
 rankText_3 = "Promote to Serzhant: +5 combat skill"
+
+brief_1 = "Tonight, our regiment is crossing the Dnieper with the rest of the 39th Guards Rifle Division near Chapli, south of Dnipropetrovsk. With artillery support, the Razvedvzvod will cross before the main echelon, and establish a foothold on the western bank. The Germans have fortified the river line and covered the likely landing points, so we must cross quickly under the cover of darkness. \n \nHold the bridgehead long enough for the main body to cross. The success of the coming offensive depends on our speed and determination. Good luck!"
 
 
 # ============================== INTRO ==============================
@@ -176,7 +180,7 @@ name = "Mosin M91/30"
 description = "Mosin M91/30, the standard-issue rifle of the Red Army. Excellent range and damage, but heavy and slow to fire."
 top_sprite = "weapons/top_mosin.png"
 side_sprite = "weapons/side_mosin.png"
-sound = "springfieldSound"
+sound = "g98Sound"
 mag_sprite = "genericMag"
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 500, damage = 105, recoil = 15, bulk = 12, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
@@ -353,6 +357,32 @@ sound = "sten5Sound"
 mag_sprite = "ppshMag"
 stats = { action = "auto", class = "smg", ammo = 65, maxAmmo = 65, range = 200, damage = 65, recoil = 5, bulk = 10.5, rof = 15, rofTime = 0.075, jam = 14, rgCapable = 0 }
 
+[[weapons]]
+tag = "m1921ac"
+based_on = "tommy"
+name = "M1921AC"
+description = "M1921AC, Tommygun with Cutts compensator secretly procured by the NKVD before the war. Heavy, but packs a serious punch with .45ACP."
+top_sprite = "weapons/top_m1921ac.png"
+side_sprite = "weapons/side_m1921ac.png"
+sound = "tommySound"
+mag_sprite = "ppshMag"
+stats = { action = "auto", class = "smg", ammo = 50, maxAmmo = 50, range = 250, damage = 100, recoil = 9, bulk = 14, rof = 20, rofTime = 0.0857, jam = 9, rgCapable = 0 }
+
+[[weapons]]
+tag = "ppd40dsz"
+based_on = "ppsh41"
+name = "PPD-40 DSZ"
+description = "PPD-40 DSZ, rare wartime variant produced in Vladivostok with a muzzle brake and bayonet socket. Deadly in close quarters."
+top_sprite = "weapons/top_ppd40dsz.png"
+side_sprite = "weapons/side_ppd40dsz.png"
+sound = "ppshSound"
+#It has a bayonet!
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10, 50]
+mag_sprite = "ppshMag"
+stats = { action = "auto", class = "smg", ammo = 74, maxAmmo = 74, range = 265, damage = 70, recoil = 5, bulk = 10.5, rof = 20, rofTime = 0.075, jam = 9, rgCapable = 0 }
+
 # ---- Machine guns ----
 # The gunner's captured MG 42 is the vanilla "mg42", unchanged, so it needs no entry.
 [[weapons]]
@@ -386,7 +416,7 @@ top_sprite = "weapons/top_dt.png"
 side_sprite = "weapons/side_dt.png"
 sound = "brenSound"
 mag_sprite = "dtMag"
-stats = { action = "auto", class = "lmg", ammo = 63, maxAmmo = 63, range = 375, damage = 95, recoil = 11, bulk = 18, rof = 20, rofTime = 0.109, jam = 7, rgCapable = 0 }
+stats = { action = "auto", class = "lmg", ammo = 63, maxAmmo = 63, range = 375, damage = 95, recoil = 10, bulk = 18, rof = 20, rofTime = 0.109, jam = 7, rgCapable = 0 }
 
 # ---- Sniper rifles ----
 [[weapons]]
@@ -560,12 +590,25 @@ stats = { action = "auto", ammo = 20, maxAmmo = 20, range = 500, damage = 90, re
 # Weapon pools: allied, allied_sniper, grunt, para, resistance, smg, axis, axis_crew.
 # Item pools: loot (enemy drops), ammo_loot (special ammo), supply (crates).
 # REAL: the stats sheet's partisan weapons (the vanilla pool already has the MP 40).
-[pools.resistance]           # the partisans (vanilla French unit)
+[pools.resistance]           # weapons of the partisans (the vanilla French unit)
 add = ["berdan", "shotgun", "ppshObrez"]
-# remove = ["shotgun", "sten", "bren"]       # PLACEHOLDER: vanilla guns to take out of the pool
+remove = ["shotgun", "sten", "bren", "mas36", "chauchat"]       # PLACEHOLDER: vanilla guns to take out of the pool
 
-# REAL: no Bangalore torpedoes in supply crates (the few placed on maps stay).
+# PLACEHOLDER: nothing decided for the other pools.
+[pools.grunt]
+add = ["mosin", "mosin38", "dt"]
+remove = ["springfield", "shotgun"]
+
+# No "ppd" in remove: the PPD only comes as a Sten (sten = "ppd" under SPAWN SWAP), and pools
+# hold the game's tags, so removing "sten" is what keeps the PPD out.
+[pools.para]
+add = ["dt", "ppd40dsz"]
+remove = ["shotgun", "stenMKVI", "sten"]
+
+# A gun in an item pool is side_<tag>; a bare tag has no image and crashes the game when
+# the crate's loot is drawn.
 [pools.supply]
+add = ["side_as44", "side_rd44", "side_rp46"]
 remove = ["loot_bangalore"]
 
 # PLACEHOLDER: nothing decided for the other pools. Every pool also takes
@@ -592,7 +635,7 @@ tommy = "ppsh41"
 m1Carbine = "mosin38"
 m1CarbinePara = "mosin44"
 m1919 = "dpm"
-matchGarand = "svt38"
+matchGarand = "avt40"
 scopedGarand = "scopedSvt40"
 scopedSpringfield = "scopedMosinPU"
 scopedEnfield = "scopedMosinPE"
@@ -600,8 +643,11 @@ scopedEnfield = "scopedMosinPE"
 # t22 = "as44"
 
 [sprites]
-# The window icon (misc/modIcon.png) is set by hooks.lua: the game reads its icon only once,
-# as it starts.
+# The window icon (icons/modIcon.png) is set by hooks.lua: the game reads its icon only once,
+# as it starts, so an icone line here would do nothing.
+miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
+rangerTraining = "icons/SharpshooterTraining.png"
+
 # bcs
 cond30 = "misc/cond30.png"
 # weapon magsprites: images the game doesn't have, so new = true
@@ -621,20 +667,32 @@ dtMag = { file = "misc/dtMag.png", new = true }
 # Grunts (the game's AI riflemen) share the sergeant's frames.
 # grunt_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
 # grunt_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
+
 # Images shaped unlike the game's give the size to draw them at.
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
 rank_2 = { file = "misc/rank_2.png", size = [18, 22] }
 rank_3 = { file = "misc/rank_3.png", size = [18, 22] }
+
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
+spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
+
 rifle_skill_1 = "icons/rifle_skill_1.png"
+rifle_skill_2 = "icons/rifle_skill_2.png" # leave as the og
 light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
+gunner_skill_3 = "icons/gunner_skill_3.png"
 engy_pack = "misc/engy_pack.png"
-# badge_none = { file = "misc/redstar20.png", size = [20,20] }
-spec_ = { file = "misc/redstar20.png", size = [40,40] }
 # The PWM's images are under ORDNANCE.
+# Raft for the Dnieper landing
+lvcpSprite = "misc/barge.png"
+lvcpSprite_open = "misc/barge.png"
+
+stuartBody = { offset = [-12, -4] }
+
+panzer4Body = {file = "vehicles/pz4/pz4hull.png", size = [300,300]}
+panzer4Turret = {file = "vehicles/pz4/pz4turret.png", size = [300,300]}
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -816,6 +874,9 @@ description = "Throws a large impact grenade packing 700g explosive"
 sprite = "misc/rpg40.png"
 explosion = "rpg40"
 range = 650
+speed = 300                       # the game's frag flies at 500, its contact grenade at 600
+# Spin: the frag turns 0.1 to 1 at random; a lower number turns slower, 0 flies nose first.
+# spin = 0.3                      # PLACEHOLDER: uncomment to slow it down
 cooldown = 150
 impact = true
 wall_pass = 50
@@ -931,11 +992,15 @@ slot = 1                          # the bipod
 cooldown = 10                     # planning doc: "functionally like no cooldown"
 
 # The Strelok's B-32 is the game's armour-piercing rounds, moved from his first skill (now the
-# Limonka). Vanilla here: the rifle grenade.
+# Limonka). Vanilla here: the rifle grenade. (On QM 2.3.0 main did this with the qm.toml patch
+# eastern_front:strelok2; this entry replaces it.)
 [[skills]]
 class = "rifle"
 slot = 2
 game = 1
+# The game's AP rounds icon (a copy). Without it the slot shows rifle_skill_1, which is the
+# Limonka's here.
+icon = "icons/rifle_skill_2.png"
 
 # REAL: the doc's Senior Rifleman's Rally, harder to pin within 200 of him. Vanilla here: the
 # light mortar. PLACEHOLDER: the numbers.
@@ -1224,6 +1289,9 @@ name = "T-34"
 [[vehicles]]
 reskin = "stuart"
 name = "T-70"
+body = "vehicles/t70/hull.png"
+turret = "vehicles/t70/turret.png"
+call_signs = ["Malyutka", "Ot Kolkhoznika Pavlova", "Shustrik" ]
 
 [[vehicles]]
 reskin = "m10"
@@ -1247,6 +1315,13 @@ name = "ZiS-3"
 [[vehicles]]
 reskin = "bofor"
 name = "37mm 61-K"
+
+
+#[[axis.vehicles]]
+#reskin = "panzer4"
+#body = "vehicles/pz4/pz4hull.png"
+#turret = "vehicles/pz4/pz4turret.png"
+
 
 # PLACEHOLDER: guesses for the rest, not decided in the doc.
 # [[vehicles]]

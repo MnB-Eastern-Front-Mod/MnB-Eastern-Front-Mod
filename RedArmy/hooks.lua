@@ -68,7 +68,7 @@ end
 --   "top"   the in-hand sprite (top_<tag>.png), as when aiming. The bayonet must show on it.
 --   "side"  the menu sprite (side_<tag>.png), turned to point ahead.
 local THRUST = {
-  mosin44 = "top",
+  mosin44 = "top", ppd40dsz = "top"
 }
 local BACK, REACH = 8, 16   -- pixels the weapon slides back (wind-up, recovery) and forward (stab)
 
@@ -113,7 +113,7 @@ H.thrust = Thrust
 
 -- The game's window icon is set before QuarterMaster replaces this sprite.
 local function set_window_icon(faction)
-  local path = faction.root .. "/misc/modIcon.png"
+  local path = faction.root .. "/icons/modIcon.png"
   local file, err = io.open(path, "rb")
   if not file then
     error("can't read window icon " .. path .. ": " .. tostring(err))
