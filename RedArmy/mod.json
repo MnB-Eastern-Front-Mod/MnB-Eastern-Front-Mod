@@ -48,6 +48,18 @@
     "abilities",
     "item_pools",
     "vehicles",
-    "short_patches"
+    "short_patches",
+    "new_images",
+    "perks",
+    "buff_numbers",
+    "buff_auras",
+    "ordnance_vehicle_damage",
+    "condition_call_ins",
+    "condition_keys",
+    "placed_objects",
+    "ability_kinds",
+    "campaign_maps",
+    "campaign_where",
+    "wave_tables"
   ]
 }
