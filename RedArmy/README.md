@@ -32,7 +32,9 @@ names, start weapons and unlocks, the Strelok's and Radist's skills, the Officer
 Sapper's passives, the Party Member perk, battle conditions, commander abilities, 7 vehicle
 names and the partisan weapon pool.
 
-Still placeholder: name lists, unit art, sounds and voices, vehicle art, class descriptions,
+Still placeholder: name lists, unit art other than the riflemen's (the sergeant, paras and
+grunts wear theirs; the partisans are vanilla), sounds and voices, vehicle art other than the
+T-70's, class descriptions,
 most bonuses and icons, most numbers of the skills, buffs and fire missions, which map each
 campaign sector gets, and the enemy's extra units.
 

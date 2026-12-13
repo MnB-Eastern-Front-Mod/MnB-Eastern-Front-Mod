@@ -8,6 +8,7 @@
 #
 # Check the file after every change:   qm faction check RedArmy
 # Full guide: QuarterMaster modding wiki, Part 3.
+# Needs QuarterMaster 2.4.0. Comments starting "QM 2.4.0:" say what changed with it.
 
 schema = 1                   # file format version, leave at 1
 id = "red_army"              # stored in saves, never change it after release
@@ -25,6 +26,9 @@ last_file = "names/last.txt"             # one surname per line
 # format = "full"                        # "Ivan Petrov" instead of "I. Petrov"
 vehicles = ["Za Rodinu", "Boevaya Podruga"]          # vehicle call signs
 french = { last = ["Kovalenko", "Shevchenko"] }      # names for the partisans (the vanilla French unit)
+# QM 2.4.0: units gives a unit names of its own. PLACEHOLDER example: the riflemen a truck drops
+# (Shtrafniki), the SU-85's riders and crews who bail out.
+# units = { grunt = { last = ["Ivanov", "Smirnov"] } }
 
 
 # ============================== TEXT ==============================
@@ -50,6 +54,9 @@ brief_1 = "Tonight, our regiment is crossing the Dnieper with the rest of the 39
 date = "October 24, 1943"
 unit = "Razvedvzvod, 117th Guards Rifle Regiment, 39th Guards Rifle Division, 8th Guards Army, 3rd Ukrainian Front"
 lines = ["Red Army Mod loaded!"]
+# QM 2.4.0: years = [a, b] puts other years in place of the game's 1944 and 1945 over the
+# fallen. Not set: the game's fit. It turns to 1945 at step 208, late in Magnuszew, just before
+# Vistula-Oder; only the first two sectors (October 1943) show 1944 a little early.
 
 
 # ============================== CAMPAIGN NAMES ==============================
@@ -147,7 +154,11 @@ promotion_skill = [5, 5, 5]      # +5 combat skill per promotion (vanilla: +5, +
 # ============================== UNIT ART ==============================
 # One folder per unit, one image per animation frame: idle.png, aim.png, reload1.png ...
 # Frame names are listed in the wiki (Part 3, "Frame names").
-# PLACEHOLDER: the folders are empty, so every unit still looks vanilla.
+# base has the riflemen's art. sarge and para are empty and wear it through copy_from; the
+# partisans' folder (french) is empty, so they still look vanilla.
+# QM 2.4.0: grunts (the AI's riflemen: truck troops, Shtrafniki, reinforcements, the SU-85's
+# riders) are a unit of their own and wear the base art. [units.grunt] would give them their
+# own frames, or keep_game = true the game's (either needs "faction_unit_tags" in mod.json).
 [units.base]                 # the ordinary rifleman
 folder = "units/base"
 
@@ -534,7 +545,7 @@ description = "TOZ-B, double-barrel hunting shotgun, now primarily used by parti
 top_sprite = "weapons/top_tozB.png"
 side_sprite = "weapons/side_tozB.png"
 sound = "sounds/baikal.wav"
-mag_sprite = "shell"
+mag_sprite = "misc/shell.png"      # the file: "shell" named no image, so it dropped the game's magazine
 stats = { action = "semi", ammo = 2, maxAmmo = 2, range = 300, damage = 200, recoil = 20, bulk = 5, rof = 1, rofTime = 99, jam = 2, rgCapable = 0 }
 
 [[weapons]]
@@ -621,6 +632,8 @@ remove = ["loot_bangalore"]
 # Gives our side one weapon wherever the game would give another.
 # REAL: recruits carry the Mosin M91/30, and the PPD replaces the Sten (stats sheet).
 # The check warns that the game looks for some of these tags by name. Expected.
+# QM 2.4.0: saves are brought up to date as they load: a gun these tags map becomes the swap's,
+# and our own weapons take their current stats.
 [spawn_swap]
 springfield = "mosin"
 sten = "ppd"
@@ -1031,8 +1044,9 @@ held_by = { classes = ["officer"] }
 # ============================== BATTLE CONDITIONS ==============================
 # Each Campaign battle draws 3 of these. An entry named after one of the game's 74 conditions
 # changes its title and text (its effect stays vanilla); any other name adds a new one.
-# Condition names: QuarterMaster modding wiki, "Battle conditions". Icons are 76x76; without
-# one, a new condition shows the game's first condition's image.
+# Condition names: QuarterMaster modding wiki, "Battle conditions". Icons are 76x76 (QM 2.4.0:
+# another shape is drawn whole inside that box, not stretched); without one, a new condition
+# shows the game's first condition's image.
 
 # REAL: renames from the planning doc.
 [conditions.good_coffee]
@@ -1244,11 +1258,14 @@ classes = ["rifle", "officer"]    # only these classes draw it
 
 # ============================== VOICES ==============================
 # Voice lines. Name the files like the game's: contact1.wav, pinned3.wav, alliedHurt1.wav ...
-# The originals are in the game's sounds/vo/allied/ folder.
+# The originals are in the game's sounds/vo/allied/ folder (the partisans' in sounds/vo/frenchies/).
 # PLACEHOLDER: the folder is empty, so all voices are still vanilla.
+# QM 2.4.0: voices are sound lines. With fill_missing, each time the game plays a line of a set
+# we have recordings for, it plays one of ours at random: five contact recordings cover all 35
+# of the game's. With fill_missing = false each file replaces only its own number.
 [voices]
 folder = "voices"
-fill_missing = true                          # reuse our lines when we have fewer than the game
+fill_missing = true                          # the default
 map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav instead of alliedHurt1.wav
 # dirs = { frenchies = "voices_partisans" }  # the partisans' own voice folder
 
@@ -1256,6 +1273,9 @@ map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav inst
 # ============================== SPRITES AND SOUNDS ==============================
 # Replaces any other game image or sound by its name, only while this faction is on.
 # PLACEHOLDER: examples only. The file must exist before a line is switched on.
+# QM 2.4.0: [sound_lines] go here too: several recordings for one sound, picked by weight, or one
+# recording for several sounds; they hold over [voices]. Wiki, "Sound lines" (needs
+# "sound_lines" in mod.json).
 
 # parachuteAllied = "misc/parachute.png"
 
@@ -1267,9 +1287,12 @@ map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav inst
 # Our side's vehicles, renamed, reskinned and retuned (new vehicle types aren't possible).
 # Allied tags: sherman, stuart, churchill, m10, m20, m5, greyHound, jeep, deuce, weasel,
 # weaselBoxed, halfTrack, ambulance, howitzer, landMattress, bofor, m2hb, clownCar.
-# REAL: each vanilla match is from the planning doc. PLACEHOLDER: no art yet.
+# REAL: each vanilla match is from the planning doc. Art so far: the T-70 (and the Germans'
+# Panzer IV under [sprites]).
 # Other keys: stats (set numbers), scale (multiply the game's), deflect (% of AT hits that glance
 # off), swap (another vehicle, or "none"). [[vehicle_variants]] adds random looks and numbers.
+# QM 2.4.0 adds: dismounts (soldiers riding in it), turrets and overlays (more guns and images
+# on it), fires (its gun shoots one of our [[ordnance]]), small_arms_kill and crew_hit in stats.
 # See the wiki, "Vehicles".
 
 [[vehicles]]
@@ -1296,6 +1319,10 @@ call_signs = ["Malyutka", "Ot Kolkhoznika Pavlova", "Shustrik" ]
 [[vehicles]]
 reskin = "m10"
 name = "SU-85"
+# QM 2.4.0: riders who get off one at a time at the front as it meets the enemy. REAL idea: the
+# doc's "can ride desant". PLACEHOLDER: 2 to 4 of the AI's riflemen. Not done: riders killed
+# with it when it is destroyed.
+dismounts = { unit = "grunt", count = [2, 4] }
 
 [[vehicles]]
 reskin = "m20"
@@ -1306,7 +1333,7 @@ scale = { speed = 1.2, health = 0.8 }   # the doc's "quicker, weaker M20"; PLACE
 reskin = "weasel"
 name = "T-20 Komsomolets"
 # Not done: the doc's DT machine gun. The game's Weasel has no gunner, and QuarterMaster fires a
-# turret's gun only while the gunner is in.
+# turret's gun only while the gunner is in (still so with QM 2.4.0's turrets).
 
 [[vehicles]]
 reskin = "m5"
