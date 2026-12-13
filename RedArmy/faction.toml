@@ -516,7 +516,7 @@ stats = { action = "auto", class = "lmg", ammo = 250, maxAmmo = 250, range = 375
 tag = "sks44"
 based_on = "svt40"
 name = "SKS-44"
-description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayoent."
+description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayonet."
 top_sprite = "weapons/top_sks44.png"
 side_sprite = "weapons/side_sks44.png"
 melee_skill = 20
