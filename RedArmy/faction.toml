@@ -512,6 +512,20 @@ sound = "brenSound"
 mag_sprite = "ammoBox"
 stats = { action = "auto", class = "lmg", ammo = 250, maxAmmo = 250, range = 375, damage = 95, recoil = 10, bulk = 26, rof = 30, rofTime = 0.10, jam = 10, rgCapable = 0 }
 
+[[weapons]]
+tag = "sks44"
+based_on = "svt40"
+name = "SKS-44"
+description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayoent."
+top_sprite = "weapons/top_sks44.png"
+side_sprite = "weapons/side_sks44.png"
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10, 50]
+sound = "sounds/akSound.wav"
+mag_sprite = "genericMag"
+stats = { action = "semi", ammo = 10, maxAmmo = 10, range = 350, damage = 80, recoil = 6, bulk = 7, rof = 10, rofTime = 0.10, jam = 5, rgCapable = 0 }
+
 # ---- German weapons ----
 [[weapons]]
 reskin = "fg42"
@@ -546,7 +560,7 @@ add = ["dt", "ppd40dsz"]
 remove = ["shotgun", "stenMKVI", "sten", "ppd"]
 
 [pools.supply]
-add = ["as44", "rd44", "rp46"]
+add = ["side_as44", "side_rd44", "side_rp46", "side_sks44"]
 remove = ["loot_bangalore"]
 
 # PLACEHOLDER: nothing decided for the other pools. Every pool also takes
