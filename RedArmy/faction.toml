@@ -588,6 +588,7 @@ name = "SKS-44"
 description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayoent."
 top_sprite = "weapons/top_sks44.png"
 side_sprite = "weapons/side_sks44.png"
+# Integrated bayonet: hand-to-hand bonuses, and a stab instead of the swing (hooks.lua, THRUST).
 melee_skill = 20
 melee_defense = 10
 melee_damage = [10, 50]

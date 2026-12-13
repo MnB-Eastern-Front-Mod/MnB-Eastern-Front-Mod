@@ -26,7 +26,7 @@ Comments in `faction.toml` mark what is REAL (from the planning doc or the Weapo
 sheet) and what is a PLACEHOLDER to replace. Lines starting with `# ` are switched off; remove
 the `# ` to switch one on. Anything left out stays vanilla.
 
-Real so far: ranks, campaign map names, 31 weapons with stats and text (28 with their own art),
+Real so far: ranks, campaign map names, 34 weapons with stats and text (31 with their own art),
 AT rifle behaviour, the M44's bayonet (melee bonuses and the thrust), grenades, the 12 classes'
 names, start weapons and unlocks, the Strelok's and Radist's skills, the Officer's and Assault
 Sapper's passives, the Party Member perk, battle conditions, commander abilities, 7 vehicle
