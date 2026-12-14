@@ -97,6 +97,9 @@ folder = "units/base"
 folder = "units/sarge"
 copy_from = "base"           # frames missing here use the base frames
 
+[units.grunt]
+folder = "units/grunt"
+
 [units.para]                 # vanilla paratroopers. Planned: Black Coats (Soviet marines)
 folder = "units/para"
 copy_from = "base"
