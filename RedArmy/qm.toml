@@ -154,3 +154,43 @@ pattern = '_G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
 position = "at"
 payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
 times = 7
+
+
+
+
+[map_types.steelworks]
+length = 5000
+background = "bgSnow" #wintery field
+
+
+
+buildings = [
+  #red october steelworks
+  #need way to prevent ruin from despawning?
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 840, to = 1100, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 840, to = 1100, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 840, to = 1100, gap = 0, vacant = 0 },
+
+
+  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
+
+  # maybe get tiled road for this. Not sure
+
+  # rubble litters the factory hall and to a lesser extent the forward edge of germanlines
+
+
+  #spawnline: the rail line running vertical.
+]
+trees = 0
+
+
+
+
+[map]
+types = [{ type = "steelworks" }]

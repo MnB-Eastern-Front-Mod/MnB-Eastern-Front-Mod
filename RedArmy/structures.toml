@@ -1,0 +1,40 @@
+[workshop]
+floor_cover = { standing = 0 }
+
+[[workshop.zones]]
+name = "newfloor"
+box = [-126, -112, 130, 108]
+cover = 50
+facing = "out"
+
+[[workshop.zones]]
+kind = "wall"
+box = [30, 108, 152, 126.5]
+
+[[workshop.zones]]
+kind = "wall"
+box = [130, -112, 152, -63.5]
+
+[[workshop.zones]]
+kind = "wall"
+box = [-146, 60, -124, 108]
+
+[[workshop.zones]]
+kind = "wall"
+box = [-146, -112, -126, -63.5]
+
+[[workshop.zones]]
+kind = "wall"
+box = [130, 60, 152, 108]
+
+[[workshop.zones]]
+kind = "wall"
+box = [-146, 108, -24, 126]
+
+[[workshop.zones]]
+kind = "wall"
+box = [-146, -126, -24, -112]
+
+[[workshop.zones]]
+kind = "wall"
+box = [30, -126.5, 152, -112]

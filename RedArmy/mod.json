@@ -48,6 +48,9 @@
     "abilities",
     "item_pools",
     "vehicles",
-    "short_patches"
+    "short_patches",
+    "map_types",
+    "campaign_maps",
+    "campaign_where", "structures", "faction_unit_tags"
   ]
 }
