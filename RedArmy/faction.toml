@@ -606,6 +606,7 @@ matchGarand = "avt40"
 scopedGarand = "scopedSvt40"
 scopedSpringfield = "scopedMosinPU"
 scopedEnfield = "scopedMosinPE"
+1917 = "mosinSelected"
 # PLACEHOLDER: not decided.
 # t22 = "as44"
 
@@ -1103,6 +1104,11 @@ name = "T-34"
 # parts = { SecondTurret1 = "vehicles/t34/second.png" }   # any other sprite of this vehicle
 # call_signs = ["Za Stalina", "Moskva"]      # names for this vehicle only
 
+[[vehicle_variants]]
+of = "sherman"
+id = "T_34_85"
+name = "T-34-85"
+
 [[vehicles]]
 reskin = "stuart"
 name = "T-70"
@@ -1113,6 +1119,10 @@ call_signs = ["Malyutka", "Ot Kolkhoznika Pavlova", "Shustrik" ]
 [[vehicles]]
 reskin = "m10"
 name = "SU-85"
+
+# will this work? m10 has a turret... may have to look into QM vechs not just reskins...
+
+
 
 [[vehicles]]
 reskin = "m20"

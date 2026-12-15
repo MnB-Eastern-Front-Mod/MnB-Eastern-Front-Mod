@@ -177,17 +177,20 @@ buildings = [
   { object = "workshop", count = 1, layout = "rows", rows = [570], from = 570, to = 830, gap = 0, vacant = 0 },
   { object = "workshop", count = 1, layout = "rows", rows = [570], from = 840, to = 1100, gap = 0, vacant = 0 },
 
-
   # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
+  {object = "smallHouse", count = 6, layout = "blocks", street = "dirt", street_width = 300,  rows = [130, 590], from = 2500, to = 4000}
 
   # maybe get tiled road for this. Not sure
 
-  # rubble litters the factory hall and to a lesser extent the forward edge of germanlines
+  #spawnline: the rail line running vertical near 4500
 
-
-  #spawnline: the rail line running vertical.
+  
 ]
 trees = 0
+
+objects = [
+  # { object = "rubble", count = 30} -- no way to control this location?
+]
 
 
 
