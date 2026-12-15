@@ -529,6 +529,18 @@ sound = "sounds/akSound.wav"
 mag_sprite = "genericMag"
 stats = { action = "semi", ammo = 10, maxAmmo = 10, range = 350, damage = 80, recoil = 6, bulk = 7, rof = 10, rofTime = 0.10, jam = 5, rgCapable = 0 }
 
+[[weapons]]
+tag = "fedorov"
+based_on = "svt40"
+name = "Fedorov"
+description = "Avtomat Fedorova, early automatic rifle chambered in 6.5x50mm Arisaka. Great range for an automatic weapon."
+top_sprite = "weapons/top_fedorov.png"
+side_sprite = "weapons/side_fedorov.png"
+sound = "testRifleSound"
+mag_sprite = "g43Mag"
+stats = { action = "auto", ammo = 25, maxAmmo = 25, range = 400, damage = 90, recoil = 8, bulk = 12, rof = 5, rofTime = 0.15, jam = 17, rgCapable = 0 }
+
+
 # ---- German weapons ----
 [[weapons]]
 reskin = "fg42"
