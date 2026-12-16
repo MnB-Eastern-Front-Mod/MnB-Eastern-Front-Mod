@@ -1093,9 +1093,9 @@ map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav inst
 [[vehicles]]
 reskin = "sherman"
 name = "T-34"
-# All the art keys a vehicle can have (PLACEHOLDER paths):
-# body = "vehicles/t34/body.png"
-# turret = "vehicles/t34/turret.png"
+
+body = "vehicles/t34/t34hull.png"
+turret = "vehicles/t34/t34turret.png"
 # husk = "vehicles/t34/husk.png"             # the wreck
 # debris = "vehicles/t34/debris"             # debris1.png, debris2.png ...
 # driver = "vehicles/t34/driver.png"
