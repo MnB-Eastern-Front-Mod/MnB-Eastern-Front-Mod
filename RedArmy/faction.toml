@@ -1102,12 +1102,14 @@ turret = "vehicles/t34/t34turret.png"
 # gunner = "vehicles/t34/gunner.png"
 # icon = "vehicles/t34/icon.png"
 # parts = { SecondTurret1 = "vehicles/t34/second.png" }   # any other sprite of this vehicle
-# call_signs = ["Za Stalina", "Moskva"]      # names for this vehicle only
-
-[[vehicle_variants]]
-of = "sherman"
-id = "T_34_85"
-name = "T-34-85"
+call_signs = ["Za Stalina", "Za Rodinu", "Smert Fashistam","Mstitel","Za Stalingrad", "Bei Fashistov", "Na Berlin"] 
+scale = {speed = 1.2, detect_range = 0.85, turret_fov = 0.85, reload_time = 1.1, smoke = 0}
+deflect = 15
+deflect_behind = 5
+# [[vehicle_variants]]
+# of = "sherman"
+# id = "T_34_85"
+# name = "T-34-85"
 
 [[vehicles]]
 reskin = "stuart"
