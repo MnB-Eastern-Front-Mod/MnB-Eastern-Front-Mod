@@ -1156,6 +1156,14 @@ husk = "vehicles/zis3/zis3Husk.png"
 debris = "vehicles/zis3/debris"
 call_signs = ["Zosya", "Pushka Grabina"] # or just replace with zis-3?
 
+[[vehicles]]
+reskin = "howitzer"
+name = "ML-20"
+body = "vehicles/ml20/ml20.png"
+driver = "vehicles/ml20/ml20Driver.png"
+gunner = "vehicles/ml20/ml20Gunner.png"
+debris = "vehicles/ml20/debris"
+call_signs = ["152mm Gun-Howitzer"]
 
 
 [[vehicles]]
