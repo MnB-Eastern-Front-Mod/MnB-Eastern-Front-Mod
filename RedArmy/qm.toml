@@ -104,7 +104,7 @@ target = "includes/drawFiles.lua"
 pattern = '_G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
 position = "at"
 payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
-times = 7
+times = 1
 
 
 # ============================== ENEMY WAVES ==============================

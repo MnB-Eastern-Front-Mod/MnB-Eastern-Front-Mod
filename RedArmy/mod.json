@@ -14,7 +14,7 @@
     "Red Army"
   ],
   "load_priority": 50,
-  "game_version": ">=0.5.3",
+  "game_version": ">=1.0",
   "update_keys": [],
   "relationships": {
     "requires": {},
