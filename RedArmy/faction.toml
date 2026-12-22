@@ -616,6 +616,11 @@ icone = "icons/modIcon.png"
 miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
+sargeIcon = "icons/sargeIcon.png"
+playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
+playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
+playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance
+
 # bcs
 cond30 = "misc/cond30.png"
 # weapon magsprites
@@ -721,6 +726,7 @@ unlocks = ["mosin44", "pps", "ppshBox"]
 
 [classes.officer]            # vanilla Officer
 name = "Officer"
+folder = "units/officer"
 start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
 # The second skill keeps its vanilla text until "Focus Fire" is coded.
@@ -1164,7 +1170,6 @@ driver = "vehicles/ml20/ml20Driver.png"
 gunner = "vehicles/ml20/ml20Gunner.png"
 debris = "vehicles/ml20/debris"
 call_signs = ["152mm Gun-Howitzer"]
-
 
 [[vehicles]]
 reskin = "bofor"
