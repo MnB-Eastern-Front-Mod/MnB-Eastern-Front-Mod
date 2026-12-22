@@ -166,6 +166,9 @@ folder = "units/base"
 folder = "units/sarge"
 copy_from = "base"           # frames missing here use the base frames
 
+[units.grunt]
+folder = "units/grunt"
+
 [units.para]                 # vanilla paratroopers. Planned: Black Coats (Soviet marines)
 folder = "units/para"
 copy_from = "base"
@@ -585,7 +588,7 @@ stats = { action = "auto", class = "lmg", ammo = 250, maxAmmo = 250, range = 375
 tag = "sks44"
 based_on = "svt40"
 name = "SKS-44"
-description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayoent."
+description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayonet."
 top_sprite = "weapons/top_sks44.png"
 side_sprite = "weapons/side_sks44.png"
 # Integrated bayonet: hand-to-hand bonuses, and a stab instead of the swing (hooks.lua, THRUST).
@@ -595,6 +598,18 @@ melee_damage = [10, 50]
 sound = "sounds/akSound.wav"
 mag_sprite = "genericMag"
 stats = { action = "semi", ammo = 10, maxAmmo = 10, range = 350, damage = 80, recoil = 6, bulk = 7, rof = 10, rofTime = 0.10, jam = 5, rgCapable = 0 }
+
+[[weapons]]
+tag = "fedorov"
+based_on = "svt40"
+name = "Fedorov"
+description = "Avtomat Fedorova, early automatic rifle chambered in 6.5x50mm Arisaka. Great range for an automatic weapon."
+top_sprite = "weapons/top_fedorov.png"
+side_sprite = "weapons/side_fedorov.png"
+sound = "testRifleSound"
+mag_sprite = "g43Mag"
+stats = { action = "auto", ammo = 25, maxAmmo = 25, range = 400, damage = 90, recoil = 8, bulk = 12, rof = 5, rofTime = 0.15, jam = 17, rgCapable = 0 }
+
 
 # ---- German weapons ----
 [[weapons]]
@@ -667,6 +682,7 @@ matchGarand = "avt40"
 scopedGarand = "scopedSvt40"
 scopedSpringfield = "scopedMosinPU"
 scopedEnfield = "scopedMosinPE"
+1917 = "mosinSelected"
 # PLACEHOLDER: not decided.
 # t22 = "as44"
 
@@ -675,6 +691,11 @@ scopedEnfield = "scopedMosinPE"
 # as it starts, so an icone line here would do nothing.
 miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
+
+sargeIcon = "icons/sargeIcon.png"
+playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
+playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
+playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance
 
 # bcs
 cond30 = "misc/cond30.png"
@@ -696,15 +717,16 @@ dtMag = { file = "misc/dtMag.png", new = true }
 # grunt_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
 # grunt_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
 
-# Images shaped unlike the game's give the size to draw them at.
+#all the ranks
 rank_0 = "misc/rank_0.png"
 rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
 rank_2 = { file = "misc/rank_2.png", size = [18, 22] }
 rank_3 = { file = "misc/rank_3.png", size = [18, 22] }
 
+#badges for unskilled and AT Rifleman
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
 spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
-
+#skill icons 
 rifle_skill_1 = "icons/rifle_skill_1.png"
 rifle_skill_2 = "icons/rifle_skill_2.png" # leave as the og
 light_skill_2 = "icons/light_skill_2.png"
@@ -717,10 +739,16 @@ engy_pack = "misc/engy_pack.png"
 lvcpSprite = "misc/barge.png"
 lvcpSprite_open = "misc/barge.png"
 
+#vech offsets and scaling
 stuartBody = { offset = [-12, -4] }
-
 panzer4Body = {file = "vehicles/pz4/pz4hull.png", size = [300,300]}
 panzer4Turret = {file = "vehicles/pz4/pz4turret.png", size = [300,300]}
+m5Body = { offset = [-23.5, -60], draw_size = [197, 270] }
+m5Driver = { offset = [-23.5, -60], draw_size = [197, 270] }
+m5Gunner = { offset = [-23.5, -60], draw_size = [197, 270] }
+
+faceBase = "misc/faceBase.png"
+faceBaseMemorial = "misc/faceBaseMemorial.png"
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -782,6 +810,7 @@ skills = [
 
 [classes.officer]            # vanilla Officer
 name = "Officer"
+folder = "units/officer"
 start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
 # REAL idea: the doc's passive Inspiration, morale for the soldiers near him (BUFFS).
@@ -1313,16 +1342,25 @@ map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav inst
 [[vehicles]]
 reskin = "sherman"
 name = "T-34"
-# All the art keys a vehicle can have (PLACEHOLDER paths):
-# body = "vehicles/t34/body.png"
-# turret = "vehicles/t34/turret.png"
+
+body = "vehicles/t34/t34hull.png"
+turret = "vehicles/t34/t34turret.png"
 # husk = "vehicles/t34/husk.png"             # the wreck
 # debris = "vehicles/t34/debris"             # debris1.png, debris2.png ...
 # driver = "vehicles/t34/driver.png"
 # gunner = "vehicles/t34/gunner.png"
-# icon = "vehicles/t34/icon.png"
 # parts = { SecondTurret1 = "vehicles/t34/second.png" }   # any other sprite of this vehicle
-# call_signs = ["Za Stalina", "Moskva"]      # names for this vehicle only
+icon = "vehicles/t34/icon.png"
+call_signs = ["Za Stalina", "Za Rodinu", "Smert Fashistam","Mstitel","Za Stalingrad", "Bei Fashistov", "Na Berlin"] 
+
+
+scale = {speed = 1.2, detect_range = 0.85, turret_fov = 0.85, reload_time = 1.1, smoke = 0}
+deflect = 15
+deflect_behind = 5
+# [[vehicle_variants]]
+# of = "sherman"
+# id = "T_34_85"
+# name = "T-34-85"
 
 [[vehicles]]
 reskin = "stuart"
@@ -1330,6 +1368,7 @@ name = "T-70"
 body = "vehicles/t70/hull.png"
 turret = "vehicles/t70/turret.png"
 call_signs = ["Malyutka", "Ot Kolkhoznika Pavlova", "Shustrik" ]
+icon = "vehicles/t70/icon.png"
 
 [[vehicles]]
 reskin = "m10"
@@ -1338,6 +1377,11 @@ name = "SU-85"
 # doc's "can ride desant". PLACEHOLDER: 2 to 4 of the AI's riflemen. Not done: riders killed
 # with it when it is destroyed.
 dismounts = { unit = "grunt", count = [2, 4] }
+
+# will this work? m10 has a turret... 
+# may have to look into QM vechs, not just reskins...
+
+
 
 [[vehicles]]
 reskin = "m20"
@@ -1353,6 +1397,21 @@ name = "T-20 Komsomolets"
 [[vehicles]]
 reskin = "m5"
 name = "ZiS-3"
+body = "vehicles/zis3/zis3.png"
+driver = "vehicles/zis3/zis3Driver.png"
+gunner = "vehicles/zis3/zis3Gunner.png"
+husk = "vehicles/zis3/zis3Husk.png"
+debris = "vehicles/zis3/debris"
+call_signs = ["Zosya", "Pushka Grabina"] # or just replace with zis-3?
+
+[[vehicles]]
+reskin = "howitzer"
+name = "ML-20"
+body = "vehicles/ml20/ml20.png"
+driver = "vehicles/ml20/ml20Driver.png"
+gunner = "vehicles/ml20/ml20Gunner.png"
+debris = "vehicles/ml20/debris"
+call_signs = ["152mm Gun-Howitzer"]
 
 [[vehicles]]
 reskin = "bofor"

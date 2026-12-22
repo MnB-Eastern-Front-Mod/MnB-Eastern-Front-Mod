@@ -60,6 +60,9 @@
     "ability_kinds",
     "campaign_maps",
     "campaign_where",
-    "wave_tables"
+    "wave_tables",
+    "map_types",
+    "structures",
+    "faction_unit_tags"
   ]
 }

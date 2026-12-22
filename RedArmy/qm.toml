@@ -123,3 +123,36 @@ vehicles = [{ tag = "panzer4", count = [0, 1] }]
 [[waves]]
 where = { sectors = ["berlin"] }
 units = [{ unit = "ss", count = [6, 10] }, { unit = "ss", count = 1, class = "gunner" }]
+
+[map_types.steelworks]
+length = 5000
+background = "bgSnow" #wintery field
+
+buildings = [
+  #red october steelworks
+  #need way to prevent ruin from despawning?
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 840, to = 1100, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 840, to = 1100, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 300, to = 560, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 570, to = 830, gap = 0, vacant = 0 },
+  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 840, to = 1100, gap = 0, vacant = 0 },
+
+  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
+  {object = "smallHouse", count = 6, layout = "blocks", street = "dirt", street_width = 300,  rows = [130, 590], from = 2500, to = 4000}
+
+  # maybe get tiled road for this. Not sure
+
+  #spawnline: the rail line running vertical near 4500
+]
+trees = 0
+
+objects = [
+  # { object = "rubble", count = 30} -- no way to control this location?
+]
+
+[map]
+types = [{ type = "steelworks" }]
