@@ -673,7 +673,7 @@ m5Gunner = { offset = [-23.5, -60], draw_size = [197, 270] }
 
 faceBase = "misc/faceBase.png"
 faceBaseMemorial = "misc/faceBaseMemorial.png"
-shermanTurret = { offset = [-50, -50], draw_size = [350, 350] }
+shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -1126,10 +1126,10 @@ weight = 1
 of = "sherman"
 id = "T_34_85"
 name = "T-34-85"
-turret = "vehicles/t34/t3485turretm.png"
+turret = "vehicles/t34/t3485turret.png"
 icon = "vehicles/t34/icon.png"
 call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"] 
-scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smoke = 0}
+scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smoke = 0} #slight improvements
 deflect = 15
 deflect_behind = 5 
 weight = 2 #for testing 
