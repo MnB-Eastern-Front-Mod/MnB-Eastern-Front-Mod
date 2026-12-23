@@ -809,6 +809,19 @@ stun_time = 7.5
 crater = 10
 
 
+
+
+
+[[ordnance]]
+id = "ampulomet"
+kind = "launcher"
+sprite = "misc/limonka.png"
+explosion = "molotov"
+range = 1000
+speed = 500
+cooldown = 210
+skill = {class = "engy", slot = 2}
+
 [[ordnance]]
 id = "limonka"
 sprite = "misc/limonka.png"
@@ -844,7 +857,7 @@ description = "Throws a large impact grenade packing 700g explosive"
 sprite = "misc/rpg40.png"
 explosion = "rpg40"
 range = 650
-speed = 300
+speed = 400
 # idk what the orig speed is but this should be a bit slower hopefully.
 # any way to slow down the spin?
 cooldown = 150
@@ -880,6 +893,27 @@ wall_pass = 50
 wall_pass_range = [100, 400]
 replaces = "contact_frag"         # thrown wherever the game's contact grenade would be
 sides = "both"                    # Germans, and our soldiers who loot one
+
+# ================ EXPLOSIONS - VEHICLES ================
+# just some scaffolding. is this how it works
+
+[[explosions]] # placeholder; SU-76, ZiS-3
+id = "76_he"
+
+[[explosions]] # placeholder; T-34-76 main gun rounds.
+id = "76_ap"
+
+[[explosions]] # T-34-85
+id = "85_ap"
+
+[[explosions]] # IS-2
+id = "122_he"
+
+[[explosions]] # IS-2
+id = "122_ap"
+
+
+
 
 # Called in by battle conditions and commander abilities, never thrown.
 [[ordnance]]
@@ -1140,7 +1174,7 @@ of = "sherman"
 id = "ot34"
 name = "OT-34"
 weight = 1 # 10% of Sherman-slot spawns.
-body = "vehicles/t34/ott34hull.png"
+body = "vehicles/t34/ot34hull.png"
 turret = "vehicles/t34/t34turret350.png"
 icon = "vehicles/t34/icon.png"
 call_signs = ["Ognemet", "Plamya", "Za Rodinu"]
