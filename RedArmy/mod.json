@@ -15,7 +15,7 @@
   ],
   "load_priority": 50,
   "game_version": ">=1.0",
-  "min_qm": "3.0.0",
+  "min_qm": "3.1.0",
   "update_keys": [],
   "relationships": {
     "requires": {},
@@ -68,7 +68,11 @@
     "faction_unit_tags",
     "unit_own_size",
     "unit_art",
-    "ai_hook",
-    "map_groups"
+    "map_groups",
+    "vehicle_turrets",
+    "vehicle_guns",
+    "weapon_poses",
+    "standard_issue",
+    "fire"
   ]
 }

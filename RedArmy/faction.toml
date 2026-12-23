@@ -8,7 +8,7 @@
 #
 # Check the file after every change:   qm faction check RedArmy
 # Full guide: QuarterMaster modding wiki, Part 3.
-# Needs QuarterMaster 3.0.0 and Mud and Blood 1.0. Comments starting "QM 2.4.0:" say what changed
+# Needs QuarterMaster 3.1.0 and Mud and Blood 1.0. Comments starting "QM 2.4.0:" say what changed
 # with that version.
 
 schema = 1                   # file format version, leave at 1
@@ -233,10 +233,7 @@ top_sprite = "weapons/top_mosin44.png"
 side_sprite = "weapons/side_mosin44.png"
 sound = "sounds/sks.wav"
 mag_sprite = "genericMag"
-# Folding bayonet: hand-to-hand bonuses, and a stab instead of the swing (hooks.lua, THRUST).
-melee_skill = 20
-melee_defense = 10
-melee_damage = [10, 50]
+kind = "bayonet"                  # folding: hand-to-hand bonuses, and a stab instead of the swing
 stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 400, damage = 80, recoil = 10, bulk = 7.5, rof = 10, rofTime = 99, jam = 3, rgCapable = 0 }
 
 [[weapons]]
@@ -405,10 +402,7 @@ description = "PPD-40 DSZ, rare wartime variant produced in Vladivostok with a m
 top_sprite = "weapons/top_ppd40dsz.png"
 side_sprite = "weapons/side_ppd40dsz.png"
 sound = "ppshSound"
-#It has a bayonet!
-melee_skill = 20
-melee_defense = 10
-melee_damage = [10, 50]
+kind = "bayonet"                  # it has a bayonet!
 mag_sprite = "ppshMag"
 stats = { action = "auto", class = "smg", ammo = 74, maxAmmo = 74, range = 265, damage = 70, recoil = 5, bulk = 10.5, rof = 20, rofTime = 0.075, jam = 9, rgCapable = 0 }
 
@@ -498,6 +492,22 @@ stats = { action = "bolt", ammo = 5, maxAmmo = 5, range = 600, damage = 120, rec
 # "boysRifle" stays a 10-shot pickup, so the AT Rifleman's Boys is a separate weapon, "boysAT".
 # Cover penetration (the game gives AT rifles none): 20% for the Boys and PzB 39, 35% for the
 # 14.5mm PTRD and PTRS.
+# A bayonet: hand to hand its soldier stabs straight ahead in place of the rifle-butt swing. The weapon
+# is seen from above (its bayonet has to show on weapons/top_<tag>.png), drawn 8 pixels back as he
+# winds up and pulls back, 16 ahead as he stabs. His own pictures for it: thrust_attack1.png (drawn
+# back) and thrust_attack2.png (stabbing) in his unit's folder; a unit without them keeps the game's.
+[weapon_kinds.bayonet]
+melee_skill = 20
+melee_defense = 10
+melee_damage = [10, 50]
+
+[weapon_kinds.bayonet.pose]
+name = "thrust"
+attack1 = { view = "top", forward = -8 }
+attack2 = { view = "top", forward = 16 }
+attack3 = { view = "top", forward = 16 }
+attack4 = { view = "top", forward = -8 }
+
 [weapon_kinds.at_rifle]
 like = "boysRifle"
 ammo = "magazine"                 # reloads from ammo/maxAmmo; kept when empty
@@ -606,10 +616,7 @@ name = "SKS-44"
 description = "Experimental Simonov Carbine chambered in 7.62x41mm. Lightweight yet packs good damage in close to medium range. Has an integrated bayonet."
 top_sprite = "weapons/top_sks44.png"
 side_sprite = "weapons/side_sks44.png"
-# Integrated bayonet: hand-to-hand bonuses, and a stab instead of the swing (hooks.lua, THRUST).
-melee_skill = 20
-melee_defense = 10
-melee_damage = [10, 50]
+kind = "bayonet"                  # integrated
 sound = "sounds/akSound.wav"
 mag_sprite = "genericMag"
 stats = { action = "semi", ammo = 10, maxAmmo = 10, range = 350, damage = 80, recoil = 6, bulk = 7, rof = 10, rofTime = 0.10, jam = 5, rgCapable = 0 }
@@ -709,8 +716,7 @@ scopedEnfield = "scopedMosinPE"
 # t22 = "as44"
 
 [sprites]
-# The window icon (icons/modIcon.png) is set by hooks.lua: the game reads its icon only once,
-# as it starts, so an icone line here would do nothing.
+icone = "icons/modIcon.png"      # the window's icon
 miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
@@ -728,18 +734,6 @@ cond30 = "misc/cond30.png"
 dpMag = { file = "misc/dpMag.png", new = true }
 ppsMag = { file = "misc/ppsMag.png", new = true }
 dtMag = { file = "misc/dtMag.png", new = true }
-# Bayonet thrust frames: 100x100 PNGs in units/thrust/, two per unit, played 1, 2, 2, 1.
-# Remove the "# " once a unit's pair is drawn. A unit without them keeps the game's swing.
-# allied_thrust1 = { file = "units/thrust/allied_thrust1.png", new = true }   # drawn back (wind-up and pull back)
-# allied_thrust2 = { file = "units/thrust/allied_thrust2.png", new = true }   # stabbing
-# sarge_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
-# sarge_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
-# para_thrust1 = { file = "units/thrust/para_thrust1.png", new = true }
-# para_thrust2 = { file = "units/thrust/para_thrust2.png", new = true }
-# french_thrust1 = { file = "units/thrust/french_thrust1.png", new = true }
-# french_thrust2 = { file = "units/thrust/french_thrust2.png", new = true }
-# grunt_thrust1 = { file = "units/thrust/grunt_thrust1.png", new = true }   # the AI's riflemen
-# grunt_thrust2 = { file = "units/thrust/grunt_thrust2.png", new = true }
 
 #all the ranks
 rank_0 = "misc/rank_0.png"
@@ -913,6 +907,15 @@ unlocks = ["ptrd", "boysAT", "ptrs"]         # see Anti-tank rifles
 name = "Diversant"
 start_weapon = "shotgun"
 unlocks = ["ppshObrez", "mp40", "stg44"]
+
+
+# What the Standardisation condition does: a German gun is swapped for the class's weapon. A soldier
+# keeps the weapons in keep and what his class starts with, unlocks or is issued; so a Pulemetchik
+# keeps his MG42. The Diversant and the Golden Boy perk keep theirs, as in the game.
+[standard_issue]
+keep = ["ppsh41", "svt40"]
+default = "svt40"
+classes = { rifle = "svt40", medic = "svt40", officer = "svt40", comms = "svt40", sniper = "svt40", light = "pps", scout = "pps", engy = "pps", commando = "pps", gunner = "dp" }
 
 
 # ============================== ORDNANCE ==============================
@@ -1208,7 +1211,7 @@ text = "Friendly troops have been cut off ahead and are in urgent need of suppli
 [conditions.vultures_nest]
 text = "The enemy has set up an HQ right where we are going to be advancing. This is an excellent opportunity to neutralise their leadership and capture valuable intel. Search the house for actionable intel if it still stands."
 
-# REAL: the doc's Standardisation rework. hooks.lua picks the weapon for each class.
+# REAL: the doc's Standardisation rework. [standard_issue] picks the weapon for each class.
 [conditions.standardization]
 title = "STANDARDISATION"
 text = "Marshal Voroshilov's Trophy Committee is cracking down on trophy hunters. So turn in your German guns, comrades! Captured weapons are replaced with an SVT-40, a PPS for assault troops or a DP for gunners. The Diversant and a gunner's MG42 are exempt."
@@ -1260,8 +1263,8 @@ buffs = { allied = { pin_resist = 15 } }
 place = [
   { object = "ruins", count = 2, at = "anywhere", spread = 250 },
   { object = "rubble", count = 6, at = "anywhere", spread = 250 },
+  { object = "fire", count = 5, at = "anywhere", spread = 250, size = 8 },   # they burn until rain puts them out
 ]
-# Not done: the doc's flames (QuarterMaster has no fire to place). The village is rubble.
 
 # REAL idea: the doc's Traitors (ROA), "name subject to more working". PLACEHOLDER numbers.
 [conditions.traitors]
@@ -1305,15 +1308,16 @@ name = "Otlichny Strelok"
 text = "Gives an SVT-40 and +5 combat skill and max health points (+1 per rarity tier). The soldier will also be impervious to morale loss if he is in front of the squad."
 
 # REAL: the doc's Partisans, who "definitely shouldn't arrive by a car". They come on foot
-# from the start line, in place of the game's French Resistance car. PLACEHOLDER: 5 of them
-# (the game's car brought 4, +1 per rarity tier; the count can't grow with rarity).
+# from the start line, in place of the game's French Resistance car: as many as it brought, 4 and 1
+# more per rarity tier.
 [abilities.french_resistance]
 remove = true
 
 [abilities.partisans]
 name = "Partisans"
-text = "A band of 5 partisans comes up on foot from the start line to join the fight, led by their own."
-reinforce = { soldiers = [{ unit = "french", count = 5 }] }
+text = "A band of partisans (4, +1 per rarity tier) comes up on foot from the start line to join the fight, led by their own."
+reinforce = { soldiers = [{ unit = "french", count = 4 }] }
+per_rarity = { soldiers = 1 }
 icon = "icons/playerSkillIcon27.png"   # drawn for the game's French Resistance, removed above
 
 # Was Para Drop. Black Coats are Soviet marines; they still arrive by parachute.
@@ -1334,15 +1338,16 @@ ordnance = "ptab_strike"
 per_rarity = { shots = 2 }
 # icon = "icons/il2.png"          # PLACEHOLDER: 46 by 46. Without one the card shows a blank icon.
 
-# Not done: Narkom's 100g (QuarterMaster can't restore morale); La-5FN Air Superiority, B-24
+# Not done: Narkom's 100g (a buff's morale_per_second can restore morale; the doc has four versions
+# of it); La-5FN Air Superiority, B-24
 # or Pe-8 raid, Yak-9K gun run (undecided).
 
 
 # ============================== PERKS ==============================
 # Promoted soldiers draw perks; [perks] adds new ones and changes the game's 21.
 # REAL: the doc's Communist Party Member. PLACEHOLDER numbers and classes.
-# Not done: Komsomolets (no effect decided) and SMERSH informer (nearby soldiers lose morale,
-# which a buff can't do).
+# Not done: Komsomolets (no effect decided) and SMERSH informer (nearby soldiers lose morale: a buff
+# with aura and morale_per_second; how much is to decide).
 [perks.party_member]
 name = "Communist Party Member"
 text = "This soldier is made of special material. He loses little morale and is hard to pin down."
@@ -1430,7 +1435,8 @@ deflect = 20
 deflect_behind = 5 
 weight = 6 # 60% of Sherman-slot spawns.
 
-# The flamethrower in its hull is in hooks.lua, which knows the tank by this id: change both.
+# The flamethrower in its hull points straight ahead and is fired by the driver. ammo is its fuel, one
+# for each puff: 250 is about 30 seconds of spray. It burns our own men in the way too.
 [[vehicle_variants]]
 of = "sherman"
 id = "ot34"
@@ -1440,6 +1446,9 @@ body = "vehicles/t34/ot34hull.png"
 turret = "vehicles/t34/t34turret350.png"
 icon = "vehicles/t34/icon.png"
 call_signs = ["Ognemet", "Plamya", "Za Rodinu"]
+turrets = [
+  { id = "flamer", offset = [0, 75], targets = "soldiers", gun = { crew = "driver", ammo = 250, burst = [1, 1], reload = 0.12, flame = { range = 250, cone = 19, width = 18, chance = 35 } } },
+]
 
 [[vehicles]]
 reskin = "stuart"
@@ -1453,14 +1462,14 @@ icon = "vehicles/t70/icon.png"
 reskin = "m10"
 name = "SU-85"
 # QM 2.4.0: riders who get off one at a time at the front as it meets the enemy. REAL idea: the
-# doc's "can ride desant". PLACEHOLDER: 2 to 4 of the AI's riflemen. Not done: riders killed
-# with it when it is destroyed.
-dismounts = { unit = "grunt", count = [2, 4] }
-
-# will this work? m10 has a turret... 
-# may have to look into QM vechs, not just reskins...
-
-
+# doc's "can ride desant but if the vech. dies you gib instantly". PLACEHOLDER: 2 to 4 of the AI's
+# riflemen.
+dismounts = { unit = "grunt", count = [2, 4], gibs = 100 }
+# REAL: the doc's "Wolverine but no turret and armored". The gun is fixed in the hull, so it turns all
+# of itself to its target, as the game's StuG. turret is drawn pointing ahead: for a drawing with the
+# gun in the body, make turret an empty picture.
+fixed_gun = true
+stats = { armor = 2 }
 
 [[vehicles]]
 reskin = "m20"
@@ -1470,8 +1479,11 @@ scale = { speed = 1.2, health = 0.8 }   # the doc's "quicker, weaker M20"; PLACE
 [[vehicles]]
 reskin = "weasel"
 name = "T-20 Komsomolets"
-# Not done: the doc's DT machine gun. The game's Weasel has no gunner, and QuarterMaster fires a
-# turret's gun only while the gunner is in (still so with QM 2.4.0's turrets).
+# REAL: the doc's DT machine gun, in the front of the hull beside the driver. No gunner sits in the
+# game's Weasel, so whoever is in fires it. PLACEHOLDER: its place, arc and reach.
+turrets = [
+  { id = "dt", offset = [-15, 40], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "any" } },
+]
 
 [[vehicles]]
 reskin = "m5"
@@ -1512,9 +1524,3 @@ name = "37mm 61-K"
 # reskin = "landMattress"
 # name = "BM-13 Katyusha"
 
-
-# ============================== CODE ==============================
-# Lua for what the keys above can't do yet: Standardisation, the bayonet thrust, the OT-34's
-# flamethrower, the window icon.
-[hooks]
-lua = "hooks.lua"

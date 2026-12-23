@@ -1,4 +1,4 @@
-# qm.toml: changes to game code, for what faction.toml and hooks.lua can't do.
+# qm.toml: changes to game code, for what faction.toml can't do.
 # Guide: QuarterMaster modding wiki, Part 4.
 
 [manifest]
@@ -61,51 +61,6 @@ if(attacker.spec == "commando") then
   aSkill = aSkill + 10
 end
 '''
-
-
-# ============================== BAYONET THRUST ==============================
-# Hand-to-hand with a bayonet weapon is a straight stab instead of the rifle-butt swing.
-# The weapon list and the movement are in hooks.lua (efThrust); these three patches only
-# ask it while a soldier is drawn. Without hooks.lua they change nothing.
-
-# Where the weapon sits during the attack frames.
-[[pattern]]
-id = "eastern_front:thrust_pose"
-name = "Bayonet thrust: weapon position"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-pattern = 'if(soldier.faction == "axis" and soldier.flagged < 2.5) then'
-position = "before"
-match_indent = true
-times = 1
-payload = '''
-if(efThrust) then
-  angleAdjust, xScaleAdjust, yScaleAdjust, xAdjust, yAdjust = efThrust.pose(soldier, angleAdjust, xScaleAdjust, yScaleAdjust, xAdjust, yAdjust)
-end
-'''
-
-# Which weapon image is drawn in hand-to-hand.
-[[regex]]
-id = "eastern_front:thrust_gun"
-name = "Bayonet thrust: weapon image"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-pattern = '_G\["side_"\.\.soldier\.weapon\.tag\]'
-position = "at"
-payload = '(efThrust and efThrust.gun(soldier) or _G["side_"..soldier.weapon.tag])'
-times = 3
-
-# Which soldier image is drawn (the thrust frames, when the mod has them).
-[[regex]]
-id = "eastern_front:thrust_frame"
-name = "Bayonet thrust: soldier image"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-# Set before the game picks its own, which stays as it is for QuarterMaster and other mods.
-pattern = 'frame = frame or _G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
-position = "before"
-payload = "frame = frame or (efThrust and efThrust.frame(soldier))\n      "
-times = 1
 
 
 # ============================== ENEMY WAVES ==============================

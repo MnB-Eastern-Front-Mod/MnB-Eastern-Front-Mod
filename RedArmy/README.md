@@ -9,8 +9,7 @@ The structure is complete; much of the content is still placeholder.
 |---|---|
 | `mod.json` | The mod's id, name, version and the QuarterMaster features it uses. |
 | `faction.toml` | The army: names, text, campaign maps, ranks, weapons, classes, grenades, fire missions, skills, buffs, battle conditions, commander abilities, perks, vehicles. Most work happens here. |
-| `hooks.lua` | Lua for what `faction.toml` can't do yet: the Standardisation condition, the bayonet thrust (which weapons stab, and how far), the OT-34's flamethrower and the window icon. |
-| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix, the bayonet thrust's draw patches), the enemy's extra units in some sectors and Classic's map, the Red October steelworks. |
+| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix), the enemy's extra units in some sectors and Classic's map, the Red October steelworks. |
 | `structures.toml` | The walls and cover of the steelworks' workshops. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |
@@ -40,7 +39,7 @@ campaign sector gets, and the enemy's extra units.
 
 ## Checking your work
 
-The mod needs Mud and Blood 1.0 and QuarterMaster 3.0.0 or newer. Run this after every change (`qm.exe` comes with
+The mod needs Mud and Blood 1.0 and QuarterMaster 3.1.0 or newer. Run this after every change (`qm.exe` comes with
 QuarterMaster):
 
 ```
