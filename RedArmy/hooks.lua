@@ -128,6 +128,91 @@ local function set_window_icon(faction)
   love.window.setIcon(love.image.newImageData(data))
 end
 
+-- OT-34: Sherman variant with a limited hull-mounted flame projector.
+-- The cannon remains the game's Sherman cannon. Only the chosen variant burns.
+local function update_ot34(dt)
+  local p = rawget(_G, "player")
+  if type(p) ~= "table" or type(p.deployedVehicles) ~= "table"
+      or type(p.deployedTroops) ~= "table" or type(p.particles) ~= "table" then return end
+
+  for _, tank in ipairs(p.deployedVehicles) do
+    if tank.tag == "sherman" and tank.qmVariant == "red_army_ot34"
+        and tank.faction == "allied" and tank.dead == 0 and tank.health > 0
+        and (tank.driver or 0) > 0 then
+      tank.ot34Fuel = tank.ot34Fuel or 80
+      tank.ot34Cooldown = math.max(0, (tank.ot34Cooldown or 0) - dt)
+      tank.ot34SoundCooldown = math.max(0, (tank.ot34SoundCooldown or 0) - dt)
+      tank.ot34FlameTime = math.max(0, (tank.ot34FlameTime or 0) - dt)
+      -- Track the hull each frame so the stream moves with its nozzle.
+      local fx, fy = -math.sin(tank.rotation), math.cos(tank.rotation)
+      local mx, my = tank.x + 75 * fx, tank.y + 75 * fy
+
+      if tank.ot34Fuel > 0 and tank.ot34Cooldown <= 0 then
+        local function in_cone(soldier)
+          local dx, dy = soldier.x - mx, soldier.y - my
+          local ahead = dx * fx + dy * fy
+          local side = math.abs(dx * fy - dy * fx)
+          return ahead > 0 and ahead < 250 and side < 18 + ahead * 0.35
+        end
+
+        local enemyAhead = false
+        for _, soldier in ipairs(p.deployedTroops) do
+          if soldier.faction == "axis" and soldier.dead == 0
+              and soldier.health > 0 and in_cone(soldier) then
+            enemyAhead = true
+            break
+          end
+        end
+
+        if enemyAhead then
+          tank.ot34Fuel = tank.ot34Fuel - 1
+          tank.ot34Cooldown = 0.12
+          tank.ot34FlameTime = 0.12
+
+          -- As with infantry flamethrowers, friendly troops in the spray can burn.
+          for _, soldier in ipairs(p.deployedTroops) do
+            if soldier.dead == 0 and soldier.health > 0
+                and (soldier.onFire or 0) == 0 and in_cone(soldier)
+                and math.random() < 0.35 then
+              soldier.onFire = 1
+            end
+          end
+
+          if tank.ot34SoundCooldown <= 0 then
+            local sound = rawget(_G, "flamerSound")
+            if sound then sound:clone():play() end
+            tank.ot34SoundCooldown = 0.8
+          end
+        end
+      end
+      -- The vanilla flash lives for 0.03s: emit it every update while firing.
+      -- Fuel and ignition still tick separately, once per 0.12s.
+      if tank.ot34FlameTime > 0 then
+        local flame = {}
+        addParticle(flame, "flamerFlash", mx, my, tank.rotation)
+        -- particleUpdate follows vehicleUpdate; survive that update at low FPS.
+        flame.lifeSpan = math.max(flame.lifeSpan, dt + 0.01)
+        p.particles[#p.particles + 1] = flame
+      end
+    end
+  end
+end
+
+local function wrap_vehicle_update()
+  if H.ot34Wrapped then return end
+  local original = rawget(_G, "vehicleUpdate")
+  if type(original) ~= "function" then
+    print("[Eastern Front] vehicleUpdate not found; OT-34 flamethrower inactive")
+    return
+  end
+  _G.vehicleUpdate = function(dt)
+    local result = original(dt)
+    update_ot34(dt)
+    return result
+  end
+  H.ot34Wrapped = true
+end
+
 -- Runs once per side the faction holds; the wrap is done only once.
 function H.on_enable(faction)
   if not H.wrapped then
@@ -135,6 +220,7 @@ function H.on_enable(faction)
     wrap_non_standard()
   end
   _G.efThrust = Thrust
+  wrap_vehicle_update()
   set_window_icon(faction)
 end
 
