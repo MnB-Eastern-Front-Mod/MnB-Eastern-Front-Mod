@@ -53,6 +53,7 @@
     "short_patches",
     "map_types",
     "campaign_maps",
-    "campaign_where", "structures", "faction_unit_tags"
+    "campaign_where", "structures", "faction_unit_tags",
+    "unit_art"
   ]
 }

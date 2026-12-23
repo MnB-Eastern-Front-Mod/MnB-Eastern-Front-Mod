@@ -1,11 +1,5 @@
 [workshop]
-floor_cover = { standing = 0 }
-
-[[workshop.zones]]
-name = "newfloor"
-box = [-126, -112, 130, 108]
-cover = 50
-facing = "out"
+floor_cover = { standing = 50 }
 
 [[workshop.zones]]
 kind = "wall"
