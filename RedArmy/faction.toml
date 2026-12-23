@@ -616,6 +616,9 @@ icone = "icons/modIcon.png"
 miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
+# Cemetery marker, fitted to the vanilla cross's dimensions.
+cross = { file = "misc/tombstone.png", size = [185, 104] }
+
 sargeIcon = "icons/sargeIcon.png"
 playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
 playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop

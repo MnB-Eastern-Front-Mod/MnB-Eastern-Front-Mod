@@ -139,7 +139,7 @@ local function update_ot34(dt)
     if tank.tag == "sherman" and tank.qmVariant == "red_army_ot34"
         and tank.faction == "allied" and tank.dead == 0 and tank.health > 0
         and (tank.driver or 0) > 0 then
-      tank.ot34Fuel = tank.ot34Fuel or 80
+      tank.ot34Fuel = tank.ot34Fuel or 250 -- 250 pulses at 0.12s: about 30s of continuous spray.
       tank.ot34Cooldown = math.max(0, (tank.ot34Cooldown or 0) - dt)
       tank.ot34SoundCooldown = math.max(0, (tank.ot34SoundCooldown or 0) - dt)
       tank.ot34FlameTime = math.max(0, (tank.ot34FlameTime or 0) - dt)
