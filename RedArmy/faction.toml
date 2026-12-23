@@ -692,6 +692,9 @@ scopedEnfield = "scopedMosinPE"
 miniRangerTab = { file = "icons/tinyShooterBadge.png", offset = [-3, -4], draw_size = [12, 14] }
 rangerTraining = "icons/SharpshooterTraining.png"
 
+# Cemetery marker, fitted to the vanilla cross's dimensions.
+cross = { file = "misc/tombstone.png", size = [185, 104] }
+
 sargeIcon = "icons/sargeIcon.png"
 playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
 playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
@@ -749,6 +752,7 @@ m5Gunner = { offset = [-23.5, -60], draw_size = [197, 270] }
 
 faceBase = "misc/faceBase.png"
 faceBaseMemorial = "misc/faceBaseMemorial.png"
+shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -1344,7 +1348,7 @@ reskin = "sherman"
 name = "T-34"
 
 body = "vehicles/t34/t34hull.png"
-turret = "vehicles/t34/t34turret.png"
+turret = "vehicles/t34/t34turret350.png"
 # husk = "vehicles/t34/husk.png"             # the wreck
 # debris = "vehicles/t34/debris"             # debris1.png, debris2.png ...
 # driver = "vehicles/t34/driver.png"
@@ -1352,15 +1356,33 @@ turret = "vehicles/t34/t34turret.png"
 # parts = { SecondTurret1 = "vehicles/t34/second.png" }   # any other sprite of this vehicle
 icon = "vehicles/t34/icon.png"
 call_signs = ["Za Stalina", "Za Rodinu", "Smert Fashistam","Mstitel","Za Stalingrad", "Bei Fashistov", "Na Berlin"] 
-
-
 scale = {speed = 1.2, detect_range = 0.85, turret_fov = 0.85, reload_time = 1.1, smoke = 0}
 deflect = 15
-deflect_behind = 5
-# [[vehicle_variants]]
-# of = "sherman"
-# id = "T_34_85"
-# name = "T-34-85"
+deflect_behind = 5 
+weight = 3 # 30% of Sherman-slot spawns; T-34 : T-34-85 : OT-34 = 3 : 6 : 1.
+
+[[vehicle_variants]]
+of = "sherman"
+id = "T_34_85"
+name = "T-34-85"
+turret = "vehicles/t34/t3485turret.png"
+icon = "vehicles/t34/icon.png"
+call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"] 
+scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smoke = 0} #slight improvements
+deflect = 15
+deflect_behind = 5 
+weight = 6 # 60% of Sherman-slot spawns.
+# TODO - we need new ordnance here!
+
+[[vehicle_variants]]
+of = "sherman"
+id = "ot34"
+name = "OT-34"
+weight = 1 # 10% of Sherman-slot spawns.
+body = "vehicles/t34/ot34hull.png"
+turret = "vehicles/t34/t34turret350.png"
+icon = "vehicles/t34/icon.png"
+call_signs = ["Ognemet", "Plamya", "Za Rodinu"]
 
 [[vehicles]]
 reskin = "stuart"
