@@ -795,6 +795,8 @@ loot_contactFrag = { offset = [-3.5, 0], draw_size = [30, 30] }
 faceBase = "misc/faceBase.png"
 faceBaseMemorial = "misc/faceBaseMemorial.png"
 shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
+allied_bazooka = { offset = [-8, -53], draw_size = [67, 200] }
+allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
@@ -951,6 +953,18 @@ stun_time = 7.5
 crater = 10
 
 
+
+[[ordnance]]
+id = "ampulomet"
+kind = "launcher" # functional - doesn't work when on move - look into that
+sprite = "misc/ampoule.png"
+explosion = "molotov"
+range = 1000
+speed = 500
+cooldown = 10 #make into 210
+skill = {class = "engy", slot = 2}
+impact = true
+
 [[ordnance]]
 id = "limonka"
 sprite = "misc/limonka.png"
@@ -985,11 +999,10 @@ name = "RPG-40"
 description = "Throws a large impact grenade packing 700g explosive"
 sprite = "misc/rpg40.png"
 explosion = "rpg40"
-range = 650
-speed = 300                       # the game's frag flies at 500, its contact grenade at 600
-# Spin: the frag turns 0.1 to 1 at random; a lower number turns slower, 0 flies nose first.
-# spin = 0.3                      # PLACEHOLDER: uncomment to slow it down
-cooldown = 150
+range = 550
+speed = 410                       # the game's frag flies at 500, its contact grenade at 600
+spin = 0.3                        # the game's frag turns 0.1 to 1 at random; lower is slower, 0 flies nose first
+cooldown = 10
 impact = true
 wall_pass = 50
 wall_pass_range = [100, 400]
@@ -1022,6 +1035,27 @@ wall_pass = 50
 wall_pass_range = [100, 400]
 replaces = "contact_frag"         # thrown wherever the game's contact grenade would be
 sides = "both"                    # Germans, and our soldiers who loot one
+
+# ================ EXPLOSIONS - VEHICLES ================
+# just some scaffolding. is this how it works
+
+[[explosions]] # placeholder; SU-76, ZiS-3
+id = "76_he"
+
+[[explosions]] # placeholder; T-34-76 main gun rounds.
+id = "76_ap"
+
+[[explosions]] # T-34-85
+id = "85_ap"
+
+[[explosions]] # IS-2
+id = "122_he"
+
+[[explosions]] # IS-2
+id = "122_ap"
+
+
+
 
 # Called in by battle conditions and commander abilities, never thrown.
 [[ordnance]]
@@ -1412,7 +1446,7 @@ call_signs = ["Za Stalina", "Za Rodinu", "Smert Fashistam","Mstitel","Za Staling
 scale = {speed = 1.2, detect_range = 0.85, turret_fov = 0.85, reload_time = 1.1, smoke = 0}
 deflect = 15
 deflect_behind = 5 
-weight = 3 # 30% of Sherman-slot spawns; T-34 : T-34-85 : OT-34 = 3 : 6 : 1.
+weight = 3 # 30%
 
 [[vehicle_variants]]
 of = "sherman"
@@ -1433,7 +1467,7 @@ scale = {speed = 0.917, detect_range = 1.176, turret_fov = 1.118, reload_time = 
 stats = { at_dam = 175 }
 deflect = 20
 deflect_behind = 5 
-weight = 6 # 60% of Sherman-slot spawns.
+weight = 6 # 60% 
 
 # The flamethrower in its hull points straight ahead and is fired by the driver. ammo is its fuel, one
 # for each puff: 250 is about 30 seconds of spray. It burns our own men in the way too.
@@ -1441,7 +1475,7 @@ weight = 6 # 60% of Sherman-slot spawns.
 of = "sherman"
 id = "ot34"
 name = "OT-34"
-weight = 1 # 10% of Sherman-slot spawns.
+weight = 1 # 10% 
 body = "vehicles/t34/ot34hull.png"
 turret = "vehicles/t34/t34turret350.png"
 icon = "vehicles/t34/icon.png"
