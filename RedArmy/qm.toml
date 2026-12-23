@@ -12,16 +12,16 @@ asset = "RedArmy.zip"
 
 # ============================== RANK ICON ==============================
 # Draws the rank icon a bit larger, without the game's vertical offset.
-[[pattern]]
+# Only the numbers change, so another mod's patch on which icon is shown still finds its place.
+[[regex]]
 id = "eastern_front:rankicon"
 name = "Rank icon: no vertical offset"
 group = "Promotions"
 target = "includes/urb_engine.lua"
-pattern = 'love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+player.screenx, 432+player.screeny, 0, 1, 1, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getWidth( )/2)-22.5, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getHeight( )/2)+6)'
+pattern = 'love\.graphics\.draw\((_G\["rank_"[^\n]*?\]), \(peeps\*60\)\+player\.screenx, 432\+player\.screeny, 0, 1, 1, \((_G\["rank_"[^\n]*?:getWidth\( \)/2\))-22\.5, (\(_G\["rank_"[^\n]*?:getHeight\( \)/2\))\+6\)'
 position = "at"
-match_indent = true
 times = 1
-payload = '''love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, 9, 11)'''
+payload = 'love.graphics.draw(${1}, (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, (${2}, ${3})'
 
 
 # ============================== MELEE SKILL FIX ==============================
@@ -101,9 +101,10 @@ id = "eastern_front:thrust_frame"
 name = "Bayonet thrust: soldier image"
 group = "Bayonet thrust"
 target = "includes/drawFiles.lua"
-pattern = '_G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
-position = "at"
-payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
+# Set before the game picks its own, which stays as it is for QuarterMaster and other mods.
+pattern = 'frame = frame or _G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
+position = "before"
+payload = "frame = frame or (efThrust and efThrust.frame(soldier))\n      "
 times = 1
 
 
@@ -124,35 +125,61 @@ vehicles = [{ tag = "panzer4", count = [0, 1] }]
 where = { sectors = ["berlin"] }
 units = [{ unit = "ss", count = [6, 10] }, { unit = "ss", count = 1, class = "gunner" }]
 
+# ============================== CLASSIC'S MAP ==============================
+# The Red October steelworks, Stalingrad: Classic is fought here (the doc's special mode: "empty,
+# grey map, strewn and covered with rubble"). The walls of a workshop are in
+# structures.toml.
 [map_types.steelworks]
+name = "Red October steelworks"
 length = 5000
-background = "bgSnow" #wintery field
-
-buildings = [
-  #red october steelworks
-  #need way to prevent ruin from despawning?
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 840, to = 1100, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 840, to = 1100, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 840, to = 1100, gap = 0, vacant = 0 },
-
-  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
-  {object = "smallHouse", count = 6, layout = "blocks", street = "dirt", street_width = 300,  rows = [130, 590], from = 2500, to = 4000}
-
-  # maybe get tiled road for this. Not sure
-
-  #spawnline: the rail line running vertical near 4500
-]
+background = "bgSnow"
+snow = true                       # a wintery field: without it grass patches lie on the snow
 trees = 0
 
-objects = [
-  # { object = "rubble", count = 30} -- no way to control this location?
+# The rail line running vertical near 4500, where the Germans come from.
+roads = [{ kind = "rail", count = 1, from = 4350, to = 4650 }]
+
+buildings = [
+  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
+  { object = ["smallHouse", "smallHouse", "ruins"], count = 6, layout = "blocks", street = "dirt", street_width = 300, rows = [130, 590], from = 2500, to = 4000 },
+  # maybe get tiled road for this. Not sure
 ]
+
+# The works: nine workshops wall to wall. fixed puts each exactly there, whatever the seed. 270 and
+# 236 apart, so neighbours share a wall.
+fixed = [
+  { object = "workshop", x = 430, y = 124 },
+  { object = "workshop", x = 700, y = 124 },
+  { object = "workshop", x = 970, y = 124 },
+  { object = "workshop", x = 430, y = 360 },
+  { object = "workshop", x = 700, y = 360 },
+  { object = "workshop", x = 970, y = 360 },
+  { object = "workshop", x = 430, y = 596 },
+  { object = "workshop", x = 700, y = 596 },
+  { object = "workshop", x = 970, y = 596 },
+]
+
+# Rubble in front of the works and among the houses: area is the box it stays in. PLACEHOLDER counts.
+[map_types.steelworks.groups.works_rubble]
+members = [{ object = "rubble", weight = 4 }, { object = "barrelWall" }]
+count = 10
+area = { from = 1150, to = 1900 }
+spacing = 90
+
+[map_types.steelworks.groups.house_rubble]
+members = [{ object = "rubble" }, { object = "plankPile" }]
+count = 12
+area = { from = 2300, to = 4200 }
+near = [{ group = "buildings", weight = 8, range = 160 }]
+spacing = 80
+
+# Shell holes from the fighting so far.
+[map_types.steelworks.groups.shell_holes]
+members = [{ object = "crater" }]
+count = 10
+area = { from = 1200, to = 4300 }
+overlap = ["road", "object"]
+shelling = { radius = 90, destroyed = 40, scorch = 40 }
 
 [map]
 types = [{ type = "steelworks" }]

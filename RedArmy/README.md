@@ -9,8 +9,9 @@ The structure is complete; much of the content is still placeholder.
 |---|---|
 | `mod.json` | The mod's id, name, version and the QuarterMaster features it uses. |
 | `faction.toml` | The army: names, text, campaign maps, ranks, weapons, classes, grenades, fire missions, skills, buffs, battle conditions, commander abilities, perks, vehicles. Most work happens here. |
-| `hooks.lua` | Lua for what `faction.toml` can't do yet: the Standardisation condition, the bayonet thrust (which weapons stab, and how far) and the window icon. |
-| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix, the bayonet thrust's draw patches) and the enemy's extra units in some sectors. |
+| `hooks.lua` | Lua for what `faction.toml` can't do yet: the Standardisation condition, the bayonet thrust (which weapons stab, and how far), the OT-34's flamethrower and the window icon. |
+| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix, the bayonet thrust's draw patches), the enemy's extra units in some sectors and Classic's map, the Red October steelworks. |
+| `structures.toml` | The walls and cover of the steelworks' workshops. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |
 | `weapons/` | Weapon art: `top_<tag>.png` (in hand) and `side_<tag>.png` (in menus). |
@@ -32,15 +33,14 @@ names, start weapons and unlocks, the Strelok's and Radist's skills, the Officer
 Sapper's passives, the Party Member perk, battle conditions, commander abilities, 7 vehicle
 names and the partisan weapon pool.
 
-Still placeholder: name lists, unit art other than the riflemen's (the sergeant, paras and
-grunts wear theirs; the partisans are vanilla), sounds and voices, vehicle art other than the
-T-70's, class descriptions,
+Still placeholder: name lists, some soldier frames (mortar, bazooka and burning men are the
+game's), voices, vehicle art other than the T-34s', T-70's, ZiS-3's and ML-20's, class descriptions,
 most bonuses and icons, most numbers of the skills, buffs and fire missions, which map each
 campaign sector gets, and the enemy's extra units.
 
 ## Checking your work
 
-The mod needs QuarterMaster 2.4.0 or newer. Run this after every change (`qm.exe` comes with
+The mod needs Mud and Blood 1.0 and QuarterMaster 3.0.0 or newer. Run this after every change (`qm.exe` comes with
 QuarterMaster):
 
 ```

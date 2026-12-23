@@ -8,7 +8,8 @@
 #
 # Check the file after every change:   qm faction check RedArmy
 # Full guide: QuarterMaster modding wiki, Part 3.
-# Needs QuarterMaster 2.4.0. Comments starting "QM 2.4.0:" say what changed with it.
+# Needs QuarterMaster 3.0.0 and Mud and Blood 1.0. Comments starting "QM 2.4.0:" say what changed
+# with that version.
 
 schema = 1                   # file format version, leave at 1
 id = "red_army"              # stored in saves, never change it after release
@@ -60,7 +61,8 @@ lines = ["Red Army Mod loaded!"]
 
 
 # ============================== CAMPAIGN NAMES ==============================
-# REAL: the planning doc's 19 campaign maps, in order, over the game's 19 sector names.
+# REAL: 19 of the planning doc's campaign maps, in order, over the game's sector names. The game's
+# 1.0 has a 20th sector, the Magdeburg corridor (steps 300 to 319), which the doc doesn't cover.
 # Only the names change; the maps and their days stay vanilla. This covers the battle and
 # campaign screens; mixed-case names (cemetery, ribbons, briefings) are untouched.
 [strings]
@@ -80,10 +82,17 @@ lines = ["Red Army Mod loaded!"]
 "ROER" = "VISTULA-ODER"
 "COLOGNE PLAINS" = "FESTUNG KUSTRIN"
 "MUNCHEN-GLADBACH" = "ODER CROSSING"
-"MUCHEN-GLADBACH" = "ODER CROSSING"   # the campaign screen's spelling
 "HEART OF GERMANY" = "KUSTRIN BRIDGEHEAD"
+# PLACEHOLDER: the game's new sector, between the Kustrin bridgehead and Seelow. The Kustrin corridor
+# (German "Schlauch"), the road to the fortress the 8th Guards Army cut in March 1945.
+"MAGDEBURG CORRIDOR" = "KUSTRIN CORRIDOR"
 "ELBE RIVER" = "SEELOW HEIGHTS"
-"DDAY + " = "DAY "                # PLACEHOLDER: the day count over the battle ("DDAY + 12")
+# The stops on the main menu's progress line; whole: only a text that is just this word.
+"OMAHA" = { to = "DNIEPER", whole = true }
+"COLOGNE" = { to = "KUSTRIN", whole = true }
+"D-DAY + " = "DAY "               # PLACEHOLDER: the day count ("D-DAY + 12" on the menu,
+"D-DAY +" = "DAY "                # "D-DAY +12" on the briefing)
+"29th, LET'S GO!" = "117th, LET'S GO!"   # PLACEHOLDER: the briefing's button
 
 
 # ============================== CAMPAIGN MAPS ==============================
@@ -154,27 +163,33 @@ promotion_skill = [5, 5, 5]      # +5 combat skill per promotion (vanilla: +5, +
 # ============================== UNIT ART ==============================
 # One folder per unit, one image per animation frame: idle.png, aim.png, reload1.png ...
 # Frame names are listed in the wiki (Part 3, "Frame names").
-# base has the riflemen's art. sarge and para are empty and wear it through copy_from; the
-# partisans' folder (french) is empty, so they still look vanilla.
-# QM 2.4.0: grunts (the AI's riflemen: truck troops, Shtrafniki, reinforcements, the SU-85's
-# riders) are a unit of their own and wear the base art. [units.grunt] would give them their
-# own frames, or keep_game = true the game's (either needs "faction_unit_tags" in mod.json).
+# base has the riflemen's art; sarge, grunt, para, french and the officer's look (units/officer,
+# under CLASSES) have their own. Still the game's: base's mortar1 to mortar4 (sarge and para copy
+# them), every bazooka1 to bazooka3 and the burning men.
+# grunt is the AI's riflemen: truck troops, Shtrafniki, reinforcements, the SU-85's riders.
+# own_size: each frame is drawn at the size of its file, so one of another shape than the game's (the
+# prone anti-tank gunners, the throws) isn't stretched to it. All frames are drawn at the game's scale.
 [units.base]                 # the ordinary rifleman
 folder = "units/base"
+own_size = true
 
 [units.sarge]                # the sergeant
 folder = "units/sarge"
+own_size = true
 copy_from = "base"           # frames missing here use the base frames
 
-[units.grunt]
+[units.grunt]                # the AI's riflemen
 folder = "units/grunt"
+own_size = true
 
 [units.para]                 # vanilla paratroopers. Planned: Black Coats (Soviet marines)
 folder = "units/para"
+own_size = true
 copy_from = "base"
 
 [units.french]               # vanilla French resistance. Planned: partisans
 folder = "units/french"
+own_size = true
 # frames = { idle = "units/shared/idle_cap.png" }    # point a single frame at any file
 
 
@@ -649,8 +664,15 @@ remove = ["shotgun", "stenMKVI", "sten"]
 # A gun in an item pool is side_<tag>; a bare tag has no image and crashes the game when
 # the crate's loot is drawn.
 [pools.supply]
-add = ["side_as44", "side_rd44", "side_rp46", "side_sks44"]
 remove = ["loot_bangalore"]
+
+# The guns in crates: one crate item in ten is a gun from this pool (guns are bare tags here).
+# REAL: the doc's "crate guns". No Mosins, PPD, DP family, DT, PTRS or PTRD: the pool holds the
+# game's tags, so what SPAWN SWAP turns into them is taken out (the DT and the AT rifles were never
+# in it). The special guns come by the doc's counts.
+[pools.allied]
+remove = ["springfield", "m1Carbine", "m1CarbinePara", "sten", "bar", "bren", "m1919"]
+weights = { sks44 = 5, fedorov = 5, m1921ac = 3, ppd40dsz = 3, as44 = 1, rd44 = 1, rp46 = 1 }
 
 # PLACEHOLDER: nothing decided for the other pools. Every pool also takes
 # weights = { <entry> = <how often> } and only = [ <the whole list> ].
@@ -698,7 +720,7 @@ cross = { file = "misc/tombstone.png", size = [185, 104] }
 sargeIcon = "icons/sargeIcon.png"
 playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
 playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
-playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance
+playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance; the Partisans use it too
 
 # bcs
 cond30 = "misc/cond30.png"
@@ -716,9 +738,8 @@ dtMag = { file = "misc/dtMag.png", new = true }
 # para_thrust2 = { file = "units/thrust/para_thrust2.png", new = true }
 # french_thrust1 = { file = "units/thrust/french_thrust1.png", new = true }
 # french_thrust2 = { file = "units/thrust/french_thrust2.png", new = true }
-# Grunts (the game's AI riflemen) share the sergeant's frames.
-# grunt_thrust1 = { file = "units/thrust/sarge_thrust1.png", new = true }
-# grunt_thrust2 = { file = "units/thrust/sarge_thrust2.png", new = true }
+# grunt_thrust1 = { file = "units/thrust/grunt_thrust1.png", new = true }   # the AI's riflemen
+# grunt_thrust2 = { file = "units/thrust/grunt_thrust2.png", new = true }
 
 #all the ranks
 rank_0 = "misc/rank_0.png"
@@ -740,7 +761,9 @@ engy_pack = "misc/engy_pack.png"
 # The PWM's images are under ORDNANCE.
 # Raft for the Dnieper landing
 lvcpSprite = "misc/barge.png"
-lvcpSprite_open = "misc/barge.png"
+# The game's boat with its ramp down is 616 long, the ramp to the right; without draw_size the barge
+# grows to that as it lands. For a barge drawn with its ramp down (616 by 160), take the size out.
+lvcpSprite_open = { file = "misc/barge.png", offset = [0, 0], draw_size = [527, 160] }
 
 #vech offsets and scaling
 stuartBody = { offset = [-12, -4] }
@@ -749,6 +772,31 @@ panzer4Turret = {file = "vehicles/pz4/pz4turret.png", size = [300,300]}
 m5Body = { offset = [-23.5, -60], draw_size = [197, 270] }
 m5Driver = { offset = [-23.5, -60], draw_size = [197, 270] }
 m5Gunner = { offset = [-23.5, -60], draw_size = [197, 270] }
+# The ML-20 at its own size (265 by 491), in the middle of the game's howitzer (200 by 450).
+howitzerBody = { offset = [-32.5, -20.5], draw_size = [265, 491] }
+howitzerDriver = { offset = [-32.5, -20.5], draw_size = [265, 491] }
+howitzerGunner = { offset = [-32.5, -20.5], draw_size = [265, 491] }
+
+# The guns' debris, of another shape than the game's: drawn at the size of its files. Without this it
+# is stretched to the game's. (The soldiers' frames have own_size in UNIT ART.)
+m5_debris1 = { scale = 1 }
+m5_debris2 = { scale = 1 }
+m5_debris3 = { scale = 1 }
+m5_debris4 = { scale = 1 }
+m5_debris5 = { scale = 1 }
+m5_debris6 = { scale = 1 }
+m5_debris7 = { scale = 1 }
+m5_debris8 = { scale = 1 }
+howitzer_debris1 = { scale = 1 }
+howitzer_debris2 = { scale = 1 }
+howitzer_debris3 = { scale = 1 }
+howitzer_debris4 = { scale = 1 }
+howitzer_debris5 = { scale = 1 }
+howitzer_debris6 = { scale = 1 }
+howitzer_debris7 = { scale = 1 }
+# The PWM keeps its shape in the game's 23 by 30 contact grenade.
+contactFragPart = { offset = [-3.5, 0], draw_size = [30, 30] }
+loot_contactFrag = { offset = [-3.5, 0], draw_size = [30, 30] }
 
 faceBase = "misc/faceBase.png"
 faceBaseMemorial = "misc/faceBaseMemorial.png"
@@ -1266,7 +1314,7 @@ remove = true
 name = "Partisans"
 text = "A band of 5 partisans comes up on foot from the start line to join the fight, led by their own."
 reinforce = { soldiers = [{ unit = "french", count = 5 }] }
-# icon = "icons/partisans.png"    # PLACEHOLDER: 46 by 46
+icon = "icons/playerSkillIcon27.png"   # drawn for the game's French Resistance, removed above
 
 # Was Para Drop. Black Coats are Soviet marines; they still arrive by parachute.
 [abilities.para_drop]
@@ -1335,8 +1383,8 @@ map = { hurt = "alliedHurt" }                # lets us name files hurt1.wav inst
 # Our side's vehicles, renamed, reskinned and retuned (new vehicle types aren't possible).
 # Allied tags: sherman, stuart, churchill, m10, m20, m5, greyHound, jeep, deuce, weasel,
 # weaselBoxed, halfTrack, ambulance, howitzer, landMattress, bofor, m2hb, clownCar.
-# REAL: each vanilla match is from the planning doc. Art so far: the T-70 (and the Germans'
-# Panzer IV under [sprites]).
+# REAL: each vanilla match is from the planning doc. Art so far: the T-34s, T-70, ZiS-3 and ML-20
+# (and the Germans' Panzer IV under [sprites]).
 # Other keys: stats (set numbers), scale (multiply the game's), deflect (% of AT hits that glance
 # off), swap (another vehicle, or "none"). [[vehicle_variants]] adds random looks and numbers.
 # QM 2.4.0 adds: dismounts (soldiers riding in it), turrets and overlays (more guns and images
@@ -1368,12 +1416,21 @@ name = "T-34-85"
 turret = "vehicles/t34/t3485turret.png"
 icon = "vehicles/t34/icon.png"
 call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"] 
-scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smoke = 0} #slight improvements
-deflect = 15
+# What set the two apart: the 85 mm gun, a three-man turret with a loader of its own (the T-34's
+# commander aimed and fired as well), a commander's cupola, a thicker turret front (90 mm for 52), and
+# 32 tonnes for 28 to 31 on the same engine. So: slower, sees farther, reloads faster, hits harder,
+# and turns away a little more. PLACEHOLDER numbers until the team sets its own. Meant against the game's Sherman: speed 1.1, detect_range 1, turret_fov 0.95,
+# reload_time 1. A variant's scale multiplies on top of the T-34's above, so these are divided by
+# the T-34's (1.2, 0.85, 0.85, 1.1). Change the T-34's and these need the same.
+scale = {speed = 0.917, detect_range = 1.176, turret_fov = 1.118, reload_time = 0.909}
+# Its gun against vehicles: the Sherman's, and so the T-34's, does 125; the game's 3-inch guns, about
+# the 85 mm's match, do 175.
+stats = { at_dam = 175 }
+deflect = 20
 deflect_behind = 5 
 weight = 6 # 60% of Sherman-slot spawns.
-# TODO - we need new ordnance here!
 
+# The flamethrower in its hull is in hooks.lua, which knows the tank by this id: change both.
 [[vehicle_variants]]
 of = "sherman"
 id = "ot34"
@@ -1457,6 +1514,7 @@ name = "37mm 61-K"
 
 
 # ============================== CODE ==============================
-# Lua for what the keys above can't do yet: Standardisation, the bayonet thrust, the window icon.
+# Lua for what the keys above can't do yet: Standardisation, the bayonet thrust, the OT-34's
+# flamethrower, the window icon.
 [hooks]
 lua = "hooks.lua"
