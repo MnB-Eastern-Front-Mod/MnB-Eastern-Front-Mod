@@ -798,6 +798,7 @@ shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
 allied_bazooka = { offset = [-8, -53], draw_size = [67, 200] }
 allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
+loot_medal = "misc/hero_medal.png"
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
 # REAL: names, start weapons and unlocks (tiers 1 to 3) from the planning doc. Where the doc
