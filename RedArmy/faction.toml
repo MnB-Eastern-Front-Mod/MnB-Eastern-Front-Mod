@@ -1120,7 +1120,7 @@ call_signs = ["Za Stalina", "Za Rodinu", "Smert Fashistam","Mstitel","Za Staling
 scale = {speed = 1.2, detect_range = 0.85, turret_fov = 0.85, reload_time = 1.1, smoke = 0}
 deflect = 15
 deflect_behind = 5 
-weight = 1
+weight = 3 # 30% of Sherman-slot spawns; T-34 : T-34-85 : OT-34 = 3 : 6 : 1.
 
 [[vehicle_variants]]
 of = "sherman"
@@ -1132,8 +1132,18 @@ call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"]
 scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smoke = 0}
 deflect = 15
 deflect_behind = 5 
-weight = 2 #for testing 
+weight = 6 # 60% of Sherman-slot spawns.
 # TODO - we need new ordnance here!
+
+[[vehicle_variants]]
+of = "sherman"
+id = "red_army_ot34"
+name = "OT-34"
+weight = 1 # 10% of Sherman-slot spawns.
+body = "vehicles/t34/t34hull.png"
+turret = "vehicles/t34/t34turret350.png"
+icon = "vehicles/t34/icon.png"
+call_signs = ["Ognemet", "Plamya", "Za Rodinu"]
 
 [[vehicles]]
 reskin = "stuart"

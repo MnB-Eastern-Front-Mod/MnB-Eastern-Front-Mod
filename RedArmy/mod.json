@@ -48,6 +48,7 @@
     "abilities",
     "item_pools",
     "vehicles",
+    "vehicle_variants",
     "short_patches",
     "map_types",
     "campaign_maps",
