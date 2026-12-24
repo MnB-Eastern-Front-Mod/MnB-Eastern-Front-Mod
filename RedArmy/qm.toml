@@ -4,6 +4,27 @@
 [manifest]
 version = "1.0.0"
 
+# FAB-5000: separate Lua module, installed by the faction's on_enable hook.
+[[patches]]
+[patches.module]
+id = "eastern_front:fab5000_module"
+source = "fab5000.lua"
+name = "includes/ef_fab5000"
+before = "main.lua"
+
+# Only skip the pillbox's 95% save during this bomb's destruction pass.
+# The game retains its distance check, wreck, debris and cover-removal logic.
+[[pattern]]
+id = "eastern_front:fab5000_pillbox"
+name = "FAB-5000: bypass pillbox explosion save"
+group = "Pe-8 FAB-5000"
+target = "includes/particlesSystem.lua"
+pattern = 'if(place.name ~= "pillBox" or randNbr(100) > 95) then'
+position = "at"
+match_indent = true
+times = 1
+payload = 'if(place.name ~= "pillBox" or (efFab5000 and efFab5000.active()) or randNbr(100) > 95) then'
+
 [publish]
 repository = "MnB-Eastern-Front-Mod/MnB-Eastern-Front-Mod"
 asset = "RedArmy.zip"

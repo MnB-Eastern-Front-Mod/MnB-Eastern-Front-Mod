@@ -215,6 +215,7 @@ end
 
 -- Runs once per side the faction holds; the wrap is done only once.
 function H.on_enable(faction)
+  require("includes/ef_fab5000").install()
   if not H.wrapped then
     H.wrapped = true
     wrap_non_standard()
