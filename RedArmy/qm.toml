@@ -155,18 +155,154 @@ position = "at"
 payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
 times = 7
 
+# debug helper -- medals give 30 xp
+[[pattern]]
+id = "eastern_front:heroofthesovietunion"
+name = "medal 10x"
+target = "includes/urb_engine.lua"
+pattern = "giveXp(dude, 3)"
+position = "at"
+payload = 'giveXp(dude, 30)'
+
+# ================ OFFICER PROMO TEXT ================
+# officer promo text
+[[pattern]]
+id = "eastern_front:officer_rank_promo_text"
+name = "Use faction ranks in officer promotion text"
+group = "Promotions"
+target = "includes/urb_engine.lua"
+pattern = '''          buttons[#buttons+1] = Button.new(player.screenx+(peeps*60), 410+player.screeny, 45, 45,"promoSelect","active", true, _G[rankTextSelector()])'''
+position = "at"
+match_indent = true
+times = 1
+payload = '''          local dude = player.deployedTroops[convertedId(specID)]
+          local promoText = _G[rankTextSelector()]
+          if dude.spec == "officer" then
+            local nextRank = (dude.rank or -1) + 1
+            local rankName = soldierRankTell({faction=dude.faction, spec=dude.spec, rank=nextRank})
+            local gains = rawget(_G, "__qm_promotion_skill")
+            local skillGain = (type(gains) == "table" and gains[nextRank]) or ({5,10,15})[nextRank] or 5
+            if rankName then
+              promoText = "Promote to "..rankName..": +"..tostring(skillGain).." combat skill"
+            end
+          end
+          buttons[#buttons+1] = Button.new(player.screenx+(peeps*60), 410+player.screeny, 45, 45,"promoSelect","active", true, promoText)'''
+
+[[pattern]]
+id = "eastern_front:officer_rank_text_selector"
+name = "Select officer promotion text"
+group = "Promotions"
+target = "includes/urb_engine.lua"
+pattern = '''    return "rankText_"..player.deployedTroops[convertedId(specID)].rank+1'''
+position = "at"
+match_indent = true
+times = 1
+payload = '''    local dude = player.deployedTroops[convertedId(specID)]
+    local officerText = "officerRankText_"..(dude.rank+1)
+    if dude.spec == "officer" and _G[officerText] then return officerText end
+    return "rankText_"..dude.rank+1'''
+
+
+# ====================== UNIVERSAL QUICK FIXES ======================
+# miscellaneous collection of fixes here. 
+# pretty sure that these can just be put in snafu or other... 
+# *should* be faction-agnostic - not sure
+
+# BROKEN - workshop fix
+[[pattern]]
+id = "eastern_front:workshop_rebox"
+name = "Fix the cover area on the workshop"
+group = "Structures"
+target = "includes/mapBuild.lua"
+pattern = '''
+player.groundType[#player.groundType].name = "concrete"
+player.groundType[#player.groundType].incline = 0
+--center of the square
+player.groundType[#player.groundType].x = player.buildings[#player.buildings].x -130
+player.groundType[#player.groundType].y = player.buildings[#player.buildings].y - 90
+player.groundType[#player.groundType].radius = 0
+player.groundType[#player.groundType].width = 260
+player.groundType[#player.groundType].length =180
+'''
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+player.groundType[#player.groundType].name = "concrete"
+player.groundType[#player.groundType].incline = 0
+--center of the square
+player.groundType[#player.groundType].x = player.buildings[#player.buildings].x - 130
+player.groundType[#player.groundType].y = player.buildings[#player.buildings].y - 110
+player.groundType[#player.groundType].radius = 0
+player.groundType[#player.groundType].width = 260
+player.groundType[#player.groundType].length = 220
+'''
+
+# discord link - works!
+[[pattern]]
+id = "eastern_front:discordpatch"
+name = "discord patch"
+target = "includes/urb_engine.lua"
+pattern = 'love.system.openURL("https://discord.gg/yJVqyjWnck")'
+position = "at"
+payload = '''love.system.openURL("https://discord.gg/ZZ7DdgA2xN")'''
+match_indent = true
+
+# text should be visible on hover - works!
+[[pattern]]
+id = "eastern_front:upgrade_hover_priority"
+name = "Prioritize text popups over building hover"
+group = "UI"
+target = "includes/urb_engine.lua"
+pattern = '''    -- mouse over code 
+    activeButton = 0
+    for i=1, #buttons, 1 do
+      if(buttons[i] ~= nil) then 
+        if(buttons[i].status == "active" and buttons[i].mouseOver == true) then
+          local x = love.mouse.getX() +player.screenx
+          local y = love.mouse.getY() +player.screeny
+          if x > buttons[i].X and x < buttons[i].X + buttons[i].width and y > buttons[i].Y and y < buttons[i].Y + buttons[i].height then'''
+position = "at"
+match_indent = true
+times = 1
+payload = '''    -- mouse over code 
+    local mouseX, mouseY = love.mouse.getX() + player.screenx, love.mouse.getY() + player.screeny
+    local textPopupUnderMouse = false
+    for _, button in ipairs(buttons) do
+      if button and button.label ~= "buildingz" and button.status == "active" and button.mouseOver == true
+          and (button.mouseOverText or "") ~= "" and mouseX > button.X and mouseX < button.X + button.width
+          and mouseY > button.Y and mouseY < button.Y + button.height then
+        textPopupUnderMouse = true
+        break
+      end
+    end
+    activeButton = 0
+    for i=1, #buttons, 1 do
+      if(buttons[i] ~= nil) then 
+        if(buttons[i].status == "active" and buttons[i].mouseOver == true) then
+          local x = love.mouse.getX() +player.screenx
+          local y = love.mouse.getY() +player.screeny
+          if (buttons[i].label ~= "buildingz" or not textPopupUnderMouse)
+              and x > buttons[i].X and x < buttons[i].X + buttons[i].width and y > buttons[i].Y and y < buttons[i].Y + buttons[i].height then'''
+# =========== END UNIVERSAL QUICK FIXES ===========
 
 
 
+# =========== CLASSIC MODE ===========
+
+
+# very introductory stalingrad classic map version!!!!
+# todo - how can we link in the mazocore day-night????
 [map_types.steelworks]
-length = 5000
+length = 5000 # really short idk abt this
 background = "bgSnow" #wintery field
 
 
 
 buildings = [
-  #red october steelworks
-  #need way to prevent ruin from despawning?
+  # red october steelworks
+  # need way to prevent ruins from despawning?
+  # does the fortify work?
   { object = "workshop", count = 1, layout = "rows", rows = [150], from = 300, to = 560, gap = 0, vacant = 0 },
   { object = "workshop", count = 1, layout = "rows", rows = [150], from = 570, to = 830, gap = 0, vacant = 0 },
   { object = "workshop", count = 1, layout = "rows", rows = [150], from = 840, to = 1100, gap = 0, vacant = 0 },
@@ -181,10 +317,7 @@ buildings = [
   {object = "smallHouse", count = 6, layout = "blocks", street = "dirt", street_width = 300,  rows = [130, 590], from = 2500, to = 4000}
 
   # maybe get tiled road for this. Not sure
-
   #spawnline: the rail line running vertical near 4500
-
-  
 ]
 trees = 0
 
