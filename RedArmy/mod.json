@@ -41,6 +41,7 @@
     "ordnance_speed",
     "ordnance_effects",
     "ordnance_walls",
+    "ordnance_scatter",
     "weapon_prone",
     "weapon_melee",
     "vehicle_damage",

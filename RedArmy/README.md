@@ -9,8 +9,9 @@ The structure is complete; much of the content is still placeholder.
 |---|---|
 | `mod.json` | The mod's id, name, version and the QuarterMaster features it uses. |
 | `faction.toml` | The army: names, text, campaign maps, ranks, weapons, classes, grenades, fire missions, skills, buffs, battle conditions, commander abilities, perks, vehicles. Most work happens here. |
-| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix), loading the notification, the enemy's extra units in some sectors and Classic's map, the Red October steelworks. |
+| `qm.toml` | Changes to the game's code (the rank icon's position, the melee skill fix, the FAB-5000 against pillboxes), loading the notification, the enemy's extra units in some sectors and Classic's map, the Red October steelworks. |
 | `letter.lua` | The notification of death shown in place of the letter home: its words, dates and places, and who gets it. |
+| `hooks.lua`, `fab5000.lua` | What the FAB-5000 does beyond its numbers: no cover, armour or pillbox stops it. `hooks.lua` only starts it. |
 | `structures.toml` | The walls and cover of the steelworks' workshops. |
 | `names/` | Soldier name lists, one name per line. |
 | `units/<unit>/` | Soldier art, one image per animation frame (`idle.png`, `aim.png` ...). |

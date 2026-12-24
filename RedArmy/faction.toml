@@ -1044,8 +1044,9 @@ sides = "both"                    # Germans, and our soldiers who loot one
 # ================ EXPLOSIONS - VEHICLES ================
 # just some scaffolding. is this how it works
 # Yes: an id, then based_on (the game explosion to start from; the frag's if left out) and the numbers
-# to change, as in [[explosions]] f1 above. An [[ordnance]] uses it by its id. What a tank's own gun
-# fires can't take one: its hits are the vehicle's stats, as at_dam in the T-34-85's below.
+# to change, as in [[explosions]] f1 above. An [[ordnance]] uses it by its id, and a tank's gun fires
+# that ordnance with fires, as the T-34-85's br365 does. A gun without fires is the game's: its hits
+# are the vehicle's stats (at_dam).
 
 [[explosions]] # placeholder; SU-76, ZiS-3
 id = "76_he"
@@ -1076,6 +1077,9 @@ sprite = "misc/shell.png"
 explosion = "br365_impact"
 speed = 1200                   
 range = 1200
+# Was no scatter: every shot landed exactly where it was aimed (8 hits in 8). Now about 7 in 8 on a
+# tank that stands still: all of them up to 600 away, about 7 in 8 at 800 and 5 in 8 at 1000.
+scatter = 0.07
 
 [[explosions]] # IS-2
 id = "122_he"
@@ -1375,6 +1379,7 @@ loot = [{ item = "loot_actionableIntel", count = 1, at = "enemy" }]
 # REAL: renames from the planning doc.
 [abilities.spirit_of_the_29th]
 name = "Guards Spirit"
+text = "Imbue a soldier with the fighting spirit of the Guards, restoring him to maximum health and morale instantly. -1 min to the timer per rarity tier."
 icon = "icons/guardsSpirit.png"
 
 [abilities.strategic_bombing]
@@ -1441,8 +1446,8 @@ ordnance = "ptab_strike"
 per_rarity = { shots = 2 }
 # icon = "icons/il2.png"          # PLACEHOLDER: 46 by 46. Without one the card shows a blank icon.
 
-# Not done: Narkom's 100g (needs code; a buff's morale_per_second can restore morale, and the doc has four versions
-# of it); La-5FN Air Superiority, B-24 raid, Yak-9K gun run, 120mm mortar (undecided).
+# Not done: Narkom's 100g (a buff's morale_per_second can restore morale; the doc has four versions
+# of it); La-5FN Air Superiority, B-24 raid, Yak-9K gun run (undecided).
 
 
 # ============================== PERKS ==============================
@@ -1520,7 +1525,8 @@ weight = 3 # 30%
 of = "sherman"
 id = "T_34_85"
 name = "T-34-85"
-fires = "br365"
+fires = "br365"                   # under EXPLOSIONS - VEHICLES
+muzzle = [-2, 140]                # the tip of the barrel
 body = "vehicles/t34/t3485hull.png"
 turret = "vehicles/t34/t3485turret.png"
 icon = "vehicles/t34/icon.png"
@@ -1532,8 +1538,8 @@ call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"]
 # reload_time 1. A variant's scale multiplies on top of the T-34's above, so these are divided by
 # the T-34's (1.2, 0.85, 0.85, 1.1). Change the T-34's and these need the same.
 scale = {speed = 0.917, detect_range = 1.176, turret_fov = 1.118, reload_time = 0.909}
-# Its gun against vehicles: the Sherman's, and so the T-34's, does 125; the game's 3-inch guns, about
-# the 85 mm's match, do 175.
+# Against vehicles the Sherman's gun, and so the T-34's, does 125; the game's 3-inch guns, about the
+# 85 mm's match, do 175. Its shell has the same (br365_impact); this is what the game's code sees.
 stats = { at_dam = 175 }
 deflect = 20
 deflect_behind = 5 
@@ -1628,3 +1634,8 @@ name = "37mm 61-K"
 # reskin = "landMattress"
 # name = "BM-13 Katyusha"
 
+
+# ============================== CODE ==============================
+# Lua for what the keys above can't do yet (for now, the FAB-5000).
+[hooks]
+lua = "hooks.lua"

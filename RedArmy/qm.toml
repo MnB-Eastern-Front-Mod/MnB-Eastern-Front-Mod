@@ -4,8 +4,6 @@
 [manifest]
 version = "0.1.0"                 # the same as mod.json's
 
-# The site's mod list. Without summary, the list shows the first line of mod.json's description.
-
 # FAB-5000: separate Lua module, installed by the faction's on_enable hook.
 [[patches]]
 [patches.module]
@@ -27,18 +25,7 @@ match_indent = true
 times = 1
 payload = 'if(place.name ~= "pillBox" or (efFab5000 and efFab5000.active()) or randNbr(100) > 95) then'
 
-# Skip blastSave and the same-building cover gate for FAB-5000.
-# Damage, range, line of sight and damage resistance still use the game's code.
-[[pattern]]
-id = "eastern_front:fab5000_cover"
-name = "FAB-5000: bypass infantry cover saves"
-group = "Pe-8 FAB-5000"
-target = "includes/urb_engine.lua"
-pattern = 'if((sameBuilding(dude, explo) ==  false and blastSave(dude, explo) == false) or'
-position = "at"
-match_indent = true
-times = 1
-payload = 'if((efFab5000 and efFab5000.active()) or (sameBuilding(dude, explo) == false and blastSave(dude, explo) == false) or'
+# The site's mod list. Without summary, the list shows the first line of mod.json's description.
 [publish]
 repository = "MnB-Eastern-Front-Mod/MnB-Eastern-Front-Mod"
 asset = "RedArmy.zip"
