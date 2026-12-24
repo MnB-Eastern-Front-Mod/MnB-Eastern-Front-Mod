@@ -922,7 +922,32 @@ id = "122_ap"
 
 
 
+[[explosions]]
+id = "fab5000"
+based_on = "bomb"
+size = 12                        # Visual explosion size
+at_radius = 350
+at_damage = 5000
+blast_radius = 300
+blast_damage = 400
+demo_radius = 350
+frag_radius = 500
+frag_damage = 150
+morale_hit = 80
+stun_range = 550
+stun_time = 15
+crater = 45
+
 # Called in by battle conditions and commander abilities, never thrown.
+[[ordnance]]
+id = "pe8_fab5000"
+kind = "airstrike"
+explosion = "fab5000"
+shots = 1
+spread = 120
+delay = 15
+# Uses the game's allied plane until Pe-8 artwork is available.
+
 [[ordnance]]
 id = "corps_artillery"
 kind = "artillery"                # the game's barrage: 5 shells, 250 apart
@@ -1062,6 +1087,15 @@ vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "n
 # Ability names: QuarterMaster modding wiki, "Commander abilities".
 
 # REAL: renames from the planning doc.
+[abilities.strategic_bombing]
+name = "Pe-8 Bombing"
+text = "Call in a Pe-8 heavy bomber to drop one FAB-5000 near the selected point. Devastating blast and demolition effect. Keep your squad clear. Cooldown: 30 minutes, reduced by 2 minutes per rarity tier."
+ordnance = "pe8_fab5000"
+cooldown = 1800
+per_rarity = { cooldown = -120 }
+announce = "Pe-8 inbound. Clear the target area!"
+# Replaces the B-17 effect; keeps its existing commander ability icon.
+
 [abilities.mortars]
 name = "82mm Mortars"
 text = "Call in heavy mortar support. Relatively fast delivery and hard punching. 82mm mortars will deliver 8 rounds + 2 per rarity tiers."
@@ -1098,7 +1132,7 @@ ordnance = "ptab_strike"
 per_rarity = { shots = 2 }
 # icon = "icons/il2.png"          # PLACEHOLDER: 46 by 46. Without one the card shows a blank icon.
 
-# Not done: Narkom's 100g (needs code); La-5FN Air Superiority, B-24 or Pe-8 raid, Yak-9K gun
+# Not done: Narkom's 100g (needs code); La-5FN Air Superiority, B-24 raid, Yak-9K gun
 # run, 120mm mortar (undecided).
 
 
