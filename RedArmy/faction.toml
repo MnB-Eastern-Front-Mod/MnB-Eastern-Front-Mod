@@ -1089,12 +1089,13 @@ vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "n
 # REAL: renames from the planning doc.
 [abilities.strategic_bombing]
 name = "Pe-8 Bombing"
+icon = "icons/playerSkillIcon3.png"
 text = "Call in a Pe-8 heavy bomber to drop one FAB-5000 near the selected point. Devastating blast and demolition effect. Keep your squad clear. Cooldown: 30 minutes, reduced by 2 minutes per rarity tier."
 ordnance = "pe8_fab5000"
 cooldown = 1800
 per_rarity = { cooldown = -120 }
 announce = "Pe-8 inbound. Clear the target area!"
-# Replaces the B-17 effect; keeps its existing commander ability icon.
+# Replaces the B-17 effect and commander ability icon.
 
 [abilities.mortars]
 name = "82mm Mortars"
