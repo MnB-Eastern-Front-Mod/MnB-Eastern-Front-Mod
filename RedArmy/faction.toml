@@ -910,8 +910,29 @@ id = "76_he"
 [[explosions]] # placeholder; T-34-76 main gun rounds.
 id = "76_ap"
 
-[[explosions]] # T-34-85
-id = "85_ap"
+[[explosions]] # 85mm APHE BR-365 for T-34-85
+id = "br365_impact"
+based_on = "bomb"                
+size = 5
+at_radius = 50
+at_damage = 175
+blast_radius = 50
+blast_damage = 20
+demo_radius = 50
+frag_radius = 50
+frag_damage = 50
+morale_hit = 20
+stun_range = 100
+stun_time = 8
+crater = 15
+
+[[ordnance]]
+id = "br365"
+kind = "rifle"                  
+sprite = "misc/shell.png"         
+explosion = "br365_impact"
+speed = 1200                   
+range = 1200
 
 [[explosions]] # IS-2
 id = "122_he"
@@ -1206,6 +1227,7 @@ weight = 3 # 30%
 of = "sherman"
 id = "T_34_85"
 name = "T-34-85"
+fires = "br365"
 body = "vehicles/t34/t3485hull.png"
 turret = "vehicles/t34/t3485turret.png"
 icon = "vehicles/t34/icon.png"
@@ -1214,7 +1236,6 @@ scale = {speed = 1.1, detect_range = 1, turret_fov = 0.95, reload_time = 1, smok
 deflect = 15
 deflect_behind = 5 
 weight = 6 # 60% 
-# TODO - we need new ordnance here!
 
 [[vehicle_variants]]
 of = "sherman"

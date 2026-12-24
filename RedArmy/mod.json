@@ -50,6 +50,7 @@
     "item_pools",
     "vehicles",
     "vehicle_variants",
+    "vehicle_shots",
     "short_patches",
     "map_types",
     "campaign_maps",
