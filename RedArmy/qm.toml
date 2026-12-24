@@ -195,6 +195,25 @@ payload = '''    -- mouse over code
 # =========== END UNIVERSAL QUICK FIXES ===========
 
 
+# ============================== LETTER HOME ==============================
+# The family gets the army's notification of death, not an American officer's letter. letter.lua draws
+# the form; QuarterMaster shows it wherever a letter home is read, in the game's menus or a UI mod's.
+[[module]]
+id = "eastern_front:letter"
+name = "includes/eastern_front_letter"
+group = "Letter home"
+source = "letter.lua"
+before = "main.lua"
+
+[[copy]]
+id = "eastern_front:letter_start"
+name = "The notification in place of the letter"
+group = "Letter home"
+target = "main.lua"
+position = "append"
+payload = "\nrequire('includes/eastern_front_letter').dir = [[{{qm_hack:patch_dir}}]]\n"
+
+
 # ============================== ENEMY WAVES ==============================
 # Enemy units added to some Campaign sectors, on top of the game's own. Here and not in
 # faction.toml, as an Allied faction can't hold [[waves]].

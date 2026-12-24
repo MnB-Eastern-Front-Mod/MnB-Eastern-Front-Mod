@@ -15,7 +15,7 @@
   ],
   "load_priority": 50,
   "game_version": ">=1.0",
-  "min_qm": "3.1.0",
+  "min_qm": "3.2.0",
   "update_keys": [],
   "relationships": {
     "requires": {},
@@ -74,6 +74,7 @@
     "vehicle_guns",
     "weapon_poses",
     "standard_issue",
-    "fire"
+    "fire",
+    "ui"
   ]
 }

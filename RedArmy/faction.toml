@@ -723,6 +723,11 @@ rangerTraining = "icons/SharpshooterTraining.png"
 # Cemetery marker, fitted to the vanilla cross's dimensions.
 cross = { file = "misc/tombstone.png", size = [185, 104] }
 
+# The notification of death, in place of the letter home: its paper and its seal. PLACEHOLDER art.
+# The words are written by letter.lua, which also has the dates and places.
+noticeSheet = { file = "misc/notice_sheet.png", new = true }
+noticeSeal = { file = "misc/notice_seal.png", new = true }
+
 sargeIcon = "icons/sargeIcon.png"
 playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
 playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
@@ -963,8 +968,7 @@ explosion = "molotov"
 range = 1000
 speed = 500
 cooldown = 10 #make into 210
-skill = {class = "engy", slot = 2}
-impact = true
+skill = {class = "engy", slot = 2}     # a launcher's round always goes off where it hits, so no impact = true
 
 [[ordnance]]
 id = "limonka"
@@ -1039,6 +1043,9 @@ sides = "both"                    # Germans, and our soldiers who loot one
 
 # ================ EXPLOSIONS - VEHICLES ================
 # just some scaffolding. is this how it works
+# Yes: an id, then based_on (the game explosion to start from; the frag's if left out) and the numbers
+# to change, as in [[explosions]] f1 above. An [[ordnance]] uses it by its id. What a tank's own gun
+# fires can't take one: its hits are the vehicle's stats, as at_dam in the T-34-85's below.
 
 [[explosions]] # placeholder; SU-76, ZiS-3
 id = "76_he"
