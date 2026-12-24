@@ -1087,6 +1087,10 @@ vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "n
 # Ability names: QuarterMaster modding wiki, "Commander abilities".
 
 # REAL: renames from the planning doc.
+[abilities.spirit_of_the_29th]
+name = "Guards Spirit"
+icon = "icons/guardsSpirit.png"
+
 [abilities.strategic_bombing]
 name = "Pe-8 Bombing"
 icon = "icons/playerSkillIcon3.png"
