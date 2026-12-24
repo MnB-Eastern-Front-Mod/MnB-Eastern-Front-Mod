@@ -1167,6 +1167,7 @@ weight = 3 # 30%
 of = "sherman"
 id = "T_34_85"
 name = "T-34-85"
+body = "vehicles/t34/t3485hull.png"
 turret = "vehicles/t34/t3485turret.png"
 icon = "vehicles/t34/icon.png"
 call_signs = ["Lidice", "Dmitry Donskoy", "Suvorov", "Pobeda"] 
