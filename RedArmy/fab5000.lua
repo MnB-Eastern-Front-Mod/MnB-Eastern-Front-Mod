@@ -25,6 +25,7 @@ function M.install()
   if installed then return end
   assert(type(rawget(_G, "createExplosion")) == "function", "FAB-5000: createExplosion missing")
   assert(type(rawget(_G, "__qm_veh_struck")) == "function", "FAB-5000: QM vehicle hook missing")
+  assert(type(rawget(_G, "confuseTroops")) == "function", "FAB-5000: confuseTroops missing")
   local wrap = assert(rawget(_G, "__qm_wrap"), "FAB-5000: QM wrapper API missing")
 
   -- Track each explosion separately. Secondary vehicle/ammunition explosions do
@@ -49,7 +50,23 @@ function M.install()
     end
   end)
 
-  _G.efFab5000 = M -- read by the pillbox destruction patch
+  -- Ignore cover, perk 14 and experience stun saves for this blast only.
+  -- Keep the game's range, health threshold and supplied stun duration.
+  wrap("confuseTroops", function(original)
+    return function(explo, range, hit, ...)
+      if not active then return original(explo, range, hit, ...) end
+      for _, dude in ipairs(player.deployedTroops) do
+        if dude.health >= 10 and distanceCheck2(explo, dude) < range then
+          dude.confused = math.max(0, dude.confused) + hit
+          if (dude.faction == "allied" or dude.flagged > 0) and dude.dead == 0 then
+            floatyText(dude, "*stunned*")
+          end
+        end
+      end
+    end
+  end)
+
+  _G.efFab5000 = M -- read by the pillbox and infantry cover patches
   installed = true
 end
 
