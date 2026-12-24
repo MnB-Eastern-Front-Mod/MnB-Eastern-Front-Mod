@@ -1126,8 +1126,8 @@ text = "A team (4 + rarity) of naval infantry will be airdropped on a random loc
 
 # Was Big Red One. The doc's more random morale and grenades need code.
 [abilities.big_red_one]
-name = "Shtrafniki"
-text = "Call up a truck from a penal company to drop 1 (+1 per rarity) to 10 soldiers in your AO. Bit of a gamble, but it can result in a substantial number of friendly troops if luck is on your side."
+name = "117th"
+text = "Call up a truck from the main body of the regiment to drop 1 (+1 per rarity) to 10 soldiers in your AO. Bit of a gamble, but it can result in a substantial number of friendly troops if luck is on your side."
 
 # New. REAL idea, PLACEHOLDER numbers; the bomblets are ptab_strike under ORDNANCE.
 [abilities.il2_cluster]
