@@ -15,7 +15,7 @@
   ],
   "load_priority": 50,
   "game_version": ">=1.0",
-  "min_qm": "3.2.0",
+  "min_qm": "3.3.0",
   "update_keys": [],
   "relationships": {
     "requires": {},
@@ -70,6 +70,7 @@
     "structures",
     "faction_unit_tags",
     "unit_own_size",
+    "class_own_size",
     "unit_art",
     "map_groups",
     "vehicle_turrets",

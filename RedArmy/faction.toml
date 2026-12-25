@@ -865,6 +865,7 @@ skills = [
 [classes.officer]            # vanilla Officer
 name = "Officer"
 folder = "units/officer"
+own_size = true              # as on the units above
 start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
 # REAL idea: the doc's passive Inspiration, morale for the soldiers near him (BUFFS).
