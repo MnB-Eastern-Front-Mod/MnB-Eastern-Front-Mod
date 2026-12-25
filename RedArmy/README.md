@@ -43,7 +43,7 @@ burial, home towns and order number.
 
 ## Checking your work
 
-The mod needs Mud and Blood 1.0 and QuarterMaster 3.3.0 or newer. Run this after every change (`qm.exe` comes with
+The mod needs Mud and Blood 1.0 and QuarterMaster 4.0.0 or newer. Run this after every change (`qm.exe` comes with
 QuarterMaster):
 
 ```

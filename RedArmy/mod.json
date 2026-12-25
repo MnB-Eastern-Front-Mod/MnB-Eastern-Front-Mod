@@ -15,7 +15,7 @@
   ],
   "load_priority": 50,
   "game_version": ">=1.0",
-  "min_qm": "3.3.0",
+  "min_qm": "4.0.0",
   "update_keys": [],
   "relationships": {
     "requires": {},
@@ -78,6 +78,7 @@
     "weapon_poses",
     "standard_issue",
     "fire",
-    "ui"
+    "ui",
+    "game_explosions"
   ]
 }
