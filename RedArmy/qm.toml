@@ -1,8 +1,8 @@
-# qm.toml: changes to game code, for what faction.toml and hooks.lua can't do.
+# qm.toml: changes to game code, for what faction.toml can't do.
 # Guide: QuarterMaster modding wiki, Part 4.
 
 [manifest]
-version = "1.0.0"
+version = "0.1.0"                 # the same as mod.json's
 
 # FAB-5000: separate Lua module, installed by the faction's on_enable hook.
 [[patches]]
@@ -25,37 +25,24 @@ match_indent = true
 times = 1
 payload = 'if(place.name ~= "pillBox" or (efFab5000 and efFab5000.active()) or randNbr(100) > 95) then'
 
-# Skip blastSave and the same-building cover gate for FAB-5000.
-# Damage, range, line of sight and damage resistance still use the game's code.
-[[pattern]]
-id = "eastern_front:fab5000_cover"
-name = "FAB-5000: bypass infantry cover saves"
-group = "Pe-8 FAB-5000"
-target = "includes/urb_engine.lua"
-pattern = 'if((sameBuilding(dude, explo) ==  false and blastSave(dude, explo) == false) or'
-position = "at"
-match_indent = true
-times = 1
-payload = 'if((efFab5000 and efFab5000.active()) or (sameBuilding(dude, explo) == false and blastSave(dude, explo) == false) or'
-
+# The site's mod list. Without summary, the list shows the first line of mod.json's description.
 [publish]
 repository = "MnB-Eastern-Front-Mod/MnB-Eastern-Front-Mod"
 asset = "RedArmy.zip"
-summary = "One line shown in the mod list."
 
 
 # ============================== RANK ICON ==============================
 # Draws the rank icon a bit larger, without the game's vertical offset.
-[[pattern]]
+# Only the numbers change, so another mod's patch on which icon is shown still finds its place.
+[[regex]]
 id = "eastern_front:rankicon"
 name = "Rank icon: no vertical offset"
 group = "Promotions"
 target = "includes/urb_engine.lua"
-pattern = 'love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+player.screenx, 432+player.screeny, 0, 1, 1, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getWidth( )/2)-22.5, (_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)]:getHeight( )/2)+6)'
+pattern = 'love\.graphics\.draw\((_G\["rank_"[^\n]*?\]), \(peeps\*60\)\+player\.screenx, 432\+player\.screeny, 0, 1, 1, \((_G\["rank_"[^\n]*?:getWidth\( \)/2\))-22\.5, (\(_G\["rank_"[^\n]*?:getHeight\( \)/2\))\+6\)'
 position = "at"
-match_indent = true
 times = 1
-payload = '''love.graphics.draw(_G["rank_"..(player.deployedTroops[convertedId(id)].rank+1)], (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, 9, 11)'''
+payload = 'love.graphics.draw(${1}, (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, (${2}, ${3})'
 
 
 # ============================== MELEE SKILL FIX ==============================
@@ -96,98 +83,6 @@ if(attacker.spec == "commando") then
 end
 '''
 
-
-# ============================== BAYONET THRUST ==============================
-# Hand-to-hand with a bayonet weapon is a straight stab instead of the rifle-butt swing.
-# The weapon list and the movement are in hooks.lua (efThrust); these three patches only
-# ask it while a soldier is drawn. Without hooks.lua they change nothing.
-
-# Where the weapon sits during the attack frames.
-[[pattern]]
-id = "eastern_front:thrust_pose"
-name = "Bayonet thrust: weapon position"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-pattern = 'if(soldier.faction == "axis" and soldier.flagged < 2.5) then'
-position = "before"
-match_indent = true
-times = 1
-payload = '''
-if(efThrust) then
-  angleAdjust, xScaleAdjust, yScaleAdjust, xAdjust, yAdjust = efThrust.pose(soldier, angleAdjust, xScaleAdjust, yScaleAdjust, xAdjust, yAdjust)
-end
-'''
-
-[[pattern]]
-id = "eastern_front:strelok2"
-name = "strelok2"
-target = "includes/urb_engine.lua"
-pattern = '''
- -- print("rifle grenade armed")
-          mousePrompt = 3
-          mousePrompter = specID
-          mousePromptLock = 1
-          player.deployedTroops[convertedId(mousePrompter)].state = "aim"
-          player.deployedTroops[convertedId(mousePrompter)].aim = 1
-          local clone_sfx4 
-          clone_sfx4 = rifleGrenadeEquip:clone()
-          clone_sfx4:setVolume(stepScale(player.deployedTroops[convertedId(mousePrompter)]))
-          clone_sfx4:setPitch( ((80 + randNbr(40))/100)) 
-          clone_sfx4:play()
-'''
-position = "at"
-times = 1
-match_indent = true
-payload = '''
-          buffer(player.deployedTroops[convertedId(specID)], "AP rounds")
-          -- play a lil buff sound
-          local buff_sfx2
-          --load the proper sound for the gun
-          buff_sfx2 = buffSound:clone()
-          buff_sfx2:play() 
-          player.deployedTroops[convertedId(specID)].skill2Timer = 180
-          --
-          local clone_sfx4 
-          clone_sfx4 = _G["apTalk"..randNbr(6)]:clone()
-          clone_sfx4:setVolume(stepScale(player.deployedTroops[convertedId(specID)])/3)
-          clone_sfx4:setPitch( ((90 + randNbr(10))/100)) 
-          clone_sfx4:play()      
-'''
-
-[[pattern]]
-id = "eastern_front:gunner_3_rename"
-name = "gunner 3 rename"
-target = "includes/localisation.lua"
-pattern = '''
-gunner_skillText_3 = "Incendiary rounds, +20% damage, 10% to incinerate per hit, 10% to set fires on ground hits. Duration 60 sec"
-'''
-position = "after"
-match_indent = true
-payload = '''
-gunner_skillText_3 = "Tracer rounds, +20% damage, 10% to incinerate per hit, 10% to set fires on ground hits. Duration 60 sec"
-'''
-
-# Which weapon image is drawn in hand-to-hand.
-[[regex]]
-id = "eastern_front:thrust_gun"
-name = "Bayonet thrust: weapon image"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-pattern = '_G\["side_"\.\.soldier\.weapon\.tag\]'
-position = "at"
-payload = '(efThrust and efThrust.gun(soldier) or _G["side_"..soldier.weapon.tag])'
-times = 3
-
-# Which soldier image is drawn (the thrust frames, when the mod has them).
-[[regex]]
-id = "eastern_front:thrust_frame"
-name = "Bayonet thrust: soldier image"
-group = "Bayonet thrust"
-target = "includes/drawFiles.lua"
-pattern = '_G\[soldier\.tag\.\."_"\.\.soldier\.state\]'
-position = "at"
-payload = '(efThrust and efThrust.frame(soldier) or _G[soldier.tag.."_"..soldier.state])'
-times = 7
 
 # debug helper -- medals give 30 xp
 [[pattern]]
@@ -321,46 +216,99 @@ payload = '''    -- mouse over code
 # =========== END UNIVERSAL QUICK FIXES ===========
 
 
+# ============================== LETTER HOME ==============================
+# The family gets the army's notification of death, not an American officer's letter. letter.lua draws
+# the form; QuarterMaster shows it wherever a letter home is read, in the game's menus or a UI mod's.
+[[module]]
+id = "eastern_front:letter"
+name = "includes/eastern_front_letter"
+group = "Letter home"
+source = "letter.lua"
+before = "main.lua"
 
-# =========== CLASSIC MODE ===========
+[[copy]]
+id = "eastern_front:letter_start"
+name = "The notification in place of the letter"
+group = "Letter home"
+target = "main.lua"
+position = "append"
+payload = "\nrequire('includes/eastern_front_letter').dir = [[{{qm_hack:patch_dir}}]]\n"
 
 
+# ============================== ENEMY WAVES ==============================
+# Enemy units added to some Campaign sectors, on top of the game's own. Here and not in
+# faction.toml, as an Allied faction can't hold [[waves]].
+# REAL: the planning doc's notes on who held each sector. PLACEHOLDER: the counts.
+
+# Magnuszew Bridgehead (the game's Ardennes): the Hermann Goring Fallschirm-Panzer division,
+# "literally fighting FJs with tanks".
+[[waves]]
+where = { sectors = ["ardenne"] }
+units = [{ unit = "fj", count = [4, 8] }, { unit = "fj", count = 1, class = "gunner" }]
+vehicles = [{ tag = "panzer4", count = [0, 1] }]
+
+# Berlin: the SS, Charlemagne among them.
+[[waves]]
+where = { sectors = ["berlin"] }
+units = [{ unit = "ss", count = [6, 10] }, { unit = "ss", count = 1, class = "gunner" }]
+
+# ============================== CLASSIC'S MAP ==============================
+# The Red October steelworks, Stalingrad: Classic is fought here (the doc's special mode: "empty,
+# grey map, strewn and covered with rubble"). The walls of a workshop are in
+# structures.toml.
 # very introductory stalingrad classic map version!!!!
 # todo - how can we link in the mazocore day-night????
 [map_types.steelworks]
+name = "Red October steelworks"
 length = 5000 # really short idk abt this
-background = "bgSnow" #wintery field
-
-
-
-buildings = [
-  # red october steelworks
-  # need way to prevent ruins from despawning?
-  # does the fortify work?
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [150], from = 840, to = 1100, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [360], from = 840, to = 1100, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 300, to = 560, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 570, to = 830, gap = 0, vacant = 0 },
-  { object = "workshop", count = 1, layout = "rows", rows = [570], from = 840, to = 1100, gap = 0, vacant = 0 },
-
-  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
-  {object = "smallHouse", count = 6, layout = "blocks", street = "dirt", street_width = 300,  rows = [130, 590], from = 2500, to = 4000}
-
-  # maybe get tiled road for this. Not sure
-  #spawnline: the rail line running vertical near 4500
-]
+background = "bgSnow"
+snow = true                       # a wintery field: without it grass patches lie on the snow
 trees = 0
 
-objects = [
-  # { object = "rubble", count = 30} -- no way to control this location?
+# The rail line running vertical near 4500, where the Germans come from.
+roads = [{ kind = "rail", count = 1, from = 4350, to = 4650 }]
+
+buildings = [
+  # forward german positions - rows of houses, the worker's settlements. Some ruined by fighting
+  { object = ["smallHouse", "smallHouse", "ruins"], count = 6, layout = "blocks", street = "dirt", street_width = 300, rows = [130, 590], from = 2500, to = 4000 },
+  # maybe get tiled road for this. Not sure
 ]
 
+# The works: nine workshops wall to wall. fixed puts each exactly there, whatever the seed. 270 and
+# 236 apart, so neighbours share a wall.
+fixed = [
+  { object = "workshop", x = 430, y = 124 },
+  { object = "workshop", x = 700, y = 124 },
+  { object = "workshop", x = 970, y = 124 },
+  { object = "workshop", x = 430, y = 360 },
+  { object = "workshop", x = 700, y = 360 },
+  { object = "workshop", x = 970, y = 360 },
+  { object = "workshop", x = 430, y = 596 },
+  { object = "workshop", x = 700, y = 596 },
+  { object = "workshop", x = 970, y = 596 },
+]
 
+# Rubble in front of the works and among the houses: area is the box it stays in. PLACEHOLDER counts.
+[map_types.steelworks.groups.works_rubble]
+members = [{ object = "rubble", weight = 4 }, { object = "barrelWall" }]
+count = 10
+area = { from = 1150, to = 1900 }
+spacing = 90
 
+[map_types.steelworks.groups.house_rubble]
+members = [{ object = "rubble" }, { object = "plankPile" }]
+count = 12
+area = { from = 2300, to = 4200 }
+near = [{ group = "buildings", weight = 8, range = 160 }]
+spacing = 80
+
+# Shell holes from the fighting so far.
+[map_types.steelworks.groups.shell_holes]
+members = [{ object = "crater" }]
+count = 10
+area = { from = 1200, to = 4300 }
+overlap = ["road", "object"]
+shelling = { radius = 90, destroyed = 40, scorch = 40 }
 
 [map]
 types = [{ type = "steelworks" }]

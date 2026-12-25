@@ -1,6 +1,7 @@
 -- FAB-5000 defenses bypass. Damage and radii remain in faction.toml.
 local M = {}
 local active = false
+local checking = false
 local installed = false
 local unpack_values = unpack or table.unpack
 
@@ -25,7 +26,9 @@ function M.install()
   if installed then return end
   assert(type(rawget(_G, "createExplosion")) == "function", "FAB-5000: createExplosion missing")
   assert(type(rawget(_G, "__qm_veh_struck")) == "function", "FAB-5000: QM vehicle hook missing")
-  assert(type(rawget(_G, "confuseTroops")) == "function", "FAB-5000: confuseTroops missing")
+  for _, name in ipairs({ "confuseTroops", "exploDamageCheck", "blastSave", "coveredBuilding" }) do
+    assert(type(rawget(_G, name)) == "function", "FAB-5000: " .. name .. " missing")
+  end
   local wrap = assert(rawget(_G, "__qm_wrap"), "FAB-5000: QM wrapper API missing")
 
   -- Track each explosion separately. Secondary vehicle/ammunition explosions do
@@ -50,6 +53,27 @@ function M.install()
     end
   end)
 
+  -- No cover save and no roof keeps the blast from a soldier. Damage, range, line of sight and
+  -- damage resistance still use the game's code. Not a patch: PerfKit rewrites those lines too.
+  wrap("exploDamageCheck", function(original)
+    return function(...)
+      if not active then return original(...) end
+      checking = true
+      local result = pack(pcall(original, ...))
+      checking = false
+      if not result[1] then error(result[2], 0) end
+      return unpack_values(result, 2, result.n)
+    end
+  end)
+  for _, name in ipairs({ "blastSave", "coveredBuilding" }) do
+    wrap(name, function(original)
+      return function(...)
+        if checking then return false end
+        return original(...)
+      end
+    end)
+  end
+
   -- Ignore cover, perk 14 and experience stun saves for this blast only.
   -- Keep the game's range, health threshold and supplied stun duration.
   wrap("confuseTroops", function(original)
@@ -66,7 +90,7 @@ function M.install()
     end
   end)
 
-  _G.efFab5000 = M -- read by the pillbox and infantry cover patches
+  _G.efFab5000 = M -- read by the pillbox patch
   installed = true
 end
 
