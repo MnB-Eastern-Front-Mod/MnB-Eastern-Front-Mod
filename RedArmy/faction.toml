@@ -106,7 +106,7 @@ specTxt_rifle = "The Strelok (rifleman) forms the backbone of the Red Army. Arme
 specTxt_light = "The Avtomatchik is a submachine gunner specializing in close combat. Moving 10% faster than regular infantry, he is particularly useful when storming trenches, clearing buildings and outflanking German positions. Smoke and fragmentation grenades complement his considerable firepower. Get him close and let his submachine gun do the talking."
 
 # Pulemetchik
-specTxt_gunner = "specTxt_gunner = "A squad without a machine gun can neither attack or defend. Armed with a Degtyarev light machine gun, the Pulemetchik (machine gunner) delivers sustained automatic fire, suppressing multiple enemies by shifting fire between targets. The weight of his weapon and ammunition reduces his movement speed by 10%. Give him a good field of fire and let the rest of the squad manoeuvre.""
+specTxt_gunner = "A squad without a machine gun can neither attack or defend. Armed with a Degtyarev light machine gun, the Pulemetchik (machine gunner) delivers sustained automatic fire, suppressing multiple enemies by shifting fire between targets. The weight of his weapon and ammunition reduces his movement speed by 10%. Give him a good field of fire and let the rest of the squad manoeuvre.""
 
 # Sanitar
 specTxt_medic = "The Sanitar (medic) is responsible for keeping your comrades alive, often under enemy fire. His role is mainly non-combat, resulting in -15 to his combat skill . He can gradually restore the health of nearby soldiers and, with experience, perform increasingly complex medical procedures."
