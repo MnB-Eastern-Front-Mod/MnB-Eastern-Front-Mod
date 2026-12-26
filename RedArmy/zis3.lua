@@ -1,4 +1,6 @@
-local Z = { range = 550 }
+local Z = { range = 1000 } -- AI acquisition and firing limit
+local pelletRange = 1100 -- pellets travel beyond the selected target
+local nearDamage, farDamage = 180, 35
 local halfAngle = math.rad(14)
 local minCos = math.cos(halfAngle)
 
@@ -6,7 +8,7 @@ local minCos = math.cos(halfAngle)
 local function dustFan(v, fx, fy)
   for band = 0, 4 do
     for lane = 0, 3 do
-      local r = 70 + (Z.range - 70) * (band + math.random()) / 5
+      local r = 70 + (pelletRange - 70) * (band + math.random()) / 5
       local a = halfAngle * ((lane + math.random()) / 2 - 1)
       local forward, side = r * math.cos(a), r * math.sin(a)
       local x = v.x + fx * forward - fy * side
@@ -47,15 +49,15 @@ function Z.fire(v, target)
   dustFan(v, fx, fy)
   local shot = {
     tag = "ef_zis3_canister", x = v.x, y = v.y, dad = v,
-    blastRadius = 0, fragRadius = Z.range + 1
+    blastRadius = 0, fragRadius = pelletRange + 1
   }
   for i = #player.deployedTroops, 1, -1 do
     local d = player.deployedTroops[i]
     if d.dead == 0 and d.health > 10 then
       local x, y = d.x - v.x, d.y - v.y
       local r = math.sqrt(x*x + y*y)
-      if r > 0 and r <= Z.range and x*fx + y*fy >= r*minCos then
-        shot.fragDamage = math.floor(180 - 110*r/Z.range)
+      if r > 0 and r <= pelletRange and x*fx + y*fy >= r*minCos then
+        shot.fragDamage = math.floor(nearDamage - (nearDamage - farDamage)*r/pelletRange)
         exploDamageCheck(d, shot)
       end
     end

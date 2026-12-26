@@ -29,6 +29,14 @@ times = 1
 payload = 'and not (efZis3 and efZis3.selected(player.deployedVehicles[i]))'
 
 [[pattern]]
+id = "eastern_front:zis3_acquire"
+target = "includes/ai.lua"
+pattern = "and TrenchFeatures.batteryTarget(player,player.deployedVehicles[i],player.deployedTroops[u],'man')) then"
+position = "before"
+times = 1
+payload = 'and (not (efZis3 and efZis3.selected(player.deployedVehicles[i])) or distanceCheck2(player.deployedVehicles[i], player.deployedTroops[u]) <= efZis3.range)'
+
+[[pattern]]
 id = "eastern_front:zis3_range"
 target = "includes/urb_engine.lua"
 pattern = 'function vehicleVsInfantry(veh,tgt)'
