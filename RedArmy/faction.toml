@@ -1056,7 +1056,7 @@ id = "76_ap"
 
 [[explosions]] # 85mm APHE BR-365 for T-34-85
 id = "br365_impact"
-based_on = "pakExplosion"                
+based_on = "bomb"
 size = 5
 at_radius = 50
 at_damage = 175
