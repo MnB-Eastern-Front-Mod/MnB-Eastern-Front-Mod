@@ -94,6 +94,47 @@ lines = ["Red Army Mod loaded!"]
 "D-DAY +" = "DAY "                # "D-DAY +12" on the briefing)
 "29th, LET'S GO!" = "117th, LET'S GO!"   # PLACEHOLDER: the briefing's button
 
+# ==================== CLASS DESCRIPTIONS ====================
+
+# Recruit
+specTxt_ = "Fresh from the march battalion, this prizyvnik has been issued a Mosin rifle and a place in your squad. What he lacks in combat experience he makes up for in enthusiasm, at least until the first German machine gun opens up. Keep him close to your veterans and give him time to learn the business of war."
+
+# Strelok
+specTxt_rifle = "specTxt_rifle = "The Strelok (rifleman) forms the backbone of the Red Army. Armed with a semi-automatic rifle, and eventually capable of wielding a fully automatic one, he is well suited to engaging the enemy at medium and long ranges. With experience, he gains access to F-1 grenades and armour-piercing ammunition. A veteran Strelok can rally nearby comrades and keep them fighting under heavy fire."
+
+# Avtomatchik
+specTxt_light = "The Avtomatchik is a submachine gunner specializing in close combat. Moving 10% faster than regular infantry, he is particularly useful when storming trenches, clearing buildings and outflanking German positions. Smoke and fragmentation grenades complement his considerable firepower. Get him close and let his submachine gun do the talking."
+
+# Pulemetchik
+specTxt_gunner = "specTxt_gunner = "A squad without a machine gun can neither attack or defend. Armed with a Degtyarev light machine gun, the Pulemetchik (machine gunner) delivers sustained automatic fire, suppressing multiple enemies by shifting fire between targets. The weight of his weapon and ammunition reduces his movement speed by 10%. Give him a good field of fire and let the rest of the squad manoeuvre.""
+
+# Sanitar
+specTxt_medic = "The Sanitar (medic) is responsible for keeping your comrades alive, often under enemy fire. His role is mainly non-combat, resulting in -15 to his combat skill . He can gradually restore the health of nearby soldiers and, with experience, perform increasingly complex medical procedures."
+
+# Radist
+specTxt_comms = "The radioman bridges your squad to some serious firepower. His cumbersome radio reduces his movement speed by 10%. Being a forward observer, he connects you directly to the supporting batteries. With experience, he can request 82mm mortar fire, 76.2mm divisional guns and eventually a devastating 152mm corps artillery barrage."
+
+# Officer
+specTxt_officer = "The Officer is responsible for maintaining discipline, morale and the fighting efficiency of your squad. His presence encourages nearby soldiers to stand their ground under enemy fire. An experienced Officer can rally his men with a loud Ura!, coordinate their advance and request the assistance of a T-70 light tank."
+
+# Assault Sapper
+specTxt_engy = "The Assault Sapper belongs to a front-level Assault Engineer-Sapper Brigade (ShISBr), trained to break through fortified German positions. His SN-42 steel breastplate provides additional protection at the expense of mobility. He is particularly adept at detecting mines and breaching barbed-wire obstacles. Armed with heavy RPG-40 grenades and the rather unconventional Ampulomet, he excels at clearing enemy fortifications."
+
+# Razvedchik
+specTxt_scout = "The eyes and ears of your squad, the Razvedchik (scout) can detect enemy soldiers at twice the distance of regular infantry. He is particularly useful in wooded terrain and villages, where the Germans have a nasty habit of preparing ambushes. His flares can reveal concealed enemy positions. Pair him with a Sniper to fully utilise the latter's long range potential."
+
+# Sniper
+specTxt_sniper = "Starting with a hand-picked Mosin-Nagant rifle, the Sniper specializes in eliminating important targets at considerable distances. His engagement range is twice that of regular soldiers, making him invaluable against German machine gunners, officers and enemy snipers. His slow rate of fire makes careful target selection particularly important."
+
+# Osnaz
+specTxt_commando = "Specially trained for reconnaissance, infiltration and amphibious operation, this Osnaz from 273rd Separate Motorised Special Purpose Battalion is an exceptionally resourceful specialist. He never panics and excels in hand-to-hand combat. With experience, he gains access to suppressed weapons fitted with the BraMit device. He may also request amphibious vehicle support from the main body of the battalion."
+
+# AT Rifleman
+specTxt_sapper = "At this stage of the war, the AT Rifleman's duties are no longer limited to destroying increasingly well-armoured German tanks. His weapons are particularly effective against light vehicles and field fortifications. With experience, he gains access to increasingly powerful (and heavier) anti-tank rifles. Against heavier German tanks, he can put his RPG-43 grenade to good use. He can also call upon direct-fire support from a 45 mm anti-tank gun."
+
+# Diversant
+specTxt_intel = "The Diversant is a unique specialist. Trained by the NKVD in sabotage and intelligence gathering, he operates behind enemy lines, often in coordination with local partisans. His knowledge of German allows him to decipher captured documents, interrogate wounded enemies and counter enemy propaganda. He can locate hidden supply caches and is particularly resourceful with captured German weapons. He is exempt from the Standardisation battle condition. Having overseen both the partisan movement and the Trophy Committee, Marshal Voroshilov would surely understand."
+
 
 # ============================== CAMPAIGN MAPS ==============================
 # Which of the game's 15 map builders makes each sector's battles, and where it snows.
