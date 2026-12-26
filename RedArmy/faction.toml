@@ -155,7 +155,7 @@ builder = "mortain"
 # REAL: the doc's Guards ranks, lowest first.
 [ranks]
 soldier = ["Gvardeyets", "Gv. Yefreitor", "Gv. Ml. Serzhant", "Gv. Serzhant"]
-officer = ["Ml. Leytenant", "Leytenant", "Kapitan", "Mayor"]
+officer = ["Ml. Leytenant", "Leytenant", "St. Leytenant", "Kapitan"]
 sarge = "Starshina"                                             # the Sarge's title
 promotion_skill = [5, 5, 5]      # +5 combat skill per promotion (vanilla: +5, +10, +15)
 
@@ -734,17 +734,21 @@ playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
 playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance; the Partisans use it too
 
 # bcs
-cond30 = "misc/cond30.png"
+cond30 = "misc/cond/cond30.png"
 # weapon magsprites: images the game doesn't have, so new = true
 dpMag = { file = "misc/dpMag.png", new = true }
 ppsMag = { file = "misc/ppsMag.png", new = true }
 dtMag = { file = "misc/dtMag.png", new = true }
 
 #all the ranks
-rank_0 = "misc/rank_0.png"
-rank_1 = { file = "misc/rank_1.png", size = [18, 22] }
-rank_2 = { file = "misc/rank_2.png", size = [18, 22] }
-rank_3 = { file = "misc/rank_3.png", size = [18, 22] }
+rank_0 = "misc/rank/rank_0.png"
+rank_1 = { file = "misc/rank/rank_1.png", size = [18, 22] }
+rank_2 = { file = "misc/rank/rank_2.png", size = [18, 22] }
+rank_3 = { file = "misc/rank/rank_3.png", size = [18, 22] }
+rank_4 = { file = "misc/rank/rank_4.png", size = [18, 22] }
+rank_5 = { file = "misc/rank/rank_5.png", size = [18, 22] }
+rank_6 = { file = "misc/rank/rank_6.png", size = [18, 22] }
+rank_7 = { file = "misc/rank/rank_7.png", size = [18, 22] }
 
 #badges for unskilled and AT Rifleman
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
@@ -1313,12 +1317,13 @@ text = "Marshal Voroshilov's Trophy Committee is cracking down on trophy hunters
 title = "FISTFUL OF FAUSTS"
 text = "In line with directives from Front command, we have secured an unopened crate of Faustpatrons. Make good use of them! Four Panzerfausts wait at the start line."
 loot = [{ item = "loot_panzerFaust", count = 4, at = "start" }]
-# icon = "icons/cond_fausts.png"  # PLACEHOLDER: 76 by 76
+icon = "misc/cond/cond_fausts.png" 
 
 [conditions.cocktail_party]
 title = "COCKTAIL PARTY"
 text = "We have received a slight excess of gasoline in the latest supply shipment, and it was collectively decided to weaponise it. Incendiary bottles wait at the start line."
 loot = [{ item = "loot_molotov", count = 3, at = "start" }]    # PLACEHOLDER count: the doc says one or several
+icon = "misc/cond/cond_molotov.png"
 
 [conditions.preliminary_bombardment]
 title = "PRELIMINARY BOMBARDMENT"
@@ -1334,6 +1339,8 @@ ordnance = [
   # every 2 to 4 minutes, at most twice.
   { id = "enemy_supply_drop", at = "enemy", every = [120, 240], times = 2, by = "axis" },
 ]
+icon = "misc/cond/cond_air_resup.png" 
+
 
 # REAL idea: rain and mud; vehicles stop on both sides, except the Kettenkrad (sdkfz2), horse
 # carts and the T-20 (weasel). PLACEHOLDER list: every vehicle that drives in; guns and
