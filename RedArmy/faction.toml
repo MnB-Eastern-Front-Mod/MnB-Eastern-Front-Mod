@@ -100,7 +100,7 @@ lines = ["Red Army Mod loaded!"]
 specTxt_ = "Fresh from the march battalion, this prizyvnik has been issued a Mosin rifle and a place in your squad. What he lacks in combat experience he makes up for in enthusiasm, at least until the first German machine gun opens up. Keep him close to your veterans and give him time to learn the business of war."
 
 # Strelok
-specTxt_rifle = "specTxt_rifle = "The Strelok (rifleman) forms the backbone of the Red Army. Armed with a semi-automatic rifle, and eventually capable of wielding a fully automatic one, he is well suited to engaging the enemy at medium and long ranges. With experience, he gains access to F-1 grenades and armour-piercing ammunition. A veteran Strelok can rally nearby comrades and keep them fighting under heavy fire."
+specTxt_rifle = "The Strelok (rifleman) forms the backbone of the Red Army. Armed with a semi-automatic rifle, and eventually capable of wielding a fully automatic one, he is well suited to engaging the enemy at medium and long ranges. With experience, he gains access to F-1 grenades and armour-piercing ammunition. A veteran Strelok can rally nearby comrades and keep them fighting under heavy fire."
 
 # Avtomatchik
 specTxt_light = "The Avtomatchik is a submachine gunner specializing in close combat. Moving 10% faster than regular infantry, he is particularly useful when storming trenches, clearing buildings and outflanking German positions. Smoke and fragmentation grenades complement his considerable firepower. Get him close and let his submachine gun do the talking."
