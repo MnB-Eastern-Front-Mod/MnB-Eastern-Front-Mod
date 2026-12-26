@@ -4,6 +4,56 @@
 [manifest]
 version = "0.1.0"                 # the same as mod.json's
 
+# ZiS-3 ammunition switch and canister fire
+[[patches]]
+[patches.module]
+id = "eastern_front:zis3_module"
+source = "zis3.lua"
+name = "includes/ef_zis3"
+before = "main.lua"
+
+[[pattern]]
+id = "eastern_front:zis3_toggle"
+target = "main.lua"
+pattern = '-- code for howitzer ammo change'
+position = "after"
+times = 1
+payload = 'if efZis3 and efZis3.toggle(x + player.screenx, y + player.screeny) then return end'
+
+[[pattern]]
+id = "eastern_front:zis3_targets"
+target = "includes/ai.lua"
+pattern = "and TrenchFeatures.batteryTarget(player,player.deployedVehicles[i],player.deployedVehicles[u],'vehicle')) then"
+position = "before"
+times = 1
+payload = 'and not (efZis3 and efZis3.selected(player.deployedVehicles[i]))'
+
+[[pattern]]
+id = "eastern_front:zis3_range"
+target = "includes/urb_engine.lua"
+pattern = 'function vehicleVsInfantry(veh,tgt)'
+position = "after"
+times = 1
+payload = 'if efZis3 and efZis3.selected(veh) and distanceCheck2(veh, player.deployedTroops[tgt]) > efZis3.range then return end'
+
+[[pattern]]
+id = "eastern_front:zis3_fire"
+target = "includes/urb_engine.lua"
+pattern = '''
+if(veh.tag == "pak36b") then
+--toss a rifle grenade
+lobing(veh, player.deployedTroops[tgt].x, player.deployedTroops[tgt].y)
+'''
+position = "at"
+match_indent = true
+times = 2
+payload = '''
+if efZis3 and efZis3.selected(veh) then
+  efZis3.fire(veh, player.deployedTroops[tgt])
+elseif veh.tag == "pak36b" then
+  lobing(veh, player.deployedTroops[tgt].x, player.deployedTroops[tgt].y)
+'''
+
 # FAB-5000: separate Lua module, installed by the faction's on_enable hook.
 [[patches]]
 [patches.module]
