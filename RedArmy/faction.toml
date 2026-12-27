@@ -1197,6 +1197,7 @@ explosion = "fab5000"
 shots = 1
 spread = 120
 delay = 15
+plane = "misc/pe8.png"
 # Uses the game's allied plane until Pe-8 artwork is available.
 
 [[ordnance]]
