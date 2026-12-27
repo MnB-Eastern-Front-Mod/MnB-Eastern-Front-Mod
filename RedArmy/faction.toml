@@ -696,16 +696,56 @@ stats = { action = "auto", ammo = 20, maxAmmo = 20, range = 500, damage = 90, re
 add = ["berdan", "shotgun", "ppshObrez"]
 remove = ["shotgun", "sten", "bren", "mas36", "chauchat"]       # PLACEHOLDER: vanilla guns to take out of the pool
 
-# PLACEHOLDER: nothing decided for the other pools.
+# 117th Guards riflemen. Weights replace each listed count (209 total).
 [pools.grunt]
-add = ["mosin", "mosin38", "dt"]
-remove = ["springfield", "shotgun"]
+only = [
+  "mosin", "mosin38", "mosin44", "ppshBox", "ppsh41", "pps", "svt40",
+  "dp", "dpm", "dt", "scopedMosinPU", "ptrd", "ptrs", "scopedMosinPE",
+  "scopedSvt40", "avt40"
+]
 
-# No "ppd" in remove: the PPD only comes as a Sten (sten = "ppd" under SPAWN SWAP), and pools
-# hold the game's tags, so removing "sten" is what keeps the PPD out.
+[pools.grunt.weights]
+mosin = 60
+mosin38 = 16
+mosin44 = 14
+ppshBox = 24
+ppsh41 = 12
+pps = 12
+svt40 = 20
+dp = 10
+dpm = 6
+dt = 4
+scopedMosinPU = 10
+ptrd = 3
+ptrs = 1
+scopedMosinPE = 1
+scopedSvt40 = 1
+avt40 = 1
+
+# Black Coats. Multiply the original weights by four to keep the Fedorov at 1 in 421.
 [pools.para]
-add = ["dt", "ppd40dsz"]
-remove = ["shotgun", "stenMKVI", "sten"]
+only = [
+  "mosin38", "mosin44", "ppshBox", "ppsh41", "ppd40dsz", "pps", "svt40",
+  "dp", "dpm", "dt", "scopedMosinPU", "scopedMosinPE", "scopedSvt40",
+  "avt40", "fedorov"
+]
+
+[pools.para.weights]
+mosin38 = 60
+mosin44 = 80
+ppshBox = 48
+ppsh41 = 12
+ppd40dsz = 4
+pps = 48
+svt40 = 80
+dp = 20
+dpm = 20
+dt = 20
+scopedMosinPU = 16
+scopedMosinPE = 4
+scopedSvt40 = 4
+avt40 = 4
+fedorov = 1
 
 # A gun in an item pool is side_<tag>; a bare tag has no image and crashes the game when
 # the crate's loot is drawn.
