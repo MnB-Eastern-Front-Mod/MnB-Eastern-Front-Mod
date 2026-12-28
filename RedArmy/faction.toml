@@ -1181,7 +1181,7 @@ crater = 15
 [[ordnance]]
 id = "br365"
 kind = "rifle"                  
-sprite = "misc/shell.png"
+sprite = "misc/br365.png"
 explosion = "br365_impact"
 speed = 1200                   
 range = 1200
