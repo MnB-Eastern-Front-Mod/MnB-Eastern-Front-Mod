@@ -691,10 +691,35 @@ stats = { action = "auto", ammo = 20, maxAmmo = 20, range = 500, damage = 90, re
 # Random draws for loot, reinforcement weapons and crate contents.
 # Weapon pools: allied, allied_sniper, grunt, para, resistance, smg, axis, axis_crew.
 # Item pools: loot (enemy drops), ammo_loot (special ammo), supply (crates).
-# REAL: the stats sheet's partisan weapons (the vanilla pool already has the MP 40).
+# Partisans. Each weight is half a percent (200 total).
 [pools.resistance]           # weapons of the partisans (the vanilla French unit)
-add = ["berdan", "shotgun", "ppshObrez"]
-remove = ["shotgun", "sten", "bren", "mas36", "chauchat"]       # PLACEHOLDER: vanilla guns to take out of the pool
+only = [
+  "mosin", "mosin38", "k98", "g98", "berdan", "shotgun", "ppshObrez",
+  "mp40", "ppsh41", "ppd", "ppdBramit", "svt38", "svt40", "avs36",
+  "fedorov", "dp", "dt", "mg34", "scopedMosinPE", "mosinBramit"
+]
+
+[pools.resistance.weights]
+mosin = 40
+mosin38 = 16
+k98 = 24
+g98 = 10
+berdan = 6
+shotgun = 16
+ppshObrez = 20
+mp40 = 16
+ppsh41 = 10
+ppd = 5
+ppdBramit = 1
+svt38 = 8
+svt40 = 10
+avs36 = 3
+fedorov = 1
+dp = 4
+dt = 4
+mg34 = 2
+scopedMosinPE = 2
+mosinBramit = 2
 
 # 117th Guards riflemen. Weights replace each listed count (209 total).
 [pools.grunt]
@@ -1156,6 +1181,7 @@ crater = 15
 [[ordnance]]
 id = "br365"
 kind = "rifle"                  
+sprite = "misc/shell.png"
 explosion = "br365_impact"
 speed = 1200                   
 range = 1200
