@@ -1713,7 +1713,7 @@ name = "T-20 Komsomolets"
 # Vanilla requires gunner = 0 for delivery. The driver operates the hull DT.
 body = "vehicles/t20/t20.png"
 turrets = [
-  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 6], reload = 1.5, sound = "brenSound" } },
+  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 30], reload = 1.5, sound = "brenSound" } },
 ]
 
 # The engine changes tags while carrying the crate.
@@ -1722,7 +1722,7 @@ reskin = "weaselBoxed"
 name = "T-20 Komsomolets"
 body = "vehicles/t20/t20Boxed.png"
 turrets = [
-  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 6], reload = 1.5, sound = "brenSound" } },
+  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 30], reload = 1.5, sound = "brenSound" } },
 ]
 
 [[vehicles]]
