@@ -103,6 +103,27 @@ times = 1
 payload = 'love.graphics.draw(${1}, (peeps*60)+22+player.screenx, 432+player.screeny, 0, 1.2, 1.2, (${2}, ${3})'
 
 
+# ================ ASSAULT SAPPER SPECIALTY ================
+# Only the faction's Engineer class (engy), not the AT Rifleman (sapper), gets engineer abilities.
+[[regex]]
+id = "eastern_front:engineer_only"
+name = "Engineer abilities: engy only"
+target = "includes/urb_engine.lua"
+pattern = 'soldier\.spec == "engy" or soldier\.spec == "sapper"'
+position = "at"
+times = 5
+payload = 'soldier.spec == "engy"'
+
+[[regex]]
+id = "eastern_front:wire_cutters_engineer_only"
+name = "Wire cutting: engy only"
+target = "includes/ai.lua"
+pattern = ' and player\.deployedTroops\[i\]\.spec ~= "sapper"'
+position = "at"
+times = 2
+payload = ''
+
+
 # ============================== MELEE SKILL FIX ==============================
 # A game bug in cqc(): a German is meant to fight hand to hand with skill 30 + 15 per
 # difficulty level, but the game writes that into his real skill after the fight has already
