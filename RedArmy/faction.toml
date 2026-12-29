@@ -941,11 +941,10 @@ skills = [
 name = "Avtomatchik"
 start_weapon = "ppd"
 unlocks = ["pps", "ppshBox", "ppsh41"]
-# The third skill keeps its vanilla text until "Hail of fire" is coded.
 skills = [
   "Smoke screen, Throws an RDG-1 smoke grenade to screen your troops",
   "Grenade, Throws an RG-42 offensive grenade",
-  "Charge!! Cannot be pinned, 20% less damage received. Duration 10 sec",
+  "Hail of Fire, enables target switching for 60s. 240s cooldown.",
 ]
 
 [classes.gunner]             # vanilla Gunner
@@ -1300,6 +1299,12 @@ interval = 1.5
 # Changes to what a class skill does. Text only goes in [classes.<slot>] skills.
 
 [[skills]]
+class = "light"
+slot = 3
+buff = "hail_of_fire"
+cooldown = 240                    # Starts on activation: 60 active + 180 recovery.
+
+[[skills]]
 class = "gunner"
 slot = 1                          # the bipod
 cooldown = 10                     # planning doc: "functionally like no cooldown"
@@ -1327,6 +1332,10 @@ cooldown = 120
 
 # ============================== BUFFS ==============================
 # Numbers a soldier holds for a while: from a skill, an ability, a perk, his class or his rank.
+
+[buffs.hail_of_fire]
+name = "Hail of Fire"
+time = 60
 
 [buffs.senior_rally]
 name = "Rallied"
@@ -1387,8 +1396,8 @@ title = "ADVANCED GUARD"
 text = "We are spearheading the breakthrough, smashing through enemy lines ahead of the main forces. The Germans are throwing everything they have at us! Expect +1 enemy for each day ahead"
 
 [conditions.gravy_train]
-title = "ARMED RESUPPLY"          # the doc's T-20 staying on to fight needs code
-text = "Uncharacteristically, supply is quite efficient today and delivering goods directly to our frontlines. With each German casualty, there is a 3% chance of a T-20 Komsomolets supplying your section."
+title = "ARMED RESUPPLY"
+text = "Each German casualty gives you a 3% chance of a T-20 Komsomolets bringing supplies to your section. After delivery, the tractor follows your squad and covers its advance with a DT machine gun."
 
 # REAL: same conditions, same names, new story text.
 [conditions.failing_industry]
@@ -1701,10 +1710,19 @@ scale = { speed = 1.2, health = 0.8 }   # the doc's "quicker, weaker M20"; PLACE
 [[vehicles]]
 reskin = "weasel"
 name = "T-20 Komsomolets"
-# REAL: the doc's DT machine gun, in the front of the hull beside the driver. No gunner sits in the
-# game's Weasel, so whoever is in fires it. PLACEHOLDER: its place, arc and reach.
+# Vanilla requires gunner = 0 for delivery. The driver operates the hull DT.
+body = "vehicles/t20/t20.png"
 turrets = [
-  { id = "dt", offset = [-15, 40], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "any" } },
+  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 30], reload = 1.5, sound = "brenSound" } },
+]
+
+# The engine changes tags while carrying the crate.
+[[vehicles]]
+reskin = "weaselBoxed"
+name = "T-20 Komsomolets"
+body = "vehicles/t20/t20Boxed.png"
+turrets = [
+  { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 30], reload = 1.5, sound = "brenSound" } },
 ]
 
 [[vehicles]]
