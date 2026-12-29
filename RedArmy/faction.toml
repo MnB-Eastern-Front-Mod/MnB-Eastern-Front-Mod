@@ -941,11 +941,10 @@ skills = [
 name = "Avtomatchik"
 start_weapon = "ppd"
 unlocks = ["pps", "ppshBox", "ppsh41"]
-# The third skill keeps its vanilla text until "Hail of fire" is coded.
 skills = [
   "Smoke screen, Throws an RDG-1 smoke grenade to screen your troops",
   "Grenade, Throws an RG-42 offensive grenade",
-  "Charge!! Cannot be pinned, 20% less damage received. Duration 10 sec",
+  "Hail of Fire, enables target switching for 60s. 240s cooldown.",
 ]
 
 [classes.gunner]             # vanilla Gunner
@@ -1300,6 +1299,12 @@ interval = 1.5
 # Changes to what a class skill does. Text only goes in [classes.<slot>] skills.
 
 [[skills]]
+class = "light"
+slot = 3
+buff = "hail_of_fire"
+cooldown = 240                    # Starts on activation: 60 active + 180 recovery.
+
+[[skills]]
 class = "gunner"
 slot = 1                          # the bipod
 cooldown = 10                     # planning doc: "functionally like no cooldown"
@@ -1327,6 +1332,10 @@ cooldown = 120
 
 # ============================== BUFFS ==============================
 # Numbers a soldier holds for a while: from a skill, an ability, a perk, his class or his rank.
+
+[buffs.hail_of_fire]
+name = "Hail of Fire"
+time = 60
 
 [buffs.senior_rally]
 name = "Rallied"

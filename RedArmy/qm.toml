@@ -84,6 +84,47 @@ times = 1
 payload = 'if(place.name ~= "pillBox" or (efFab5000 and efFab5000.active()) or randNbr(100) > 95) then'
 
 # The site's mod list. Without summary, the list shows the first line of mod.json's description.
+# Avtomatchik skill 3 uses the gunner's scan, engagement, aim and per-shot selection.
+[[pattern]]
+id = "eastern_front:hail_scan"
+group = "Hail of Fire"
+target = "includes/ai.lua"
+pattern = 'if(soldier.spec == "gunner" ) then'
+position = "at"
+match_indent = true
+times = 1
+payload = 'if soldier.spec == "gunner" or (efHail and efHail(soldier)) then'
+
+[[pattern]]
+id = "eastern_front:hail_engage"
+group = "Hail of Fire"
+target = "includes/ai.lua"
+pattern = 'if(soldier.spec == "gunner" and #soldier.targetOpportunities > 0 or (soldier.targetPointer ~= 0 and (soldier.targetDistance < 1281 or soldier.targetDistance < faustReach or soldier.tag == "zombie" or soldier.spec == "sniper" or (soldier.spec == "mortarMan" and soldier.mortar > 0))) and (fausterAlert(soldier) <= 0 and zookerAlert(soldier) <= 0)) then'
+position = "at"
+match_indent = true
+times = 1
+payload = 'if((soldier.spec == "gunner" or (efHail and efHail(soldier))) and #soldier.targetOpportunities > 0 or (soldier.targetPointer ~= 0 and (soldier.targetDistance < 1281 or soldier.targetDistance < faustReach or soldier.tag == "zombie" or soldier.spec == "sniper" or (soldier.spec == "mortarMan" and soldier.mortar > 0))) and (fausterAlert(soldier) <= 0 and zookerAlert(soldier) <= 0)) then'
+
+[[pattern]]
+id = "eastern_front:hail_aim"
+group = "Hail of Fire"
+target = "includes/urb_engine.lua"
+pattern = 'if dude.spec == "gunner" then'
+position = "at"
+match_indent = true
+times = 1
+payload = 'if dude.spec == "gunner" or (efHail and efHail(dude) and #dude.targetOpportunities > 0) then'
+
+[[pattern]]
+id = "eastern_front:hail_switch"
+group = "Hail of Fire"
+target = "includes/urb_engine.lua"
+pattern = 'if(player.deployedTroops[idz].spec == "gunner") then'
+position = "at"
+match_indent = true
+times = 1
+payload = 'if player.deployedTroops[idz].spec == "gunner" or (efHail and efHail(player.deployedTroops[idz]) and #player.deployedTroops[idz].targetOpportunities > 0) then'
+
 [publish]
 repository = "MnB-Eastern-Front-Mod/MnB-Eastern-Front-Mod"
 asset = "RedArmy.zip"
