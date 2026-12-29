@@ -4,6 +4,47 @@
 [manifest]
 version = "0.1.0"                 # the same as mod.json's
 
+# T-20 enclosed cab. Keep the vanilla driver alive for movement and the DT.
+[[pattern]]
+id = "eastern_front:t20_cab"
+target = "includes/urb_engine.lua"
+pattern = '''
+    player.deployedVehicles[#player.deployedVehicles].tag = "weasel"
+    player.deployedVehicles[#player.deployedVehicles].momentum = 0
+    player.deployedVehicles[#player.deployedVehicles].idleness = 0
+    player.deployedVehicles[#player.deployedVehicles].state = ""
+    player.deployedVehicles[#player.deployedVehicles].pivotSpeed = 0.50
+    player.deployedVehicles[#player.deployedVehicles].trackSoundStarted = 0
+    player.deployedVehicles[#player.deployedVehicles].turretSoundStarted = 0
+    player.deployedVehicles[#player.deployedVehicles].idleSoundStarted = 0
+    player.deployedVehicles[#player.deployedVehicles].armor = 1
+    player.deployedVehicles[#player.deployedVehicles].showGunner = 0
+    player.deployedVehicles[#player.deployedVehicles].showDriver = 1
+'''
+position = "after"
+times = 1
+payload = 'if efGuideT20 then player.deployedVehicles[#player.deployedVehicles].showDriver = 0 end'
+
+[[pattern]]
+id = "eastern_front:t20_delivery"
+target = "includes/ai.lua"
+pattern = 'floatyText(truck, "Weasel delivered "..player.lootables[#player.lootables].name.. " to your frontlines")'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+if efGuideT20 and truck.faction == "allied" then truck.efDelivered = true end
+floatyText(truck, (truck.efDelivered and "T-20 delivered " or "Weasel delivered ")..player.lootables[#player.lootables].name.." to your frontlines")
+'''
+
+[[pattern]]
+id = "eastern_front:t20_escort"
+target = "includes/ai.lua"
+pattern = 'weaselAI(player.deployedVehicles[i])'
+position = "after"
+times = 1
+payload = 'if efGuideT20 then efGuideT20(player.deployedVehicles[i]) end'
+
 # ZiS-3 ammunition switch and canister fire
 [[patches]]
 [patches.module]
