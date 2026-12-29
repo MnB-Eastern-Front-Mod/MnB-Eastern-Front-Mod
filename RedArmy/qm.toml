@@ -377,15 +377,6 @@ payload = '''    -- mouse over code
 # =========== END UNIVERSAL QUICK FIXES ===========
 # =========== ANTI TANK MINES ===========
 [[pattern]]
-id = "eastern_front:mobilityhit_stopped_tracks"
-target = "includes/vehicleEngine.lua"
-pattern = "if(target.speed > 0 or target.pivotSpeed > 0) then"
-position = "at"
-payload = "if(target.speed > 0 or target.pivotSpeed > 0 or (target.track ~= nil and target.track > 0)) then"
-match_indent = true
-times = 1
-
-[[pattern]]
 id = "eastern_front:atmine_tracks"
 target = "includes/urb_engine.lua"
 pattern = '''
@@ -393,10 +384,18 @@ elseif(player.mineField[i].type == "ATMine") then
   player.delayedAction[#player.delayedAction+1] = {}
   player.delayedAction[#player.delayedAction].action = "mineDetonation"
   player.delayedAction[#player.delayedAction].timer = 0.1
+  player.delayedAction[#player.delayedAction].arg1 = player.mineField[i].x
+  player.delayedAction[#player.delayedAction].arg2 = player.mineField[i].y
+  player.delayedAction[#player.delayedAction].arg3 = player.mineField[i].explo
+  player.delayedAction[#player.delayedAction].arg4 = 0
+  player.delayedAction[#player.delayedAction].arg5 = 0
 '''
 position = "after"
 payload = '''
 if soldier.track ~= nil and soldier.track > 0 then
+  if (soldier.speed or 0) <= 0 and (soldier.pivotSpeed or 0) <= 0 then
+    soldier.speed = 1
+  end
   mobilityHit(soldier, soldier)
 end
 '''
@@ -410,6 +409,9 @@ pattern = 'elseif(player.mineField[i].type == "ATMine2") then'
 position = "after"
 payload = '''
 if soldier.track ~= nil and soldier.track > 0 then
+  if (soldier.speed or 0) <= 0 and (soldier.pivotSpeed or 0) <= 0 then
+    soldier.speed = 1
+  end
   mobilityHit(soldier, soldier)
 end
 '''
