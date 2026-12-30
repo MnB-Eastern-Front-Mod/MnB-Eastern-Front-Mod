@@ -4,6 +4,32 @@
 [manifest]
 version = "0.1.0"                 # the same as mod.json's
 
+# 117th, Naval Infantry and partisans use vanilla gunner AI while carrying an LMG.
+[[pattern]]
+id = "eastern_front:npc_lmg_gunner"
+target = "includes/ai.lua"
+pattern = 'if man.pionier == 1 then Pionier.update(man,dt) end'
+position = "before"
+match_indent = true
+times = 1
+payload = '''
+if efNpcGunners and efNpcGunners[man.tag] and man.faction == "allied"
+    and man.playerControlled == 0 and man.weapon and man.weapon.class == "lmg" then
+  if man.spec == "" then
+    man.spec = "gunner"
+    man.efLmgGunner = true
+  elseif man.spec ~= "gunner" then
+    man.efLmgGunner = nil
+  end
+elseif man.efLmgGunner then
+  if man.spec == "gunner" then
+    man.spec = ""
+    man.targetOpportunities = {}
+  end
+  man.efLmgGunner = nil
+end
+'''
+
 # T-20 enclosed cab. Keep the vanilla driver alive for movement and the DT.
 [[pattern]]
 id = "eastern_front:t20_cab"

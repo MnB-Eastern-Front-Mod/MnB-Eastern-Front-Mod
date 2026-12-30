@@ -29,6 +29,8 @@ end
 
 -- Runs once per side the faction holds.
 function H.on_enable(faction)
+  -- Check the final loadout after QM has equipped reinforcements and passengers.
+  _G.efNpcGunners = { grunt = true, para = true, french = true }
   _G.efGuideT20 = guideT20
   -- Read the buff ID as registered by QM, including its faction prefix.
   _G.efHail = function(soldier)
