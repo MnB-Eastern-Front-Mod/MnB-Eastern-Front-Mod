@@ -612,7 +612,7 @@ description = "TOZ-B, double-barrel hunting shotgun, now primarily used by parti
 top_sprite = "weapons/top_tozB.png"
 side_sprite = "weapons/side_tozB.png"
 sound = "sounds/baikal.wav"
-mag_sprite = "misc/shell.png"      # the file: "shell" named no image, so it dropped the game's magazine
+mag_sprite = "misc/mag/shell.png"      # the file: "shell" named no image, so it dropped the game's magazine
 stats = { action = "semi", ammo = 2, maxAmmo = 2, range = 300, damage = 200, recoil = 20, bulk = 5, rof = 1, rofTime = 99, jam = 2, rgCapable = 0 }
 
 [[weapons]]
@@ -840,9 +840,9 @@ playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance; the Parti
 # bcs
 cond30 = "misc/cond/cond30.png"
 # weapon magsprites: images the game doesn't have, so new = true
-dpMag = { file = "misc/dpMag.png", new = true }
-ppsMag = { file = "misc/ppsMag.png", new = true }
-dtMag = { file = "misc/dtMag.png", new = true }
+dpMag = { file = "misc/mag/dpMag.png", new = true }
+ppsMag = { file = "misc/mag/ppsMag.png", new = true }
+dtMag = { file = "misc/mag/dtMag.png", new = true }
 
 #all the ranks
 rank_0 = "misc/rank/rank_0.png"
@@ -912,6 +912,7 @@ allied_bazooka = { offset = [-8, -53], draw_size = [67, 200] }
 allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
 loot_medal = "misc/hero_medal.png"
+smokeGrenade = { file = "misc/ordnance/rdg1.png", offset = [-13, -9], draw_size = [40, 40] }
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
 # REAL: names, start weapons and unlocks (tiers 1 to 3) from the planning doc. Where the doc
@@ -1070,7 +1071,7 @@ crater = 10
 [[ordnance]]
 id = "ampulomet"
 kind = "launcher" # functional - doesn't work when on move - look into that
-sprite = "misc/ampoule.png"
+sprite = "misc/ordnance/ampoule.png"
 explosion = "molotov"
 range = 1000
 speed = 500
@@ -1079,7 +1080,7 @@ skill = {class = "engy", slot = 2}     # a launcher's round always goes off wher
 
 [[ordnance]]
 id = "limonka"
-sprite = "misc/limonka.png"
+sprite = "misc/ordnance/limonka.png"
 explosion = "f1"
 range = 800
 speed = 450                       # a little slower than the game's grenades (500)
@@ -1094,7 +1095,7 @@ skill = { class = "rifle", slot = 1 }      # the Strelok's first skill (vanilla:
 id = "rpg43"
 name = "RPG-43"
 description = "Throws a shaped charge anti-tank grenade"
-sprite = "misc/rpg43.png"
+sprite = "misc/ordnance/rpg43.png"
 explosion = "faust"               # the bazooka's explosion
 range = 650
 speed = 450                       # a little slower than the game's grenades (500)
@@ -1109,7 +1110,7 @@ skill = { class = "sapper", slot = 1 }     # the AT Rifleman's first skill (vani
 id = "rpg40"
 name = "RPG-40"
 description = "Throws a large impact grenade packing 700g explosive"
-sprite = "misc/rpg40.png"
+sprite = "misc/ordnance/rpg40.png"
 explosion = "rpg40"
 range = 550
 speed = 410                       # the game's frag flies at 500, its contact grenade at 600
@@ -1123,7 +1124,7 @@ skill = { class = "engy", slot = 1 }
 # RG-42: the game's frag with new art. Thrown by the Avtomatchik's second skill and by the AI.
 [[ordnance]]
 reskin = "frag"
-sprite = "misc/rg42.png"
+sprite = "misc/ordnance/rg42.png"
 
 # PWM: the German impact AT grenade, replacing the game's contact grenade. Germans throw it,
 # and so do our soldiers who loot one. The reskin gives it the PWM's art; the entry after it is
@@ -1131,13 +1132,13 @@ sprite = "misc/rg42.png"
 [[ordnance]]
 reskin = "contact_frag"
 description = "PWM, an impact-fuse shaped charge AT grenade."     # the text over its loot
-sprite = "misc/pwm.png"
-pack_sprite = "misc/pack_pwm.png"
-loot_sprite = "misc/pwm.png"
+sprite = "misc/ordnance/pwm.png"
+pack_sprite = "misc/ordnance/pack_pwm.png"
+loot_sprite = "misc/ordnance/loot_pwm.png" # 
 
 [[ordnance]]
 id = "pwm"
-sprite = "misc/pwm.png"
+sprite = "misc/ordnance/pwm.png"
 explosion = "faust"               # the bazooka's explosion
 range = 650
 speed = 500                       # slower than the game's contact grenade (600)
@@ -1180,7 +1181,7 @@ crater = 15
 [[ordnance]]
 id = "br365"
 kind = "rifle"                  
-sprite = "misc/br365.png"
+sprite = "misc/ordnance/br365.png"
 explosion = "br365_impact"
 speed = 1200                   
 range = 1200
@@ -1466,7 +1467,7 @@ like = "rainy_day"                # everything the game's Rainy Day does too
 buffs = { both = { move_bonus = -15 } }   # everyone slower in the mud. PLACEHOLDER: -15
 blocks = { both = ["armour"] }
 vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "none", m20 = "none", greyHound = "none", jeep = "none", deuce = "none", halfTrack = "none", ambulance = "none", landMattress = "none", clownCar = "none", panzer4 = "none", panther = "none", tiger = "none", stug = "none", flakPanzer = "none", wespe = "none", puma = "none", sdkfz = "none", sdkfz222 = "none", opel = "none", kubel = "none", benz = "none", bike = "none" }
-
+icon = "misc/cond/cond_mud.png"
 # REAL: the doc's Come and See. PLACEHOLDER: what the burnt village is made of, and where.
 [conditions.come_and_see]
 title = "COME AND SEE"
