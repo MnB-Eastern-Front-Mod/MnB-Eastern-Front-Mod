@@ -47,6 +47,7 @@ function H.on_enable(faction)
     return false
   end
   _G.efZis3 = require("includes/ef_zis3")
+  _G.efRpgLoot = require("includes/ef_rpg_loot").install(faction)
   require("includes/ef_fab5000").install()
 end
 

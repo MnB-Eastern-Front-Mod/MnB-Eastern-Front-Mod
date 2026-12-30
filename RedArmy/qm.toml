@@ -57,6 +57,111 @@ end
 if canDeploy then
 '''
 
+# Lootable RPGs share the class ordnance and vanilla contact-grenade controls.
+[[patches]]
+[patches.module]
+id = "eastern_front:rpg_module"
+source = "rpg_loot.lua"
+name = "includes/ef_rpg_loot"
+before = "main.lua"
+
+[[pattern]]
+id = "eastern_front:rpg_pickup"
+target = "includes/urb_engine.lua"
+pattern = 'function applyLoot(dude, loot)'
+position = "after"
+match_indent = true
+times = 1
+payload = '''
+if efRpgLoot and efRpgLoot.pickup(dude, loot) then return end
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_swap"
+target = "includes/mnb2.lua"
+pattern = 'function dropExtraLoot(lootname, dude)'
+position = "after"
+match_indent = true
+times = 1
+payload = '''
+if efRpgLoot and dude.efRpg then efRpgLoot.drop(dude) end
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_drop"
+target = "includes/urb_engine.lua"
+pattern = 'local before = #player.lootables'
+position = "after"
+match_indent = true
+times = 1
+payload = '''
+if efRpgLoot and dude.efRpg then efRpgLoot.drop(dude) end
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_pack"
+target = "includes/drawFiles.lua"
+pattern = 'if(soldier.contactFrag > 0 and soldier.onFire == 0)then'
+position = "before"
+match_indent = true
+times = 1
+payload = '''
+if soldier.efRpg and soldier.onFire == 0 then
+  local pack = _G["pack_" .. soldier.efRpg]
+  local shift = (soldier.state == "pinned" or soldier.state == "pinCover") and 15 or 0
+  if pack then
+    love.graphics.draw(pack, soldier.x, soldier.y, soldier.rotation + anglePackAdjust,
+      0.6, 0.6, pack:getWidth()/2 + xPackAdjust + shift, pack:getHeight()/2 + yPackAdjust)
+  end
+end
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_click"
+target = "main.lua"
+pattern = 'elseif(player.deployedTroops[ii].contactFrag > 0) then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+elseif player.deployedTroops[ii].contactFrag > 0 or (efRpgLoot and player.deployedTroops[ii].efRpg) then
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_range"
+target = "main.lua"
+pattern = 'local maxDist = 900'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+local rpg = efRpgLoot and efRpgLoot.projectile(player.deployedTroops[ii].efRpg)
+local maxDist = rpg and rpg.range or 900
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_aim"
+target = "main.lua"
+pattern = 'player.deployedTroops[ii].grenadeType = 14'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+player.deployedTroops[ii].grenadeType = player.deployedTroops[ii].efRpg or 14
+'''
+
+[[pattern]]
+id = "eastern_front:rpg_release"
+target = "includes/ai.lua"
+pattern = 'elseif(player.deployedTroops[i].grenadeType == 14) then'
+position = "before"
+match_indent = true
+times = 1
+payload = '''
+elseif efRpgLoot and (man.grenadeType == "rpg40" or man.grenadeType == "rpg43") then
+  efRpgLoot.release(i)
+'''
+
 # T-20 enclosed cab. Keep the vanilla driver alive for movement and the DT.
 [[pattern]]
 id = "eastern_front:t20_cab"
