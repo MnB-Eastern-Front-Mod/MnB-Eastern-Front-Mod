@@ -30,6 +30,33 @@ elseif man.efLmgGunner then
 end
 '''
 
+# Leave both vanilla deployment rolls intact. axisNearby uses 600 px, so
+# mirror alliedNearby's 100 px infantry check for Allied NPC gunners.
+[[pattern]]
+id = "eastern_front:gunner_deployment"
+target = "includes/ai.lua"
+pattern = 'if((player.deployedTroops[i].faction == "axis" or player.deployedTroops[i].playerControlled == 0) and player.deployedTroops[i].spec == "gunner" and alliedNearby(player.deployedTroops[i]) <= 0) then'
+position = "at"
+match_indent = true
+times = 1
+payload = '''
+local canDeploy = man.spec == "gunner" and (man.faction == "axis" or man.playerControlled == 0)
+if canDeploy then
+  if efNpcGunners and man.faction == "allied" then
+    for _, other in ipairs(player.deployedTroops) do
+      if other.faction == "axis" and other.health > 10 and other.id ~= man.id
+          and distanceCheck2(man, other) < 100 then
+        canDeploy = false
+        break
+      end
+    end
+  else
+    canDeploy = alliedNearby(man) <= 0
+  end
+end
+if canDeploy then
+'''
+
 # T-20 enclosed cab. Keep the vanilla driver alive for movement and the DT.
 [[pattern]]
 id = "eastern_front:t20_cab"
