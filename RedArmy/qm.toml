@@ -298,7 +298,7 @@ payload = '''    local dude = player.deployedTroops[convertedId(specID)]
 # pretty sure that these can just be put in snafu or other... 
 # *should* be faction-agnostic - not sure
 
-# BROKEN - workshop fix
+# BROKEN - workshop footprint fix
 [[pattern]]
 id = "eastern_front:workshop_rebox"
 name = "Fix the cover area on the workshop"
@@ -375,7 +375,48 @@ payload = '''    -- mouse over code
           if (buttons[i].label ~= "buildingz" or not textPopupUnderMouse)
               and x > buttons[i].X and x < buttons[i].X + buttons[i].width and y > buttons[i].Y and y < buttons[i].Y + buttons[i].height then'''
 # =========== END UNIVERSAL QUICK FIXES ===========
+# =========== ANTI TANK MINES ===========
+[[pattern]]
+id = "eastern_front:atmine_tracks"
+target = "includes/urb_engine.lua"
+pattern = '''
+elseif(player.mineField[i].type == "ATMine") then
+  player.delayedAction[#player.delayedAction+1] = {}
+  player.delayedAction[#player.delayedAction].action = "mineDetonation"
+  player.delayedAction[#player.delayedAction].timer = 0.1
+  player.delayedAction[#player.delayedAction].arg1 = player.mineField[i].x
+  player.delayedAction[#player.delayedAction].arg2 = player.mineField[i].y
+  player.delayedAction[#player.delayedAction].arg3 = player.mineField[i].explo
+  player.delayedAction[#player.delayedAction].arg4 = 0
+  player.delayedAction[#player.delayedAction].arg5 = 0
+'''
+position = "after"
+payload = '''
+if soldier.track ~= nil and soldier.track > 0 then
+  if (soldier.speed or 0) <= 0 and (soldier.pivotSpeed or 0) <= 0 then
+    soldier.speed = 1
+  end
+  mobilityHit(soldier, soldier)
+end
+'''
+match_indent = true
+times = 1
 
+[[pattern]]
+id = "eastern_front:atmine2_tracks"
+target = "includes/urb_engine.lua"
+pattern = 'elseif(player.mineField[i].type == "ATMine2") then'
+position = "after"
+payload = '''
+if soldier.track ~= nil and soldier.track > 0 then
+  if (soldier.speed or 0) <= 0 and (soldier.pivotSpeed or 0) <= 0 then
+    soldier.speed = 1
+  end
+  mobilityHit(soldier, soldier)
+end
+'''
+match_indent = true
+times = 1
 
 # ============================== LETTER HOME ==============================
 # The family gets the army's notification of death, not an American officer's letter. letter.lua draws
