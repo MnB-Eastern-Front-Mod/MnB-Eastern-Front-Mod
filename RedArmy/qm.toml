@@ -551,6 +551,7 @@ payload = '''    -- mouse over code
               and x > buttons[i].X and x < buttons[i].X + buttons[i].width and y > buttons[i].Y and y < buttons[i].Y + buttons[i].height then'''
 # =========== END UNIVERSAL QUICK FIXES ===========
 # =========== ANTI TANK MINES ===========
+# AT mines always do a mobility kill now
 [[pattern]]
 id = "eastern_front:atmine_tracks"
 target = "includes/urb_engine.lua"

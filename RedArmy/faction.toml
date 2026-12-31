@@ -837,9 +837,9 @@ playerSkillIcon32 = "icons/playerSkillIcon32.png" # Big Red One / Shtrafniki
 playerSkillIcon28 = "icons/playerSkillIcon28.png" # Para Drop
 playerSkillIcon27 = "icons/playerSkillIcon27.png" # French Resistance; the Partisans use it too
 
-# bcs
+# replace old bc
 cond30 = "misc/cond/cond30.png"
-# weapon magsprites: images the game doesn't have, so new = true
+# SPRITES - new weapon mags
 dpMag = { file = "misc/mag/dpMag.png", new = true }
 ppsMag = { file = "misc/mag/ppsMag.png", new = true }
 dtMag = { file = "misc/mag/dtMag.png", new = true }
@@ -854,7 +854,7 @@ rank_5 = { file = "misc/rank/rank_5.png", size = [18, 22] }
 rank_6 = { file = "misc/rank/rank_6.png", size = [18, 22] }
 rank_7 = { file = "misc/rank/rank_7.png", size = [18, 22] }
 
-#badges for unskilled and AT Rifleman
+#SPRITES - badges for unskilled and AT Rifleman
 spec_sapper = { file = "icons/spec_AT.png", size = [46, 47] }
 spec_ = { file = "icons/redstar20.png", size = [30,30], offset = [2, 1], draw_size = [25, 25] }
 #skill icons 
@@ -863,8 +863,10 @@ rifle_skill_2 = "icons/rifle_skill_2.png" # leave as the og
 light_skill_2 = "icons/light_skill_2.png"
 sapper_skill_1 = "icons/sapper_skill_1.png"
 engy_skill_1 = { file = "icons/engy_skill_1.png", draw_size = [46, 49] }
+engy_skill_2 = { file = "icons/engy_skill_2.png", offset = [-7, -2], draw_size = [62, 50] }
 gunner_skill_3 = "icons/gunner_skill_3.png"
 engy_pack = "misc/engy_pack.png"
+
 # The PWM's images are under ORDNANCE.
 # Raft for the Dnieper landing
 lvcpSprite = "misc/barge.png"
@@ -872,20 +874,29 @@ lvcpSprite = "misc/barge.png"
 # grows to that as it lands. For a barge drawn with its ramp down (616 by 160), take the size out.
 lvcpSprite_open = { file = "misc/barge.png", offset = [0, 0], draw_size = [527, 160] }
 
-#vech offsets and scaling
+# SPRITES - VEHICLES
+# offsets and scaling
+# t60
+# t70
 stuartBody = { offset = [-12, -4] }
+# new pz
 panzer4Body = {file = "vehicles/pz4/pz4hull.png", size = [300,300]}
 panzer4Turret = {file = "vehicles/pz4/pz4turret.png", size = [300,300]}
+# zis
 m5Body = { offset = [5, -26], draw_size = [140, 192] }
 m5Driver = { offset = [-23.5, -60], draw_size = [197, 270] }
 m5Gunner = { offset = [-23.5, -60], draw_size = [197, 270] }
-# The ML-20 at its own size (265 by 491), in the middle of the game's howitzer (200 by 450).
+# ml20
 howitzerBody = { offset = [-32.5, -20.5], draw_size = [265, 491] }
 howitzerDriver = { offset = [-32.5, -20.5], draw_size = [265, 491] }
 howitzerGunner = { offset = [-32.5, -20.5], draw_size = [265, 491] }
 
-# The guns' debris, of another shape than the game's: drawn at the size of its files. Without this it
-# is stretched to the game's. (The soldiers' frames have own_size in UNIT ART.)
+# t-34 i think?
+shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
+# bareass ferdinand
+priestBody2 = "vehicles/su76/su76Direct.png"
+
+# guns' debris - soldiers frames in UNIT ART
 m5_debris1 = { scale = 1 }
 m5_debris2 = { scale = 1 }
 m5_debris3 = { scale = 1 }
@@ -901,18 +912,39 @@ howitzer_debris4 = { scale = 1 }
 howitzer_debris5 = { scale = 1 }
 howitzer_debris6 = { scale = 1 }
 howitzer_debris7 = { scale = 1 }
-# The PWM keeps its shape in the game's 23 by 30 contact grenade.
+
+# SPRITES - ORDNANCE
+# PWM
 contactFragPart = { offset = [-3.5, 0], draw_size = [30, 30] }
 loot_contactFrag = { offset = [-3.5, 0], draw_size = [30, 30] }
+smokeGrenade = { file = "misc/ordnance/rdg1.png", offset = [-13, -9], draw_size = [40, 40] }
 
 faceBase = "misc/faceBase.png"
 faceBaseMemorial = "misc/faceBaseMemorial.png"
-shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
+
+#ampulomet
 allied_bazooka = { offset = [-8, -53], draw_size = [67, 200] }
 allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
 loot_medal = "misc/hero_medal.png"
-smokeGrenade = { file = "misc/ordnance/rdg1.png", offset = [-13, -9], draw_size = [40, 40] }
+alliedPlaneSprite = { file = "misc/aviation/fighter.png", offset = [-91, 91], draw_size = [720, 538], rotate = 90 }
+# rotate by 90
+alliedP38Sprite = "misc/aviation/il2_1.png"
+# ATTENTION! il2_2 unused
+alliedP47Sprite = "misc/aviation/il2_37.png"
+alliedPo2Sprite = { file = "misc/aviation/po2.png", new = true, rotate = 90 } # ATTENTION! Po2 unused 
+# rotate 90
+
+# SPRITES - AVIATION (LUFTWAFFE)
+axisFw189Sprite = { file = "misc/aviation/fascists/uhu.png", new = true}
+axisHs129Sprite = { file = "misc/aviation/fascists/duck.png", new = true}
+
+# scout plane needs replace. possible qm-toml inj.
+
+
+
+# END SPRITES
+
 # ============================== CLASSES ==============================
 # The game's 12 class slots, renamed and rebalanced (new classes aren't possible).
 # REAL: names, start weapons and unlocks (tiers 1 to 3) from the planning doc. Where the doc
@@ -989,9 +1021,13 @@ start_weapon = "mosin38"
 unlocks = ["mosin44", "pps", "ppshBox"]
 # Replaces the vanilla bonus, so the vanilla mine detection x3 is repeated here.
 bonus = { max_health = 20, speed = -5, mine_detect_range = 3 }
-# REAL idea: the SN-42 steel breastplate. It stops bullets, one plate each, filled again as
-# each battle starts and when he picks up an item. PLACEHOLDER: 2 plates.
+# sn42 gives the guy 2 SAVES!!! woah!!! does he really need all that?
 buff = { plates = 2 }
+skills = [
+  "RPG-40, throw a heavy contact AT grenade",
+  "Ampulomet, launch a 125mm incendiary projectile",
+  "ROKS-3, equip a powerful flamethrower for 60 sec"
+]
 
 [classes.scout]              # vanilla Scout
 name = "Razvedchik"
@@ -1222,7 +1258,7 @@ explosion = "fab5000"
 shots = 1
 spread = 120
 delay = 15
-plane = "misc/pe8.png"
+plane = "misc/aviation/pe8.png"
 # Uses the game's allied plane until Pe-8 artwork is available.
 
 [[ordnance]]
@@ -1261,7 +1297,7 @@ spread = 250                      # "wide coverage"
 delay = 4                         # "fast response": seconds to the first round
 interval = 1
 cooldown = 180
-skill = { class = "comms", slot = 1 }      # vanilla: strafe
+skill = { class = "comms", slot = 1, icon = "icons/mortar_82.png" }      # vanilla: strafe
 
 [[ordnance]]
 id = "zis3_fire"
@@ -1272,7 +1308,7 @@ spread = 100
 delay = 12                        # "10-15 seconds"
 interval = 2
 cooldown = 300
-skill = { class = "comms", slot = 2 }      # vanilla: bomb drop
+skill = { class = "comms", slot = 2, icon = "vehicles/zis3/zis3icon.png" }      # vanilla: bomb drop
 
 [[ordnance]]
 id = "barrage_152"
@@ -1464,7 +1500,7 @@ icon = "misc/cond/cond_air_resup.png"
 title = "RASPUTITSA"
 text = "The seasonal rains have turned the roads into a muddy mess. The Germans aren't going anywhere fast, and neither are we. Only light tractors and horse carts get through to either side."
 like = "rainy_day"                # everything the game's Rainy Day does too
-buffs = { both = { move_bonus = -15 } }   # everyone slower in the mud. PLACEHOLDER: -15
+buffs = { both = { move_bonus = -15 } }   # everyone slower in the mud. PLACEHOLDER: -15... we could get more placement of mud on map too?
 blocks = { both = ["armour"] }
 vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "none", m20 = "none", greyHound = "none", jeep = "none", deuce = "none", halfTrack = "none", ambulance = "none", landMattress = "none", clownCar = "none", panzer4 = "none", panther = "none", tiger = "none", stug = "none", flakPanzer = "none", wespe = "none", puma = "none", sdkfz = "none", sdkfz222 = "none", opel = "none", kubel = "none", benz = "none", bike = "none" }
 icon = "misc/cond/cond_mud.png"
@@ -1486,6 +1522,16 @@ title = "TRAITORS"
 text = "ROA units hold this sector. They are unreliable and their papers are poorly guarded: more of the enemy on the field, but actionable intel lies near their lines."
 bc_mods = { axis_troop_bonus = 10 }
 loot = [{ item = "loot_actionableIntel", count = 1, at = "enemy" }]
+
+
+# TBD ======== make this a pre-battle condition? ======== (we would need new icon!)
+[conditions.narkoms_100] 
+title = "NARKOM'S HUNDRED"
+text = "At last, our men have recieved a supply of the State Defense Committee's authorized hundred-gram vodka ration. As a result their morale and pin resistance are elevated, though their reaction time is notably suffering. "
+bc_mods = {allies_morale_buff = 85}
+buffs = {allied = {reaction_bonus = 0.85, pin_resist = 20}}
+icon = "misc/cond/cond_drink.png"
+
 
 # Not done, they need what QuarterMaster can't do yet: the Replacements, Air Superiority
 # (Contested Airspace) and H-Hour reworks; Sperrverband (a condition's own enemy units, and
@@ -1725,6 +1771,14 @@ body = "vehicles/t20/t20Boxed.png"
 turrets = [
   { id = "dt", offset = [-15, 55], aims = "target", arc = [-20, 20], range = 500, targets = "soldiers", gun = { crew = "driver", muzzle = [0, 16], damage = 95, interval = 0.109, burst = [3, 30], reload = 1.5, sound = "brenSound" } },
 ]
+
+
+[[vehicles]]
+reskin = "priest"
+name = "SU-76M" #display name TBD
+body = "vehicles/su76/su76Indirect.png" # wait i just realized, how does that uh changing gonna work
+call_signs = ["Suchka", "Golozhopiy Ferdinand", "BM-4", "Columbina"] #non-functional D: ?? why???
+fires = "76_he"
 
 [[vehicles]]
 reskin = "m5"
