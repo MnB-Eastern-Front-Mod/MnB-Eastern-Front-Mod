@@ -928,18 +928,15 @@ allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
 loot_medal = "misc/hero_medal.png"
 alliedPlaneSprite = { file = "misc/aviation/fighter.png", offset = [-91, 91], draw_size = [720, 538], rotate = 90 }
-# rotate by 90
-alliedP38Sprite = "misc/aviation/il2_1.png"
-# ATTENTION! il2_2 unused
-alliedP47Sprite = "misc/aviation/il2_37.png"
-alliedPo2Sprite = { file = "misc/aviation/po2.png", new = true, rotate = 90 } # ATTENTION! Po2 unused 
-# rotate 90
+alliedP38Sprite = "misc/aviation/il2_1.png" # rocketer
+# ATTENTION! il2_2 unused - PTABs and bombs. todo: make normal bomber this instead of fighter.
+alliedP47Sprite = "misc/aviation/il2_37.png" # strafing run
+alliedPo2Sprite = { file = "misc/aviation/po2.png", new = true, rotate = 90 } # todo: make recon plane this instead of fighter.
 
 # SPRITES - AVIATION (LUFTWAFFE)
 axisFw189Sprite = { file = "misc/aviation/fascists/uhu.png", new = true}
-axisHs129Sprite = { file = "misc/aviation/fascists/duck.png", new = true}
+axisHs129Sprite = { file = "misc/aviation/fascists/duck.png", new = true} #these dont do anything either.
 
-# scout plane needs replace. possible qm-toml inj.
 
 
 

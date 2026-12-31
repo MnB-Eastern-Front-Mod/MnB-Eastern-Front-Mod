@@ -690,3 +690,41 @@ shelling = { radius = 90, destroyed = 40, scorch = 40 }
 
 [map]
 types = [{ type = "steelworks" }]
+
+# ======== PO-2 ========
+[[pattern]]
+id = "eastern_front:scout_plane_po2_function"
+target = "includes/urb_engine.lua"
+pattern = '''
+function spawnAlliedPlane(foo)
+  newPart = {}
+  addPlane(newPart, "alliedPlaneSprite", foo, 0, 0)
+  table.insert(player.planes, newPart)
+end
+'''
+position = "after"
+payload = '''
+function spawnAlliedScoutPlane(foo)
+  newPart = {}
+  addPlane(newPart, "alliedPlaneSprite", foo, 0, 0)
+  newPart.sprite = "alliedPo2Sprite"
+  table.insert(player.planes, newPart)
+end
+'''
+times = 1
+
+[[pattern]]
+id = "eastern_front:scout_plane_po2_call"
+target = "includes/urb_engine.lua"
+pattern = '''
+player.delayedAction[#player.delayedAction].action = "spawnAlliedPlane"
+player.delayedAction[#player.delayedAction].timer = 1
+player.delayedAction[#player.delayedAction].arg1 = alliedFrontLine() -1800
+'''
+position = "at"
+payload = '''
+player.delayedAction[#player.delayedAction].action = "spawnAlliedScoutPlane"
+player.delayedAction[#player.delayedAction].timer = 1
+player.delayedAction[#player.delayedAction].arg1 = alliedFrontLine() -1800
+'''
+times = 1
