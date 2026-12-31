@@ -1,30 +1,41 @@
 -- Lua for what faction.toml can't do yet. See the wiki, Part 3, "Code: [hooks]".
 local H = {}
 
--- Run after vanilla has handled delivery, theft and the cargo sprite change.
+-- Use the supply AI only while the tractor still carries its crate.
 local function guideT20(truck)
-  if truck.faction ~= "allied" then return end
-  truck.showDriver = 0
-  if truck.sideRoller ~= 0 or truck.driver <= 0 or truck.health <= 0
-    or truck.playerControlled == 1 or truck.operationalTimer <= 0 then return end
-  local loaded = truck.ammoCrate > 0
-  if not loaded and not truck.efDelivered then return end
-
-  -- Drive to a recipient first, then trail the leading fit squad member.
-  local lead
-  for _, unit in ipairs(player.deployedTroops) do
-    if unit.faction == "allied" and unit.playerControlled == 1
-      and unit.health > 10 and unit.onFire <= 0
-      and (not lead or unit.x > lead.x) then
-      lead = unit
+  if truck.faction ~= "allied" then return weaselAI(truck) end
+  if truck.operationalTimer <= 0 then
+    truck.targetx, truck.targety = -1000, truck.y
+    truck.temporaryStop = 0
+    return
+  end
+  if truck.ammoCrate > 0 then
+    weaselAI(truck)
+    if truck.ammoCrate > 0 then
+      if truck.sideRoller ~= 0 or truck.driver <= 0 or truck.health <= 0
+        or truck.playerControlled == 1 then return end
+      local lead
+      for _, unit in ipairs(player.deployedTroops) do
+        if unit.faction == "allied" and unit.playerControlled == 1
+          and unit.health > 10 and unit.onFire <= 0
+          and (not lead or unit.x > lead.x) then
+          lead = unit
+        end
+      end
+      truck.targetx = lead and lead.x or truck.x
+      truck.targety = lead and lead.y or truck.y
+      return
     end
   end
-  if lead then
-    truck.targetx = loaded and lead.x or math.max(0, lead.x - 150)
-    truck.targety = lead.y
-  elseif loaded then
-    truck.targetx, truck.targety = truck.x, truck.y
+
+  -- Delivery or theft ends the supply run. Let tankAI pick the first
+  -- combat destination immediately, then use its normal idle checks.
+  if not truck.efT20Combat then
+    truck.tag = "weasel"
+    truck.efT20Combat = true
+    truck.idleness = 101
   end
+  tankAI(truck)
 end
 
 -- Runs once per side the faction holds.

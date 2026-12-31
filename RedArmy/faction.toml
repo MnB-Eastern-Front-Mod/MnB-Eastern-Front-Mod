@@ -1398,7 +1398,7 @@ text = "We are spearheading the breakthrough, smashing through enemy lines ahead
 
 [conditions.gravy_train]
 title = "ARMED RESUPPLY"
-text = "Each German casualty gives you a 3% chance of a T-20 Komsomolets bringing supplies to your section. After delivery, the tractor follows your squad and covers its advance with a DT machine gun."
+text = "Each German casualty gives you a 3% chance of an armoured T-20 Komsomolets bringing supplies to your section. After delivery, it joins the advance with its DT machine gun and withdraws three minutes after arrival."
 
 # REAL: same conditions, same names, new story text.
 [conditions.failing_industry]

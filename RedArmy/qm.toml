@@ -178,10 +178,19 @@ pattern = '''
     player.deployedVehicles[#player.deployedVehicles].armor = 1
     player.deployedVehicles[#player.deployedVehicles].showGunner = 0
     player.deployedVehicles[#player.deployedVehicles].showDriver = 1
+    player.deployedVehicles[#player.deployedVehicles].showSecondaryGunner = 0
+    player.deployedVehicles[#player.deployedVehicles].operationalTimer = 999
 '''
 position = "after"
 times = 1
-payload = 'if efGuideT20 then player.deployedVehicles[#player.deployedVehicles].showDriver = 0 end'
+payload = '''
+if efGuideT20 then
+  local tractor = player.deployedVehicles[#player.deployedVehicles]
+  tractor.showDriver = 0
+  tractor.armor = 2
+  tractor.operationalTimer = 180
+end
+'''
 
 [[pattern]]
 id = "eastern_front:t20_delivery"
@@ -191,17 +200,25 @@ position = "at"
 match_indent = true
 times = 1
 payload = '''
-if efGuideT20 and truck.faction == "allied" then truck.efDelivered = true end
-floatyText(truck, (truck.efDelivered and "T-20 delivered " or "Weasel delivered ")..player.lootables[#player.lootables].name.." to your frontlines")
+floatyText(truck, (efGuideT20 and truck.faction == "allied" and "T-20 delivered " or "Weasel delivered ")..player.lootables[#player.lootables].name.." to your frontlines")
 '''
 
 [[pattern]]
 id = "eastern_front:t20_escort"
 target = "includes/ai.lua"
 pattern = 'weaselAI(player.deployedVehicles[i])'
+position = "at"
+times = 1
+payload = '(efGuideT20 or weaselAI)(player.deployedVehicles[i])'
+
+# Only the T-20's driver is required to operate its hull DT.
+[[pattern]]
+id = "eastern_front:t20_ready"
+target = "includes/ai.lua"
+pattern = 'function vehicleCombatReady(veh)'
 position = "after"
 times = 1
-payload = 'if efGuideT20 then efGuideT20(player.deployedVehicles[i]) end'
+payload = 'if efGuideT20 and veh.efT20Combat then return veh.driver > 0 and veh.operationalTimer > 0 end'
 
 # ZiS-3 ammunition switch and canister fire
 [[patches]]
