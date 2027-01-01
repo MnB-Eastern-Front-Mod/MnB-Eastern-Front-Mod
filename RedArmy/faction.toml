@@ -912,6 +912,9 @@ howitzer_debris4 = { scale = 1 }
 howitzer_debris5 = { scale = 1 }
 howitzer_debris6 = { scale = 1 }
 howitzer_debris7 = { scale = 1 }
+flakPanzerBody = { file = "vehicles/pz4/pz4hull.png", offset = [-75, -75], draw_size = [300, 300] }
+flakPanzerTurret = { file = "vehicles/flakpz/turret.png", offset = [-62.5, -62.5], draw_size = [300, 300] }
+flakPanzerGunner = { file = "vehicles/flakpz/gunner.png", offset = [-75, -75], draw_size = [300, 300] }
 
 # SPRITES - ORDNANCE
 # PWM
@@ -1806,10 +1809,7 @@ reskin = "bofor"
 name = "37mm 61-K"
 
 
-#[[axis.vehicles]]
-#reskin = "panzer4"
-#body = "vehicles/pz4/pz4hull.png"
-#turret = "vehicles/pz4/pz4turret.png"
+
 
 
 # PLACEHOLDER: guesses for the rest, not decided in the doc.
