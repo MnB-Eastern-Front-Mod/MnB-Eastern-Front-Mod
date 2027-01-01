@@ -1498,9 +1498,14 @@ title = "RASPUTITSA"
 text = "The seasonal rains have turned the roads into a muddy mess. The Germans aren't going anywhere fast, and neither are we. Only light tractors and horse carts get through to either side."
 like = "rainy_day"                # everything the game's Rainy Day does too
 buffs = { both = { move_bonus = -15 } }   # everyone slower in the mud. PLACEHOLDER: -15... we could get more placement of mud on map too?
+#place = [
+#  {object = "mud", count = 30, at = "anywhere", spread = 600} cuz mud isnt a thing yet. sorry gamiseus
+#]
 blocks = { both = ["armour"] }
 vehicle_swap = { sherman = "none", stuart = "none", churchill = "none", m10 = "none", m20 = "none", greyHound = "none", jeep = "none", deuce = "none", halfTrack = "none", ambulance = "none", landMattress = "none", clownCar = "none", panzer4 = "none", panther = "none", tiger = "none", stug = "none", flakPanzer = "none", wespe = "none", puma = "none", sdkfz = "none", sdkfz222 = "none", opel = "none", kubel = "none", benz = "none", bike = "none" }
 icon = "misc/cond/cond_mud.png"
+
+
 # REAL: the doc's Come and See. PLACEHOLDER: what the burnt village is made of, and where.
 [conditions.come_and_see]
 title = "COME AND SEE"
