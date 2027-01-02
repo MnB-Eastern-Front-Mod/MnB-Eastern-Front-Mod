@@ -895,6 +895,8 @@ howitzerGunner = { offset = [-32.5, -20.5], draw_size = [265, 491] }
 shermanTurret = { offset = [-30, -30], draw_size = [310, 310] }
 # bareass ferdinand
 priestBody2 = "vehicles/su76/su76Direct.png"
+# priestGunner = "vehicles/su76/su76Gunner.png"
+# priestDriver = "vehicles/su76/su76Cmdr.png" # like yea thats the wrong slot but ehhhh 
 
 # guns' debris - soldiers frames in UNIT ART
 m5_debris1 = { scale = 1 }
@@ -1784,6 +1786,8 @@ name = "SU-76M" #display name TBD
 body = "vehicles/su76/su76Indirect.png" # wait i just realized, how does that uh changing gonna work
 call_signs = ["Suchka", "Golozhopiy Ferdinand", "BM-4", "Columbina"] #non-functional D: ?? why???
 fires = "76_he"
+gunner = "vehicles/su76/su76Gunner.png"
+driver = "vehicles/su76/su76Cmdr.png"
 
 [[vehicles]]
 reskin = "m5"
