@@ -914,9 +914,13 @@ howitzer_debris4 = { scale = 1 }
 howitzer_debris5 = { scale = 1 }
 howitzer_debris6 = { scale = 1 }
 howitzer_debris7 = { scale = 1 }
+
+#flakpz
 flakPanzerBody = { file = "vehicles/pz4/pz4hull.png", offset = [-75, -75], draw_size = [300, 300] }
 flakPanzerTurret = { file = "vehicles/flakpz/turret.png", offset = [-62.5, -62.5], draw_size = [300, 300] }
 flakPanzerGunner = { file = "vehicles/flakpz/gunner.png", offset = [-75, -75], draw_size = [300, 300] }
+jeepBody = { file = "vehicles/gpa/gpa_hull.png", offset = [-135.5, -96], draw_size = [375, 375] }
+jeepTurret = { file = "vehicles/gpa/gpa_dshk.png", offset = [-87.5, -87.5], draw_size = [375, 375] }
 
 # SPRITES - ORDNANCE
 # PWM
@@ -932,6 +936,8 @@ allied_bazooka = { offset = [-8, -53], draw_size = [67, 200] }
 allied_bazookaFired = { offset = [4.5, -57], draw_size = [67, 200] }
 
 loot_medal = "misc/hero_medal.png"
+
+# SPRITES - FRONTAL AVIATION
 alliedPlaneSprite = { file = "misc/aviation/fighter.png", offset = [-91, 91], draw_size = [720, 538], rotate = 90 }
 alliedP38Sprite = "misc/aviation/il2_1.png" # rocketer
 # ATTENTION! il2_2 unused - PTABs and bombs. todo: make normal bomber this instead of fighter.
@@ -1812,7 +1818,13 @@ call_signs = ["152mm Gun-Howitzer"]
 reskin = "bofor"
 name = "37mm 61-K"
 
-
+[[vehicles]]
+reskin = "jeep"
+name = "Ford GPA"
+#body = "vehicles/gpa/gpa_hull.png"
+#turret = "vehicles/gpa/gpa_dshk.png"
+#gunner = "vehicles/gpa/gpa_gunner.png"
+#driver = "vehicles/gpa/gpa_driver.png"
 
 
 
